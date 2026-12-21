@@ -1,13 +1,30 @@
-<div align="left">
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/huento-wordmark-dark.png" />
-    <img src="assets/huento-wordmark.png" alt="Huento" height="58" />
+    <img src="assets/huento-wordmark.png" alt="Huento" height="86" />
   </picture>
+
+  <p>
+    <strong>End-to-end React web architecture, budget planning, search visibility, and live browser QA — packaged for every AI coding agent.</strong>
+  </p>
+
+  <p>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI status" /></a>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/visual-qa.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/visual-qa.yml?branch=main&style=flat-square&logo=googlechrome&logoColor=white&label=Visual%20QA" alt="Visual QA status" /></a>
+    <a href="https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/Huento"><img src="https://img.shields.io/ossf-scorecard/github.com/Anagatam/Huento?label=OpenSSF%20Scorecard&style=flat-square" alt="OpenSSF Scorecard" /></a>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL status" /></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-2ea043?style=flat-square" alt="Zero runtime dependencies" /></a>
+  </p>
+
+  <p>
+    <a href="https://github.com/Anagatam/Huento/releases"><img src="https://img.shields.io/github/v/release/Anagatam/Huento?style=flat-square&logo=github&color=111319" alt="Latest release" /></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.0.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22+" /></a>
+    <a href="mcp/server.mjs"><img src="https://img.shields.io/badge/MCP_tools-12-f2a65a?style=flat-square&labelColor=111319" alt="12 MCP tools" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Anagatam/Huento?style=flat-square&color=111319" alt="MIT License" /></a>
+    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-e0633c?style=flat-square" alt="PRs Welcome" /></a>
+    <a href="https://github.com/sponsors/Anagatam"><img src="https://img.shields.io/badge/Sponsor-Huento-e0633c?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor Huento" /></a>
+  </p>
 </div>
-
-**End-to-end React web architecture, budget planning, search visibility, and live browser QA — packaged for every AI coding agent.**
-
-<sub>v2.0.0 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Zero npm runtime dependencies &nbsp;·&nbsp; 17 CLI commands &nbsp;·&nbsp; 12 MCP tools &nbsp;·&nbsp; <a href="https://github.com/sponsors/Anagatam"><strong>Sponsor ♥</strong></a> &nbsp;·&nbsp; <a href="https://github.com/Anagatam/huento/releases">Releases</a></sub>
 
 ---
 
@@ -48,8 +65,8 @@ It runs locally via **Node**, exposes typed **MCP tools**, and ships plain **Mar
 ## Quick Start
 
 ```sh
-git clone --depth 1 https://github.com/Anagatam/huento.git
-cd huento
+git clone --depth 1 https://github.com/Anagatam/Huento.git
+cd Huento
 ./install.sh --all
 ```
 
@@ -95,7 +112,7 @@ Huento keeps one canonical manifest (`huento.manifest.json`) and generates every
 - **Symlink installer** — `./install.sh` supports `--claude`, `--codex`, `--agents`, `--cursor`, `--gemini`, `--all`, and `--uninstall`.
 - **Marketplace manifests** — `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json`, `.cursor/rules/huento.mdc`.
 - **Terminal / CI agents** — point at `AGENTS.md` and run `node cli/index.mjs <command>`.
-- **Portable ZIP** — grab `huento-2.0.0.zip` + `SHA256SUMS.txt` from [Releases](https://github.com/Anagatam/huento/releases) or build locally with `npm run pack`.
+- **Portable ZIP** — grab `huento-2.0.0.zip` + `SHA256SUMS.txt` from [Releases](https://github.com/Anagatam/Huento/releases) or build locally with `npm run pack`.
 
 ---
 
