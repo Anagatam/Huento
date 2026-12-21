@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-21",
+  "pairings": [
+    {
+      "id": "instrument-editorial",
+      "label": "Clean Modern Product",
+      "tier": "free",
+      "display": { "family": "Instrument Sans", "source": "@fontsource-variable/instrument-sans", "fallback": "system-ui, sans-serif", "weights": [500, 600, 700] },
+      "body": { "family": "Inter", "source": "@fontsource-variable/inter", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "JetBrains Mono", "source": "@fontsource-variable/jetbrains-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["saas", "marketing", "dashboard", "docs"]
+    },
+    {
+      "id": "bricolage-humanist",
+      "label": "Expressive Warm Studio",
+      "tier": "free",
+      "display": { "family": "Bricolage Grotesque", "source": "@fontsource-variable/bricolage-grotesque", "fallback": "system-ui, sans-serif", "weights": [500, 600, 700, 800] },
+      "body": { "family": "DM Sans", "source": "@fontsource-variable/dm-sans", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "IBM Plex Mono", "source": "@fontsource/ibm-plex-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["portfolio", "place", "product", "marketing"]
+    },
+    {
+      "id": "newsreader-public",
+      "label": "Editorial Serif & Civic Sans",
+      "tier": "free",
+      "display": { "family": "Newsreader", "source": "@fontsource-variable/newsreader", "fallback": "Georgia, serif", "weights": [400, 500, 600] },
+      "body": { "family": "Public Sans", "source": "@fontsource-variable/public-sans", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "JetBrains Mono", "source": "@fontsource-variable/jetbrains-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["editorial", "docs", "place", "portfolio"]
+    },
+    {
+      "id": "space-grotesk-mono",
+      "label": "Sharp Technical System",
+      "tier": "free",
+      "display": { "family": "Space Grotesk", "source": "@fontsource-variable/space-grotesk", "fallback": "system-ui, sans-serif", "weights": [500, 600, 700] },
+      "body": { "family": "IBM Plex Sans", "source": "@fontsource/ibm-plex-sans", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "IBM Plex Mono", "source": "@fontsource/ibm-plex-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["saas", "docs", "dashboard"]
+    },
+    {
+      "id": "syne-plus-jakarta",
+      "label": "High-Energy Poster & Launch",
+      "tier": "free",
+      "display": { "family": "Syne", "source": "@fontsource-variable/syne", "fallback": "system-ui, sans-serif", "weights": [600, 700, 800] },
+      "body": { "family": "Plus Jakarta Sans", "source": "@fontsource-variable/plus-jakarta-sans", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "JetBrains Mono", "source": "@fontsource-variable/jetbrains-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["marketing", "portfolio", "ecommerce"]
+    },
+    {
+      "id": "fraunces-figtree",
+      "label": "Boutique Hospitality & Craft",
+      "tier": "free",
+      "display": { "family": "Fraunces", "source": "@fontsource-variable/fraunces", "fallback": "Georgia, serif", "weights": [400, 500, 600] },
+      "body": { "family": "Figtree", "source": "@fontsource-variable/figtree", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "IBM Plex Mono", "source": "@fontsource/ibm-plex-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["place", "ecommerce", "product", "portfolio"]
+    },
+    {
+      "id": "commercial-foundries",
+      "label": "Paid Commercial Foundry Upgrade Guide",
+      "tier": "paid",
+      "display": { "family": "Licensed Display (e.g. Pangram Pangram / Dinamo / Klim / Grilli Type)", "source": "Vendor webfont license", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600, 700] },
+      "body": { "family": "Matching Foundry Text or Self-Hosted OFL Sans", "source": "Vendor webfont license", "fallback": "system-ui, sans-serif", "weights": [400, 500, 600] },
+      "mono": { "family": "JetBrains Mono / Foundry Mono", "source": "@fontsource-variable/jetbrains-mono", "fallback": "ui-monospace, monospace", "weights": [400, 500] },
+      "bestFor": ["marketing", "product", "ecommerce", "portfolio", "editorial"]
+    }
+  ]
+}

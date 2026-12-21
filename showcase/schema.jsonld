@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://colopha.com/#organization",
+      "name": "Colopha",
+      "url": "https://colopha.com",
+      "description": "Start-to-end open-source web studio for coding agents."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://colopha.com/#website",
+      "url": "https://colopha.com",
+      "name": "Colopha",
+      "description": "Start-to-end open-source web studio for coding agents.",
+      "publisher": {
+        "@id": "https://colopha.com/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Colopha",
+      "url": "https://colopha.com",
+      "description": "Start-to-end open-source web studio for coding agents.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Web"
+    }
+  ]
+}

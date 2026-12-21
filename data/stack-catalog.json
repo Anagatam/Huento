@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-21",
+  "stalenessDays": 90,
+  "note": "No hardcoded exact prices because vendor tiers change frequently. Always verify live pricing/quotas before committing to a paid plan.",
+  "layers": [
+    {
+      "id": "framework",
+      "label": "Frontend & Full-Stack Framework",
+      "alwaysNeeded": true,
+      "options": [
+        {
+          "id": "nextjs",
+          "name": "Next.js (App Router + TypeScript)",
+          "tier": "free",
+          "bestFor": ["saas", "ecommerce", "marketing", "dashboard", "editorial"],
+          "features": ["ssr", "ssg", "rsc", "api", "seo"],
+          "pros": "First-class SSR/SSG/ISR, Server Components, metadata/OG image generation, huge ecosystem.",
+          "tradeoffs": "Heavier mental model for RSC vs. Client boundaries; best paired with Vercel or OpenNext/vinext on Cloudflare.",
+          "upgradeNote": "Framework is MIT open source; cost only applies to hosting/compute.",
+          "docsUrl": "https://nextjs.org/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "astro",
+          "name": "Astro + React Islands",
+          "tier": "free",
+          "bestFor": ["marketing", "docs", "editorial", "portfolio", "place"],
+          "features": ["ssg", "seo", "content", "islands"],
+          "pros": "Ships zero JS by default with selective React islands, unbeatable raw-HTML crawlability and Core Web Vitals.",
+          "tradeoffs": "Less suited for highly stateful real-time dashboards than Next.js or TanStack Start.",
+          "upgradeNote": "MIT open source; ideal for maximizing free static/edge hosting limits.",
+          "docsUrl": "https://docs.astro.build",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "vite-react",
+          "name": "Vite + React (SPA / Router)",
+          "tier": "free",
+          "bestFor": ["dashboard", "internal-tool", "app"],
+          "features": ["spa", "fast-dev"],
+          "pros": "Simplest client-side architecture, instant HMR, zero server runtime required.",
+          "tradeoffs": "Poor raw-HTML SEO/LLM crawlability unless paired with SSR/prerendering; avoid for SEO-critical public marketing sites.",
+          "upgradeNote": "MIT open source; pair with prerendering or switch to Next.js/Astro for public SEO.",
+          "docsUrl": "https://vite.dev/guide/",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "tanstack-start",
+          "name": "TanStack Start",
+          "tier": "free",
+          "bestFor": ["saas", "dashboard", "app"],
+          "features": ["ssr", "type-safe-routing", "api", "seo"],
+          "pros": "End-to-end type-safe routing, loaders, server functions, and strong React ergonomics.",
+          "tradeoffs": "Smaller third-party starter/plugin ecosystem than Next.js.",
+          "upgradeNote": "MIT open source; runs on Cloudflare Workers, Node, Netlify, and Vercel.",
+          "docsUrl": "https://tanstack.com/start",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "hosting",
+      "label": "Hosting & Edge Deployment",
+      "alwaysNeeded": true,
+      "options": [
+        {
+          "id": "cloudflare-workers",
+          "name": "Cloudflare Workers / Static Assets",
+          "tier": "free",
+          "bestFor": ["marketing", "saas", "docs", "portfolio", "ecommerce", "dashboard", "editorial", "place"],
+          "pros": "Generous free tier, global edge network, integrated D1/R2/KV/Turnstile, low egress surprises.",
+          "tradeoffs": "Workers runtime differs slightly from full Node APIs (check compatibility flags).",
+          "upgradeTrigger": "Move to Workers Paid when exceeding daily request limits, CPU time, or needing higher KV/D1/R2 quotas.",
+          "docsUrl": "https://developers.cloudflare.com/workers/",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel (Hobby / Pro)",
+          "tier": "lean",
+          "bestFor": ["nextjs", "saas", "marketing", "ecommerce"],
+          "pros": "Zero-config Next.js DX, instant preview deployments, built-in Image & Font optimization.",
+          "tradeoffs": "Hobby tier is restricted to non-commercial/personal projects; commercial sites require Pro.",
+          "upgradeTrigger": "Upgrade to Pro immediately for commercial projects, team collaboration, or higher bandwidth/function limits.",
+          "docsUrl": "https://vercel.com/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "netlify",
+          "name": "Netlify",
+          "tier": "free",
+          "bestFor": ["marketing", "docs", "portfolio", "editorial"],
+          "pros": "Strong static/Astro/React support, preview deploys, built-in forms and edge functions.",
+          "tradeoffs": "Bandwidth/build-minute caps apply on free plans.",
+          "upgradeTrigger": "Upgrade for commercial team seats, higher build minutes, or heavy bandwidth.",
+          "docsUrl": "https://docs.netlify.com",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "managed-vps",
+          "name": "Managed Node / Container Host (Fly.io, Railway, Render, Coolify)",
+          "tier": "scale",
+          "bestFor": ["saas", "dashboard", "api"],
+          "pros": "Predictable full Node.js runtime, long-running jobs, WebSockets, no serverless cold starts.",
+          "tradeoffs": "Requires basic container/ops hygiene (healthchecks, scaling, zero-downtime deploys).",
+          "upgradeTrigger": "Choose when running persistent workers, heavy SSR, or custom native binaries.",
+          "docsUrl": "https://fly.io/docs/",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "Styling, Component Primitives & Icons",
+      "alwaysNeeded": true,
+      "options": [
+        {
+          "id": "tailwind-shadcn",
+          "name": "Tailwind CSS v4 + shadcn/ui + Radix/Base UI + Lucide/Phosphor",
+          "tier": "free",
+          "pros": "You own the source code, clean semantic @theme tokens, accessible keyboard/focus primitives, zero lock-in.",
+          "tradeoffs": "Must customize tokens/layout deliberately so your site doesn't look like default shadcn.",
+          "upgradeTrigger": "Optionally layer paid block libraries or bespoke design-system work when speed beats custom craft.",
+          "docsUrl": "https://tailwindcss.com/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "paid-ui-kits",
+          "name": "Tailwind Plus / Commercial Component Packs",
+          "tier": "lean",
+          "pros": "Production-tested responsive marketing/application blocks that accelerate delivery.",
+          "tradeoffs": "Requires customization so layouts stay original; verify per-project/team license.",
+          "upgradeTrigger": "Useful when shipping many commercial client builds on tight deadlines.",
+          "docsUrl": "https://tailwindcss.com/plus",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "motion-3d",
+      "label": "Motion, Interactive Graphics & 3D",
+      "feature": "3d",
+      "options": [
+        {
+          "id": "css-motion-r3f",
+          "name": "CSS Scroll-Driven + View Transitions + Motion + React Three Fiber",
+          "tier": "free",
+          "pros": "Hardware-accelerated, zero cost, full control over reduced-motion and GPU fallbacks.",
+          "tradeoffs": "Requires engineering discipline for cleanup, FPS budgets, and mobile fallbacks.",
+          "upgradeTrigger": "Add Rive/Spline paid plans only for visual-designer-authored interactive state machines.",
+          "docsUrl": "https://motion.dev/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "gsap-rive",
+          "name": "GSAP (with useGSAP) + Rive / Spline",
+          "tier": "lean",
+          "pros": "Industry-standard scroll timelines and designer-built interactive animations/3D scenes.",
+          "tradeoffs": "Check current commercial licensing terms before shipping paid products or SaaS bundles.",
+          "upgradeTrigger": "Choose when complex scroll choreography or bespoke 3D product turns drive conversion.",
+          "docsUrl": "https://gsap.com/docs/v3/",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "label": "Database & ORM",
+      "feature": "db",
+      "options": [
+        {
+          "id": "postgres-free",
+          "name": "Neon / Supabase / Cloudflare D1 / Turso + Drizzle ORM",
+          "tier": "free",
+          "pros": "Start free with type-safe SQL, migrations, and serverless/edge compatibility.",
+          "tradeoffs": "Free DBs often have storage caps, cold starts, or auto-pause inactivity windows.",
+          "upgradeTrigger": "Upgrade to paid tier before launch for point-in-time backups, no pausing, and higher connection limits.",
+          "docsUrl": "https://orm.drizzle.team/docs/overview",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "postgres-pro",
+          "name": "Managed Postgres Pro (Neon / Supabase / RDS) + Drizzle or Prisma",
+          "tier": "scale",
+          "pros": "Dedicated compute, automated backups, branching previews, read replicas, SLAs.",
+          "tradeoffs": "Recurring monthly cost scales with storage and compute.",
+          "upgradeTrigger": "Use once holding real customer data, revenue records, or multi-region latency requirements.",
+          "docsUrl": "https://supabase.com/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Authentication & Authorization",
+      "feature": "auth",
+      "options": [
+        {
+          "id": "better-auth",
+          "name": "Better Auth / Auth.js (self-hosted in your DB)",
+          "tier": "free",
+          "pros": "Zero MAU fees, full data ownership, OAuth/passkeys/sessions directly in your database.",
+          "tradeoffs": "You own email verification flows, security updates, and edge-case testing.",
+          "upgradeTrigger": "Move to managed auth if enterprise SSO/SAML, SCIM, or SOC2-outsourced auth is needed.",
+          "docsUrl": "https://www.better-auth.com/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "managed-auth",
+          "name": "Clerk / WorkOS / Auth0",
+          "tier": "lean",
+          "pros": "Drop-in UI components, MFA, orgs/RBAC, enterprise SSO/SAML out of the box.",
+          "tradeoffs": "Recurring cost scales with MAUs/organizations; introduces vendor lock-in on user IDs.",
+          "upgradeTrigger": "Use for B2B SaaS or teams wanting faster time-to-launch over self-hosted control.",
+          "docsUrl": "https://clerk.com/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cms",
+      "label": "Content Management (CMS)",
+      "feature": "cms",
+      "options": [
+        {
+          "id": "mdx-git-cms",
+          "name": "MDX / Content Collections / Keystatic / Self-hosted Payload",
+          "tier": "free",
+          "pros": "Git-versioned content, zero monthly fees, blazing static builds, clean Markdown for LLMs.",
+          "tradeoffs": "Non-technical editors may prefer a hosted real-time visual preview CMS.",
+          "upgradeTrigger": "Upgrade when multiple non-technical editors need drafts, approvals, and multi-locale workflows.",
+          "docsUrl": "https://keystatic.com/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "hosted-cms",
+          "name": "Sanity / Contentful / Payload Cloud",
+          "tier": "lean",
+          "pros": "Structured schemas, live visual editing, asset pipelines, role-based editorial workflows.",
+          "tradeoffs": "Per-seat and API/bandwidth pricing at scale.",
+          "upgradeTrigger": "Choose for content-heavy marketing teams, multi-region localization, or headless commerce.",
+          "docsUrl": "https://www.sanity.io/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "Payments, Subscriptions & Tax",
+      "feature": "payments",
+      "options": [
+        {
+          "id": "stripe-razorpay",
+          "name": "Stripe (global) / Razorpay (India)",
+          "tier": "lean",
+          "pros": "Lowest transaction fees, complete API/webhook flexibility, hosted Checkout, customer portals.",
+          "tradeoffs": "No zero-fee option; you still handle VAT/GST/sales-tax compliance (or add Stripe Tax).",
+          "upgradeTrigger": "Add a Merchant of Record if selling B2C SaaS worldwide without registering for global taxes.",
+          "docsUrl": "https://docs.stripe.com",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "mor",
+          "name": "Paddle / Lemon Squeezy (Merchant of Record)",
+          "tier": "scale",
+          "pros": "Handles global VAT/sales tax collection, invoices, and chargeback administration for you.",
+          "tradeoffs": "Higher per-transaction fee than direct Stripe/Razorpay.",
+          "upgradeTrigger": "Best for solo founders or small SaaS teams selling digitally across many countries.",
+          "docsUrl": "https://developer.paddle.com",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Transactional Email & Form Protection",
+      "feature": "email",
+      "options": [
+        {
+          "id": "resend-turnstile",
+          "name": "Resend (free tier) / Cloudflare Email Routing + Turnstile",
+          "tier": "free",
+          "pros": "React Email templates, easy DNS setup (SPF/DKIM/DMARC), free privacy-friendly bot protection.",
+          "tradeoffs": "Daily/monthly free send limits apply.",
+          "upgradeTrigger": "Upgrade to paid Resend/Postmark when volume grows or deliverability SLAs matter.",
+          "docsUrl": "https://resend.com/docs",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "postmark-resend-pro",
+          "name": "Postmark / Resend Pro",
+          "tier": "lean",
+          "pros": "High deliverability, dedicated streams, webhooks, suppression lists, analytics.",
+          "tradeoffs": "Usage-based monthly cost.",
+          "upgradeTrigger": "Adopt once sending auth links, receipts, or notifications to real paying users.",
+          "docsUrl": "https://postmarkapp.com/developer",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics, AI Referrals & Error Monitoring",
+      "feature": "analytics",
+      "options": [
+        {
+          "id": "cf-umami-sentry-free",
+          "name": "Cloudflare Web Analytics / Self-hosted Umami + Sentry Free + GSC & Bing Webmaster",
+          "tier": "free",
+          "pros": "Cookie-free privacy-friendly metrics, real error stack traces, zero cost, tracks search & AI referrals.",
+          "tradeoffs": "Limited funnel/replay depth compared to product-analytics suites.",
+          "upgradeTrigger": "Move to PostHog/Plausible/Sentry Team when conversion funnels, A/B tests, or team alerts matter.",
+          "docsUrl": "https://developers.cloudflare.com/web-analytics/",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "posthog-sentry-pro",
+          "name": "PostHog / Plausible + Sentry Team",
+          "tier": "lean",
+          "pros": "Product funnels, session replay, feature flags, AI-search referral segmentation, team alerting.",
+          "tradeoffs": "Verify GDPR/consent requirements if enabling cookies or session recording.",
+          "upgradeTrigger": "Choose once optimizing growth, activation funnels, or paid acquisition.",
+          "docsUrl": "https://posthog.com/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "search-seo",
+      "label": "Search Visibility & Site Search",
+      "alwaysNeeded": true,
+      "options": [
+        {
+          "id": "native-seo-geo",
+          "name": "Google Search Console + Bing Webmaster + IndexNow + Colopha GEO/llms.txt + Pagefind",
+          "tier": "free",
+          "pros": "Free indexing across Google, Bing/Copilot, Yandex, Naver; fast zero-server static search for docs/sites.",
+          "tradeoffs": "Manual keyword/competitor research compared to commercial SEO suites.",
+          "upgradeTrigger": "Add paid SEO/search tools (Algolia/Typesense Cloud, Ahrefs/Semrush) when catalog or competition scales.",
+          "docsUrl": "https://www.indexnow.org/documentation",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "paid-seo-search",
+          "name": "Algolia / Typesense Cloud + Ahrefs / Semrush",
+          "tier": "scale",
+          "pros": "Instant typo-tolerant search across large catalogs plus deep competitive/backlink/AI-visibility tracking.",
+          "tradeoffs": "Meaningful recurring subscription cost.",
+          "upgradeTrigger": "Adopt for large e-commerce catalogs, high-traffic docs, or active SEO growth teams.",
+          "docsUrl": "https://www.algolia.com/doc/",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Images, Video & Storage",
+      "feature": "media",
+      "options": [
+        {
+          "id": "r2-local-opt",
+          "name": "Cloudflare R2 + AVIF/WebP local optimization (Sharp / ffmpeg)",
+          "tier": "free",
+          "pros": "Zero egress fees on R2 free tier, crisp responsive srcsets, no external hotlink failures.",
+          "tradeoffs": "Adaptive HLS video transcoding takes extra setup compared to Mux/Stream.",
+          "upgradeTrigger": "Use Mux or Cloudflare Stream once hosting user-uploaded or long-form HD video.",
+          "docsUrl": "https://developers.cloudflare.com/r2/",
+          "lastVerified": "2026-12-21"
+        },
+        {
+          "id": "mux-cloudinary",
+          "name": "Mux / Cloudflare Stream / Cloudinary",
+          "tier": "lean",
+          "pros": "Automatic adaptive bitrate video, on-the-fly image transforms, global CDN delivery.",
+          "tradeoffs": "Usage-based storage/encoding/streaming costs.",
+          "upgradeTrigger": "Use when video quality, uploads, or dynamic transforms drive the core experience.",
+          "docsUrl": "https://docs.mux.com",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "i18n",
+      "label": "Internationalization (Multi-Language)",
+      "feature": "i18n",
+      "options": [
+        {
+          "id": "next-intl-astro",
+          "name": "next-intl / Astro built-in i18n + localized hreflang sitemaps",
+          "tier": "free",
+          "pros": "Native localized routing, proper hreflang SEO signals, RTL support, zero per-word SaaS fee.",
+          "tradeoffs": "Translation review workflow is manual via JSON/PO files.",
+          "upgradeTrigger": "Add Crowdin/Lokalise when managing 4+ active languages with external translators.",
+          "docsUrl": "https://next-intl.dev/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "In-App AI Features",
+      "feature": "ai",
+      "options": [
+        {
+          "id": "ai-sdk-byok",
+          "name": "Vercel AI SDK + Cloudflare Workers AI / Free API tiers",
+          "tier": "free",
+          "pros": "Provider-agnostic streaming UI hooks, easy switching between Gemini, OpenAI, Anthropic, or local models.",
+          "tradeoffs": "Free quotas are rate-limited; add caching, rate limits, and spend caps before public launch.",
+          "upgradeTrigger": "Move to paid metered API tiers with strict per-user quotas once serving real traffic.",
+          "docsUrl": "https://sdk.vercel.ai/docs",
+          "lastVerified": "2026-12-21"
+        }
+      ]
+    }
+  ]
+}

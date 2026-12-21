@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "navbar",
+      "file": "AccessibleNavbar.tsx",
+      "deps": [],
+      "summary": "Responsive accessible navbar with Escape close, focus restoration, and 44px mobile tap targets."
+    },
+    {
+      "id": "motion",
+      "file": "MotionPrimitives.tsx",
+      "deps": ["motion"],
+      "summary": "Reduced-motion-safe Reveal and SharedTabs components using motion/react."
+    },
+    {
+      "id": "scroll-stage",
+      "file": "ScrollStage.tsx",
+      "deps": [],
+      "summary": "Zero-dependency rAF scroll-progress stage exposing --colopha-p (0..1) with reduced-motion end state."
+    },
+    {
+      "id": "webgl-stage",
+      "file": "WebGLStage.tsx",
+      "deps": [],
+      "summary": "LCP-safe poster-first 3D/WebGL wrapper with IntersectionObserver pause and error boundary fallback."
+    },
+    {
+      "id": "json-ld",
+      "file": "JsonLd.tsx",
+      "deps": [],
+      "summary": "XSS-safe JSON-LD structured data script component escaping < as \\u003c."
+    },
+    {
+      "id": "contact-form",
+      "file": "ContactForm.tsx",
+      "deps": [],
+      "summary": "Honest validation + loading/error/success form with aria-live feedback and Turnstile slot."
+    },
+    {
+      "id": "rate-comparison",
+      "file": "RateComparisonTable.tsx",
+      "deps": [],
+      "summary": "Reconciled count-vs-rate dashboard comparison table with tabular-nums and group exclusion."
+    }
+  ]
+}

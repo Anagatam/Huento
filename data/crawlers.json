@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-21",
+  "stalenessDays": 90,
+  "note": "Bot user-agent names and policies evolve. Always confirm against the vendor's official crawler documentation before blocking or allowing production traffic.",
+  "crawlers": [
+    {
+      "userAgent": "Googlebot",
+      "vendor": "Google",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Google Search", "Google AI Overviews", "Google AI Mode"],
+      "docsUrl": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Bingbot",
+      "vendor": "Microsoft",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Microsoft Bing", "Microsoft Copilot", "DuckDuckGo (index partner)"],
+      "docsUrl": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Applebot",
+      "vendor": "Apple",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Safari", "Spotlight", "Siri", "Apple Intelligence search"],
+      "docsUrl": "https://support.apple.com/en-us/119829",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "DuckDuckBot",
+      "vendor": "DuckDuckGo",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["DuckDuckGo Search"],
+      "docsUrl": "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot/",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "YandexBot",
+      "vendor": "Yandex",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Yandex Search"],
+      "docsUrl": "https://yandex.com/support/webmaster/robot-workings/check-yandex-robots.html",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Yeti",
+      "vendor": "Naver",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Naver Search"],
+      "docsUrl": "https://searchadvisor.naver.com/guide/seo-basic-firewall",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["ChatGPT Search citations & links"],
+      "docsUrl": "https://platform.openai.com/docs/bots",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "role": "user-fetch",
+      "defaultPolicy": "allow",
+      "feeds": ["Live user-requested page fetches in ChatGPT"],
+      "docsUrl": "https://platform.openai.com/docs/bots",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "PerplexityBot",
+      "vendor": "Perplexity",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Perplexity Search index & citations"],
+      "docsUrl": "https://docs.perplexity.ai/guides/bots",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Perplexity-User",
+      "vendor": "Perplexity",
+      "role": "user-fetch",
+      "defaultPolicy": "allow",
+      "feeds": ["Live user-requested fetches in Perplexity"],
+      "docsUrl": "https://docs.perplexity.ai/guides/bots",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["Claude web search citations"],
+      "docsUrl": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Claude-User",
+      "vendor": "Anthropic",
+      "role": "user-fetch",
+      "defaultPolicy": "allow",
+      "feeds": ["Live user-requested fetches in Claude"],
+      "docsUrl": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "DuckAssistBot",
+      "vendor": "DuckDuckGo",
+      "role": "search",
+      "defaultPolicy": "allow",
+      "feeds": ["DuckDuckGo DuckAssist answers"],
+      "docsUrl": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot/",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "GPTBot",
+      "vendor": "OpenAI",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["OpenAI foundation model training"],
+      "docsUrl": "https://platform.openai.com/docs/bots",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "ClaudeBot",
+      "vendor": "Anthropic",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Anthropic model training"],
+      "docsUrl": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Google-Extended",
+      "vendor": "Google",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Gemini/Vertex AI model training control (does not block Google Search)"],
+      "docsUrl": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers#google-extended",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Applebot-Extended",
+      "vendor": "Apple",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Apple Intelligence model training control (does not block Spotlight/Siri)"],
+      "docsUrl": "https://support.apple.com/en-us/119829",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "CCBot",
+      "vendor": "Common Crawl",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Open web datasets used by many AI labs"],
+      "docsUrl": "https://commoncrawl.org/ccbot",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Bytespider",
+      "vendor": "ByteDance",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["ByteDance AI model training"],
+      "docsUrl": "https://zhanzhang.toutiao.com/",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Meta-ExternalAgent",
+      "vendor": "Meta",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Meta AI training and indexing"],
+      "docsUrl": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "lastVerified": "2026-12-21"
+    },
+    {
+      "userAgent": "Amazonbot",
+      "vendor": "Amazon",
+      "role": "training",
+      "defaultPolicy": "choice",
+      "feeds": ["Alexa/Amazon AI and indexing"],
+      "docsUrl": "https://developer.amazon.com/support/amazonbot",
+      "lastVerified": "2026-12-21"
+    }
+  ]
+}

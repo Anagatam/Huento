@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "archetypes": {
+    "marketing": {
+      "label": "Marketing / Landing Page",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "Static (SSG) or Server-Rendered (SSR) for instant LCP and full raw-HTML crawlability",
+      "schemaTypes": ["Organization", "WebSite", "FAQPage"],
+      "routes": ["/", "/pricing", "/about", "/contact", "/privacy", "/terms"],
+      "homeSections": [
+        { "id": "hero", "goal": "State offer, audience, and next action in 3 seconds with one dominant visual." },
+        { "id": "proof", "goal": "Show concrete evidence (live sample, outcome, or real customer work) immediately below hero." },
+        { "id": "how-it-works", "goal": "Walk through 3–4 real steps with visual state change." },
+        { "id": "feature-deep-dive", "goal": "Answer the #1 buyer objection with specifics and limits." },
+        { "id": "comparison", "goal": "Clarify who this fits vs. who should pick an alternative." },
+        { "id": "pricing-preview", "goal": "Show transparent Free vs. Paid tiers or real terms." },
+        { "id": "faq", "goal": "Direct answer-first paragraphs to real buyer questions (great for SEO & LLM search)." },
+        { "id": "final-cta", "goal": "Restate the single next action with low friction and clear expectations." }
+      ],
+      "uiStates": ["default", "loading", "form-error", "form-success", "reduced-motion"]
+    },
+    "saas": {
+      "label": "SaaS Product Site + Web App",
+      "preferredStacks": ["nextjs", "tanstack-start"],
+      "rendering": "SSG/SSR for marketing & docs routes; authenticated dynamic rendering for /app routes",
+      "schemaTypes": ["Organization", "SoftwareApplication", "Offer", "FAQPage"],
+      "routes": ["/", "/features", "/pricing", "/docs", "/changelog", "/login", "/app", "/privacy", "/terms"],
+      "homeSections": [
+        { "id": "hero", "goal": "One outcome statement + real interactive preview/outcome + single primary action." },
+        { "id": "interactive-demo", "goal": "Let visitors test one real workflow safely before signing up." },
+        { "id": "use-cases", "goal": "Show 2–3 distinct workflows solving real pain points." },
+        { "id": "architecture-trust", "goal": "Explain security, privacy, integrations, and exports plainly." },
+        { "id": "comparison", "goal": "Honest trade-off table vs. status quo or alternatives." },
+        { "id": "pricing", "goal": "Clear Free vs. Paid plans, limits, billing cadence, and upgrade trigger." },
+        { "id": "faq", "goal": "Concise direct answers covering data ownership, limits, and cancellation." },
+        { "id": "cta", "goal": "Direct entry into free start or demo booking." }
+      ],
+      "uiStates": ["default", "loading-skeleton", "empty", "error-boundary", "unauthenticated", "authenticated", "reduced-motion"]
+    },
+    "portfolio": {
+      "label": "Portfolio / Creative Studio",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "Static (SSG) with optimized AVIF/WebP imagery and crisp View Transitions",
+      "schemaTypes": ["Person", "Organization", "CreativeWork", "BreadcrumbList"],
+      "routes": ["/", "/work", "/work/[slug]", "/about", "/contact"],
+      "homeSections": [
+        { "id": "hero", "goal": "Role, point of view, and strongest project frame visible immediately." },
+        { "id": "selected-work", "goal": "Curated index of real projects with varied visual rhythm." },
+        { "id": "case-spotlight", "goal": "Deep dive on one signature project (problem, constraint, result)." },
+        { "id": "capabilities", "goal": "Plain list of what you actually deliver and what you don't." },
+        { "id": "process", "goal": "How engagements work from kickoff to launch." },
+        { "id": "contact", "goal": "Direct availability, email/form, timezone, and response expectation." }
+      ],
+      "uiStates": ["default", "image-loading", "empty-filter", "form-success", "reduced-motion"]
+    },
+    "ecommerce": {
+      "label": "E-Commerce / Digital Store",
+      "preferredStacks": ["nextjs", "astro"],
+      "rendering": "SSR/ISR for product catalog, prices, inventory, and Merchant/Product JSON-LD",
+      "schemaTypes": ["Organization", "Product", "Offer", "BreadcrumbList", "FAQPage"],
+      "routes": ["/", "/products", "/products/[slug]", "/cart", "/checkout", "/shipping-returns", "/contact"],
+      "homeSections": [
+        { "id": "hero", "goal": "Lead product photography or interactive view + price context + clear shop link." },
+        { "id": "collection", "goal": "Filterable products with consistent aspect ratios and live availability." },
+        { "id": "craft-detail", "goal": "Close-up evidence of materials, dimensions, or specs." },
+        { "id": "comparison", "goal": "Help buyers choose between variants or bundles cleanly." },
+        { "id": "shipping-returns", "goal": "Transparent delivery regions, lead times, warranty, and return policy." },
+        { "id": "faq", "goal": "Clear answers on sizing, care, tax, and payment methods." },
+        { "id": "cta", "goal": "Direct path to best-seller or full collection." }
+      ],
+      "uiStates": ["default", "loading", "out-of-stock", "cart-empty", "checkout-error", "order-confirmed", "reduced-motion"]
+    },
+    "place": {
+      "label": "Physical Place / Hospitality / Event",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "Static (SSG) with LocalBusiness/Event schema, maps, hours, and mobile-first booking",
+      "schemaTypes": ["LocalBusiness", "Event", "BreadcrumbList", "FAQPage"],
+      "routes": ["/", "/visit", "/rooms-or-menu", "/pricing", "/contact"],
+      "homeSections": [
+        { "id": "hero", "goal": "Authentic place photography + location + main booking/visit action." },
+        { "id": "overview", "goal": "What first-timers should expect, hours, and access details." },
+        { "id": "spaces", "goal": "Visual tour of key rooms, tables, or stages with real proportions." },
+        { "id": "rates", "goal": "Prices together with conditions, deposits, and cancellation terms." },
+        { "id": "directions", "goal": "Address, transit, parking, accessibility info, and map link." },
+        { "id": "faq", "goal": "Practical answers (check-in, dietary, equipment, kids, weather)." },
+        { "id": "book-cta", "goal": "Fast mobile-friendly booking or inquiry action." }
+      ],
+      "uiStates": ["default", "closed-hours", "sold-out", "form-error", "form-success", "reduced-motion"]
+    },
+    "docs": {
+      "label": "Documentation / Knowledge Base",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "100% SSG + static Pagefind search + /llms.txt + raw .md page mirrors",
+      "schemaTypes": ["TechArticle", "WebSite", "BreadcrumbList", "HowTo"],
+      "routes": ["/", "/docs/quickstart", "/docs/guides/[slug]", "/docs/reference/[slug]", "/llms.txt"],
+      "homeSections": [
+        { "id": "hero", "goal": "Instant search bar + copyable quickstart + clear product summary." },
+        { "id": "paths", "goal": "Role-based entry cards (First app, API reference, Migration, Troubleshooting)." },
+        { "id": "architecture", "goal": "Crisp overview diagram explaining core concepts." },
+        { "id": "examples", "goal": "Verified runnable snippets with expected output." },
+        { "id": "changelog-link", "goal": "Version status, compatibility matrix, and update feed." }
+      ],
+      "uiStates": ["default", "search-empty", "search-results", "mobile-drawer", "reduced-motion"]
+    },
+    "editorial": {
+      "label": "Editorial / Magazine / Blog",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "SSG with RSS/Atom, author entity schema, datePublished/dateModified, and /llms.txt",
+      "schemaTypes": ["Article", "Person", "Organization", "BreadcrumbList"],
+      "routes": ["/", "/articles", "/articles/[slug]", "/authors/[slug]", "/about", "/rss.xml"],
+      "homeSections": [
+        { "id": "lead-story", "goal": "Featured original essay with author, date, and sharp thesis." },
+        { "id": "latest-index", "goal": "Clean chronological list with topic filter and reading time." },
+        { "id": "topics", "goal": "Structured pillar hubs for topical depth and internal linking." },
+        { "id": "newsletter", "goal": "Honest frequency, sample issue link, and privacy notice." },
+        { "id": "about", "goal": "Editorial standards, correction policy, and team identity." }
+      ],
+      "uiStates": ["default", "empty-topic", "form-error", "form-success", "reduced-motion"]
+    },
+    "dashboard": {
+      "label": "Web Dashboard / Internal Tool",
+      "preferredStacks": ["nextjs", "tanstack-start", "vite-react"],
+      "rendering": "Authenticated client interactivity with SSR/streaming shell; robots disallow /app",
+      "schemaTypes": [],
+      "routes": ["/login", "/app", "/app/items", "/app/items/[id]", "/app/analytics", "/app/settings"],
+      "homeSections": [
+        { "id": "primary-task", "goal": "Open directly into live queue, canvas, or key metrics — zero marketing fluff." },
+        { "id": "filters-and-totals", "goal": "Keep controls beside the evidence they change; reconcile sums after filtering." },
+        { "id": "detail-inspector", "goal": "Inspect and edit records without losing list scroll or URL filter state." },
+        { "id": "states", "goal": "Explicit loading skeletons, empty states with next step, inline error recovery, and undo." }
+      ],
+      "uiStates": ["default", "loading-skeleton", "empty", "error-retry", "conflict-warning", "saving", "saved", "offline", "reduced-motion"]
+    },
+    "product": {
+      "label": "Single Product Showcase",
+      "preferredStacks": ["astro", "nextjs"],
+      "rendering": "SSG/SSR with Product/Offer JSON-LD, high-res AVIF/WebP, optional lazy 3D island",
+      "schemaTypes": ["Product", "Offer", "Organization", "FAQPage"],
+      "routes": ["/", "/specs", "/buy", "/support", "/warranty"],
+      "homeSections": [
+        { "id": "hero", "goal": "Hero shot or interactive model + one key differentiator + clear next action." },
+        { "id": "mechanism", "goal": "Demonstrate how the product actually works or changes in use." },
+        { "id": "materials", "goal": "Close-up detail proving build quality and finish options." },
+        { "id": "specs", "goal": "Clean semantic specification table (size, weight, compatibility, limits)." },
+        { "id": "comparison", "goal": "Honest side-by-side vs. alternative versions or sizes." },
+        { "id": "faq", "goal": "Warranty, shipping, repairability, and compatibility answers." },
+        { "id": "order", "goal": "Exact price, included items, lead time, and purchase action." }
+      ],
+      "uiStates": ["default", "variant-switch", "loading-3d", "fallback-still", "sold-out", "reduced-motion"]
+    }
+  }
+}

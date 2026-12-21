@@ -1,0 +1,14 @@
+# Colopha
+
+> Start-to-end open-source web studio for coding agents.
+
+Canonical site: https://colopha.com
+Updated: 2026-12-21
+
+## Key Pages
+- [Home](https://colopha.com/)
+
+## Indexing Notes
+- Full content is served in semantic HTML.
+- Sitemap: https://colopha.com/sitemap.xml
+- Note: llms.txt complements clean HTML and JSON-LD; it does not replace traditional search indexing.

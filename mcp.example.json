@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "colopha": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/colopha/mcp/server.mjs"
+      ]
+    }
+  }
+}

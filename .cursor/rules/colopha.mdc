@@ -1,0 +1,14 @@
+---
+description: End-to-end React web studio, stack advisor, and SEO/GEO auditor for any AI agent.
+alwaysApply: false
+---
+
+Follow `SKILL.md` and `AGENTS.md` in this repository for the 8-phase Colopha workflow:
+1. Classify site & extract real proof (`modules/01-discovery.md`)
+2. Decide React stack & Free vs. Paid blueprint (`cli/index.mjs decide`)
+3. Pick original anti-slop direction (`cli/index.mjs direct`)
+4. Generate WCAG-verified Tailwind v4 tokens (`cli/index.mjs tokens`)
+5. Plan routes, RSC/SSG rendering & UI states (`cli/index.mjs plan-pages`)
+6. Build components, purposeful motion & optimized assets
+7. Generate Google/Bing/IndexNow + LLM/AI search kit (`cli/index.mjs search-kit`)
+8. Run `audit-search`, `audit-design`, and browser QA before launch

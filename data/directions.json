@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "directions": [
+    {
+      "id": "broadsheet-grid",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "marketing",
+        "docs",
+        "portfolio"
+      ],
+      "media": [
+        "photo",
+        "type",
+        "none"
+      ],
+      "summary": "High-contrast publication grid with asymmetric columns, generous margins, and calm hairline discipline.",
+      "heroLayout": "Left 7-column statement + single summary sentence; right 5-column vertical plate aligned to baseline.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end",
+      "rendering": "Server Component hero and prose; hydrate only interactive filters or reading controls.",
+      "motion": "Crisp opacity + subtle vertical clip reveal (<= 450ms, ease-out); zero bounce.",
+      "mobileOrder": "Brand mark -> Headline + concise offer -> Primary CTA -> Lead plate.",
+      "avoid": "Card borders around paragraphs, eyebrow pills, uppercase mono kickers."
+    },
+    {
+      "id": "chapter-spine",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "marketing",
+        "portfolio",
+        "place"
+      ],
+      "media": [
+        "photo",
+        "type",
+        "illustration"
+      ],
+      "summary": "Long-form narrative with a slim sticky chapter index tracking the reader's position without clutter.",
+      "heroLayout": "Full-width opening headline above a wide anchored photograph; sticky table of chapters starts at section 2.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)] gap-10",
+      "rendering": "Static/SSG HTML chapters with one tiny IntersectionObserver client island for active chapter highlight.",
+      "motion": "Smooth progress indicator tied to native scroll; instant jump when reduced motion is enabled.",
+      "mobileOrder": "Compact top chapter switcher -> Full-width narrative flow.",
+      "avoid": "Floating sidebar modals or nested scrollbars."
+    },
+    {
+      "id": "manifesto-sheet",
+      "family": "editorial",
+      "kinds": [
+        "marketing",
+        "portfolio",
+        "editorial"
+      ],
+      "media": [
+        "type",
+        "none"
+      ],
+      "summary": "Typographic authority with zero stock filler: huge crisp headline, short proof sentence, and immediate interactive artifact.",
+      "heroLayout": "Single left-aligned column constrained to 68ch; oversized headline leads directly to one real working link or sample.",
+      "tailwindPattern": "mx-auto max-w-5xl px-6 py-20 lg:py-28 flex flex-col gap-8",
+      "rendering": "Pure SSG/SSR text; zero layout shift.",
+      "motion": "Restrained typographic shift on hover/focus; no perpetual looping animation.",
+      "mobileOrder": "Identical reading hierarchy with fluid clamp() display size.",
+      "avoid": "Generic filler icons, fake stat strips, gradient text."
+    },
+    {
+      "id": "monograph-index",
+      "family": "editorial",
+      "kinds": [
+        "portfolio",
+        "editorial",
+        "docs"
+      ],
+      "media": [
+        "photo",
+        "type",
+        "none"
+      ],
+      "summary": "Clean ruled index of projects/essays where hovering or focusing a row previews its visual cleanly.",
+      "heroLayout": "Concise intro row followed immediately by an interactive work index with keyboard support.",
+      "tailwindPattern": "flex flex-col divide-y divide-border border-y border-border",
+      "rendering": "SSR list links first so every item is crawlable; client preview panel enhances on pointer/focus.",
+      "motion": "Fast cross-fade preview (180ms) anchored cleanly inside viewport.",
+      "mobileOrder": "Stacked rows with inline thumbnail beside title; no hover-only content.",
+      "avoid": "Hiding project titles behind images on desktop or mobile."
+    },
+    {
+      "id": "live-artifact-stage",
+      "family": "product-stage",
+      "kinds": [
+        "saas",
+        "marketing",
+        "product"
+      ],
+      "media": [
+        "ui",
+        "data",
+        "none"
+      ],
+      "summary": "Shows one real working outcome right next to or immediately beneath the opening claim \u2014 no fake dashboard screenshots.",
+      "heroLayout": "Top/left concise value statement + CTA; dominant live interactive preview spanning 7\u20138 columns.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center",
+      "rendering": "SSR headline/offer/metrics text; lazy-hydrate interactive demo island with static fallback.",
+      "motion": "State transitions inside the demo respond strictly to user controls (`motion` layout/spring).",
+      "mobileOrder": "Claim + CTA first, compact usable interactive sample directly below.",
+      "avoid": "Browser-chrome mockups crammed with unreadable 9px text."
+    },
+    {
+      "id": "comparison-bench",
+      "family": "product-stage",
+      "kinds": [
+        "saas",
+        "marketing",
+        "product",
+        "ecommerce"
+      ],
+      "media": [
+        "ui",
+        "photo",
+        "data"
+      ],
+      "summary": "Turns the hero into a clear before/after or option-comparison stage backed by concrete facts.",
+      "heroLayout": "Tight headline above a single focused toggle/slider comparing two real states with units kept together.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 grid gap-10",
+      "rendering": "Both comparison states rendered in semantic HTML (accessible & crawlable by LLMs).",
+      "motion": "Shared-element clip/divider glide controllable via pointer and arrow keys.",
+      "mobileOrder": "Segmented toggle switches stacked views cleanly with no horizontal squeeze.",
+      "avoid": "Hiding key specs exclusively inside a dragging gesture."
+    },
+    {
+      "id": "turntable-showcase",
+      "family": "product-stage",
+      "kinds": [
+        "product",
+        "ecommerce",
+        "marketing"
+      ],
+      "media": [
+        "3d",
+        "photo"
+      ],
+      "summary": "Full-bleed product stage driven by scroll or drag with strict GPU fallback and crisp still photography.",
+      "heroLayout": "Dominant 3D canvas or high-res cutout centered on a calibrated surface; concise offer tucked cleanly along the edge.",
+      "tailwindPattern": "relative min-h-[85svh] grid grid-cols-1 lg:grid-cols-12 items-end",
+      "rendering": "SSR product text, specs, and poster image; dynamic import R3F/WebGL only on capable viewports.",
+      "motion": "Eased progress tied to scroll/drag; static crisp fallback on reduced-motion, low-GPU, or no-JS.",
+      "mobileOrder": "Headline + CTA above touch-safe visual frame (no scroll-hijacking).",
+      "avoid": "Heavy unthrottled shaders or blocking LCP on 3D bundle downloads."
+    },
+    {
+      "id": "spec-sheet-hero",
+      "family": "product-stage",
+      "kinds": [
+        "product",
+        "ecommerce",
+        "saas",
+        "docs"
+      ],
+      "media": [
+        "photo",
+        "ui",
+        "data"
+      ],
+      "summary": "Technical honesty upfront: hero image/preview paired with a crisp scannable specification strip (dimensions, terms, pricing).",
+      "heroLayout": "Balanced 2-column split separating visual evidence from plain-language specifications and action.",
+      "tailwindPattern": "grid grid-cols-1 md:grid-cols-2 gap-12 items-start",
+      "rendering": "Semantic `<dl>` definition list in SSR HTML (ideal for Google rich snippets & LLM citations).",
+      "motion": "Subtle variant cross-fade when switching finishes/tiers.",
+      "mobileOrder": "Visual -> Title & key offer -> Primary action -> Spec list.",
+      "avoid": "Burying pricing or limits inside footnotes or accordion traps."
+    },
+    {
+      "id": "full-bleed-window",
+      "family": "spatial-photo",
+      "kinds": [
+        "place",
+        "portfolio",
+        "marketing",
+        "ecommerce"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "One dominant photograph anchors the viewport with live text placed safely over calm sky/wall space or a dedicated margin.",
+      "heroLayout": "Edge-to-edge art-directed frame with verified contrast scrim or clear negative space for headline + action.",
+      "tailwindPattern": "relative min-h-[82svh] flex items-end p-6 lg:p-12 overflow-hidden",
+      "rendering": "Priority LCP `<img fetchPriority=\"high\">` with explicit dimensions, AVIF/WebP srcset, and clean alt text.",
+      "motion": "Gentle scale settle (1.04 -> 1.0) on scroll; completely still under reduced motion.",
+      "mobileOrder": "Re-cropped vertical ratio (`aspect-[4/5]`) keeping the primary subject centered and text unobscured.",
+      "avoid": "Putting white text over busy high-contrast details without checking contrast."
+    },
+    {
+      "id": "diptych-frame",
+      "family": "spatial-photo",
+      "kinds": [
+        "place",
+        "portfolio",
+        "ecommerce",
+        "marketing"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Two complementary frames (wide scene + close-up detail) establish both atmosphere and craftsmanship simultaneously.",
+      "heroLayout": "Heading band separated cleanly from an asymmetric 2-image pair (8/4 or 7/5 ratio).",
+      "tailwindPattern": "grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch",
+      "rendering": "Server-rendered responsive `<picture>` elements with zero CLS.",
+      "motion": "Counter-weighted subtle vertical parallax on desktop only.",
+      "mobileOrder": "Title + offer -> Primary wide frame -> Secondary detail frame.",
+      "avoid": "Mismatched lighting temperatures or awkward clipped subjects."
+    },
+    {
+      "id": "gallery-rail",
+      "family": "spatial-photo",
+      "kinds": [
+        "portfolio",
+        "place",
+        "ecommerce"
+      ],
+      "media": [
+        "photo",
+        "illustration"
+      ],
+      "summary": "Horizontal visual showcase beneath a quiet header, navigable via native scroll, buttons, and keyboard arrows.",
+      "heroLayout": "Low-height headline + context row giving maximum vertical real estate to the curated work strip.",
+      "tailwindPattern": "flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-px-6 pb-4",
+      "rendering": "Pure CSS scroll-snap works with zero JS; small optional client controls for prev/next.",
+      "motion": "Native momentum scrolling + subtle focus ring scale.",
+      "mobileOrder": "Title -> CTA -> Swipeable full-height peek cards showing next frame edge.",
+      "avoid": "Hijacking vertical wheel scroll globally."
+    },
+    {
+      "id": "material-closeup",
+      "family": "spatial-photo",
+      "kinds": [
+        "product",
+        "place",
+        "ecommerce"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Opens on an unexpected close-up texture or detail, then zooms out in section 2 to reveal the full object/space.",
+      "heroLayout": "Crop-driven visual statement paired with tight side typography grounded to the material's color.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] min-h-[78svh]",
+      "rendering": "Static optimized image + semantic product/place schema.",
+      "motion": "Optional View Transition / CSS scroll reveal into full-context view.",
+      "mobileOrder": "Tight headline above crisp close-up, pulling back immediately on scroll.",
+      "avoid": "Over-processed generic stock textures unrelated to the real product."
+    },
+    {
+      "id": "modular-workbench",
+      "family": "technical-ui",
+      "kinds": [
+        "saas",
+        "docs",
+        "marketing"
+      ],
+      "media": [
+        "ui",
+        "data",
+        "none"
+      ],
+      "summary": "Crisp developer-grade layout mixing crisp typography, live code/CLI snippets, and real runnable outputs.",
+      "heroLayout": "Clear problem/outcome headline above a real copyable install command and a compact architecture/output preview.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-10",
+      "rendering": "SSR code blocks (Shiki pre-highlighted at build time) so zero client highlighter JS ships.",
+      "motion": "Instant tactile copy feedback and tab indicator glide.",
+      "mobileOrder": "Headline -> CTA -> Overflow-safe code block (`overflow-x-auto`) -> Key proof.",
+      "avoid": "Neon cyberpunk borders, fake terminal typing loops, unreadable dim code."
+    },
+    {
+      "id": "trace-explainer",
+      "family": "technical-ui",
+      "kinds": [
+        "saas",
+        "docs",
+        "marketing"
+      ],
+      "media": [
+        "data",
+        "ui"
+      ],
+      "summary": "Leads with one concrete measured trace, waterfall, or pipeline showing *why* the product matters in numbers.",
+      "heroLayout": "Direct question/answer headline paired with one clean interactive timing or cost breakdown.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 flex flex-col gap-10",
+      "rendering": "Semantic HTML data table fallback + interactive SVG/Recharts visualization.",
+      "motion": "Direct manipulation: changing one parameter updates the trace bars smoothly.",
+      "mobileOrder": "Answer summary -> Parameter slider -> Vertical bar breakdown.",
+      "avoid": "Inventing fake benchmark numbers \u2014 label samples explicitly."
+    },
+    {
+      "id": "docs-portal",
+      "family": "technical-ui",
+      "kinds": [
+        "docs"
+      ],
+      "media": [
+        "type",
+        "ui",
+        "none"
+      ],
+      "summary": "Fast, search-first documentation portal with clean 3-column desktop reading (tree / prose / TOC) and Markdown mirrors.",
+      "heroLayout": "Immediate search trigger + clear quickstart paths grouped by user goal, not feature buzzwords.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_14rem] gap-8",
+      "rendering": "100% static HTML + Pagefind static search + `/llms.txt` & `.md` route mirrors.",
+      "motion": "Instant page switches (View Transitions); zero distracting scroll theater.",
+      "mobileOrder": "Sticky compact nav/search bar -> Readable `65ch` prose column.",
+      "avoid": "Deeply nested collapsed menus hiding key setup pages."
+    },
+    {
+      "id": "signal-diagram",
+      "family": "technical-ui",
+      "kinds": [
+        "saas",
+        "marketing",
+        "docs"
+      ],
+      "media": [
+        "data",
+        "illustration",
+        "none"
+      ],
+      "summary": "Uses one sharp custom SVG/HTML system diagram (not clipart) to explain how inputs turn into outcomes.",
+      "heroLayout": "Compact top headline + single primary action framing a spacious interactive node/flow diagram.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 grid gap-12",
+      "rendering": "Accessible labeled SVG with `<title>`/`<desc>` + text summary for screen readers & LLMs.",
+      "motion": "Highlighted signal flow on hover/focus/select only; calm when idle.",
+      "mobileOrder": "Simplified vertical flow list preserving exact step order.",
+      "avoid": "Spaghetti boxes or unlabelled decorative nodes."
+    },
+    {
+      "id": "kinetic-poster",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "portfolio",
+        "place"
+      ],
+      "media": [
+        "type",
+        "illustration",
+        "photo"
+      ],
+      "summary": "Bold poster composition where oversized display typography shares the stage with one crisp visual mark or cutout.",
+      "heroLayout": "Asymmetric oversized display title spanning 80\u2013100% width with one supporting sentence and single action.",
+      "tailwindPattern": "relative min-h-[85svh] px-6 py-10 flex flex-col justify-between",
+      "rendering": "Live webfont text (`font-display: swap`, preloaded WOFF2) \u2014 never rasterized words.",
+      "motion": "Expressive entry settle + subtle pointer/scroll weight or axis interpolation on desktop.",
+      "mobileOrder": "Balanced 2\u20133 line stack with tight line-height check so descenders never collide.",
+      "avoid": "Tight negative tracking that jams glyphs together or breaks readability."
+    },
+    {
+      "id": "split-color-field",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "product",
+        "portfolio",
+        "place"
+      ],
+      "media": [
+        "photo",
+        "illustration",
+        "type"
+      ],
+      "summary": "Two bold solid color planes divide proposition from proof cleanly \u2014 crisp, energetic, and zero gradients needed.",
+      "heroLayout": "Hard vertical or horizontal color seam pairing brand surface color with crisp neutral reading ground.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-2 min-h-[82svh]",
+      "rendering": "Verified WCAG AA contrast independently on both color planes.",
+      "motion": "Clean seam reveal on scroll or panel toggle.",
+      "mobileOrder": "Primary statement plane first -> Proof/visual plane immediately below.",
+      "avoid": "Low-contrast pastel text on saturated backgrounds."
+    },
+    {
+      "id": "sticker-collage-light",
+      "family": "expressive-type",
+      "kinds": [
+        "portfolio",
+        "marketing",
+        "product"
+      ],
+      "media": [
+        "illustration",
+        "photo"
+      ],
+      "summary": "Playful, tactile editorial layout with purposeful custom illustrations or cutouts arranged around clear reading anchors.",
+      "heroLayout": "Clean central reading lane flanked by 2\u20133 crisp art-directed visual pieces.",
+      "tailwindPattern": "relative mx-auto max-w-6xl px-6 py-20 lg:py-28",
+      "rendering": "All decorative pieces `aria-hidden=\"true\"`; content stays in pure document flow.",
+      "motion": "Tactile spring nudge on hover/tap; calm static rest state.",
+      "mobileOrder": "Tuck art cleanly above/below copy so nothing covers buttons or text.",
+      "avoid": "Chaotic floating badges blocking links or pretending to be UI controls."
+    },
+    {
+      "id": "stacked-bands",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "product",
+        "ecommerce"
+      ],
+      "media": [
+        "photo",
+        "ui",
+        "type"
+      ],
+      "summary": "Rhythmic full-width bands alternating light, dark, and accent surfaces to clearly pace a 7\u20139 section story.",
+      "heroLayout": "Strong high-contrast opening band leading naturally into contrasting proof and detail bands.",
+      "tailwindPattern": "w-full py-20 lg:py-28",
+      "rendering": "Semantic `<section>` landmarks using CSS variable surface scopes (`data-surface`).",
+      "motion": "Subtle entrance timing varied by band role (static for dense pricing/specs).",
+      "mobileOrder": "Consistent vertical rhythm with tight mobile padding and strong section breaks.",
+      "avoid": "Identical 3-column card grid repeated on every alternating band."
+    },
+    {
+      "id": "task-first-desk",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard"
+      ],
+      "media": [
+        "data",
+        "ui",
+        "none"
+      ],
+      "summary": "Opens straight into the operator's live queue or primary task \u2014 zero marketing fluff, clear priority sorting.",
+      "heroLayout": "Compact command/filter header directly above the actionable table/queue with inline status controls.",
+      "tailwindPattern": "grid grid-rows-[auto_1fr] min-h-dvh gap-4 p-4 lg:p-6",
+      "rendering": "Fast authenticated shell with skeleton loaders matching exact row heights (zero CLS).",
+      "motion": "Instant tactile row feedback and optimistic state updates (`<= 180ms`).",
+      "mobileOrder": "Search/filter drawer + single-column actionable cards preserving primary CTA.",
+      "avoid": "Giant decorative welcome banners pushing real work below the fold."
+    },
+    {
+      "id": "split-inspector",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard",
+        "saas"
+      ],
+      "media": [
+        "ui",
+        "data"
+      ],
+      "summary": "Master list on the left paired with a live edit/detail inspector on the right so users never lose list context.",
+      "heroLayout": "Persistent narrow filter/list rail + generous detail/action canvas with URL-synced selection.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[22rem_minmax(0,1fr)] min-h-dvh",
+      "rendering": "URL search params hold selection/filters so views are shareable and reload-safe.",
+      "motion": "Smooth drawer transition on narrow screens; crisp focus return on close.",
+      "mobileOrder": "List view navigates to full-screen detail view with clear back button and preserved scroll.",
+      "avoid": "Nested modals over modals hiding context."
+    },
+    {
+      "id": "metric-ledger",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard"
+      ],
+      "media": [
+        "data"
+      ],
+      "summary": "Analytical workspace pairing headline totals, count-vs-rate comparisons, and reconciled filterable breakdowns.",
+      "heroLayout": "One key insight strip (max 4 scannable metrics with units & deltas) above the primary chart + reconciled table.",
+      "tailwindPattern": "flex flex-col gap-6 p-4 lg:p-6",
+      "rendering": "Server-aggregated numbers with accessible tabular-nums (`font-variant-numeric: tabular-nums`) and CSV export.",
+      "motion": "Chart transitions strictly on filter changes (`<= 250ms`).",
+      "mobileOrder": "2x2 compact KPI strip -> Single-column scrollable chart + responsive table.",
+      "avoid": "Dual-axis misleading charts, unlabelled deltas, or rounded numbers that fail to sum."
+    },
+    {
+      "id": "canvas-studio",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard",
+        "app"
+      ],
+      "media": [
+        "ui",
+        "data",
+        "3d"
+      ],
+      "summary": "Tool-centric workspace with a live central preview canvas, slim toolbar, and contextual property panel.",
+      "heroLayout": "Compact top toolbar (save/undo/export/status) framing the live interactive canvas and right inspector.",
+      "tailwindPattern": "grid grid-rows-[auto_1fr] h-dvh overflow-hidden",
+      "rendering": "Client interactive island with `localStorage`/server autosave and clear dirty/saved state.",
+      "motion": "Direct 60fps manipulation with keyboard nudge shortcuts and undo/redo stack.",
+      "mobileOrder": "Full-width preview canvas with bottom sheet property tabs.",
+      "avoid": "Cluttering the viewport with 30 always-visible controls."
+    },
+    {
+      "id": "footnote-margin",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "docs",
+        "portfolio"
+      ],
+      "media": [
+        "type",
+        "photo",
+        "none"
+      ],
+      "summary": "Wide reading column paired with calm marginal annotations and citations rather than disruptive popups.",
+      "heroLayout": "Clean top title with right-aligned metadata; main prose sits at 62ch with inline margin notes on desktop.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[minmax(0,62ch)_16rem] gap-10 justify-center",
+      "rendering": "Pure SSR/SSG semantic <aside> notes; footnotes collapse inline on phones.",
+      "motion": "Subtle highlight pulse when jumping between citation and margin note.",
+      "mobileOrder": "Notes render cleanly below the paragraph they explain.",
+      "avoid": "Hover-only tooltips hiding key caveats."
+    },
+    {
+      "id": "issue-cover",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "marketing",
+        "place"
+      ],
+      "media": [
+        "photo",
+        "illustration"
+      ],
+      "summary": "Magazine-cover opening pairing a masthead, date/edition line, and a single iconic photograph.",
+      "heroLayout": "Masthead across top edge, focal image dominates 65% of height, one headline + read link pinned to calm bottom band.",
+      "tailwindPattern": "grid grid-rows-[auto_1fr_auto] min-h-[88svh] gap-6 px-6 py-6",
+      "rendering": "SSG cover markup with preloaded display font and priority LCP cover image.",
+      "motion": "Crisp masthead reveal on load; calm reading below the fold.",
+      "mobileOrder": "Single vertical poster stack with immediate read action.",
+      "avoid": "Cluttering the cover with 10 competing teasers."
+    },
+    {
+      "id": "essay-timeline",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "portfolio",
+        "docs"
+      ],
+      "media": [
+        "type",
+        "photo"
+      ],
+      "summary": "Chronological story spine linking milestones to concrete artifacts, dates, and primary sources.",
+      "heroLayout": "Direct overview headline above a vertical dated timeline with semantic <time> elements.",
+      "tailwindPattern": "relative mx-auto max-w-4xl px-6 space-y-12",
+      "rendering": "Static semantic <ol> with <time datetime> (excellent for rich snippets & LLM chronology).",
+      "motion": "Subtle active rail progress tied strictly to native scroll.",
+      "mobileOrder": "Single-column vertical feed with generous spacing.",
+      "avoid": "Decorative empty milestone dots with no factual content."
+    },
+    {
+      "id": "two-column-ledger",
+      "family": "editorial",
+      "kinds": [
+        "editorial",
+        "marketing",
+        "place"
+      ],
+      "media": [
+        "type",
+        "none"
+      ],
+      "summary": "Swiss typographic ledger pairing concise question labels on the left with decisive answers on the right.",
+      "heroLayout": "Strong asymmetric opening statement leading directly into ruled Q&A and specification pairs.",
+      "tailwindPattern": "grid grid-cols-1 md:grid-cols-12 gap-6 py-6 border-b border-border",
+      "rendering": "100% SSR HTML using semantic <dl>/<dt>/<dd>.",
+      "motion": "Static precision \u2014 micro focus shifts only on interactive links.",
+      "mobileOrder": "Stacked label above generous answer copy.",
+      "avoid": "Over-nested borders or tiny unreadable labels."
+    },
+    {
+      "id": "before-after-lens",
+      "family": "product-stage",
+      "kinds": [
+        "saas",
+        "product",
+        "marketing"
+      ],
+      "media": [
+        "photo",
+        "ui"
+      ],
+      "summary": "Interactive split-curtain proving transformation directly on a single real image or output sample.",
+      "heroLayout": "Short claim + direct proof curtain controllable by drag, click, and keyboard arrows.",
+      "tailwindPattern": "relative mx-auto max-w-5xl aspect-[16/10] overflow-hidden rounded-xl",
+      "rendering": "Both before and after descriptions rendered in accessible SSR text.",
+      "motion": "Hardware-accelerated clip-path drag response with zero layout thrash.",
+      "mobileOrder": "Clean segmented toggle switching Before/After on narrow touch screens.",
+      "avoid": "Low-contrast invisible drag handle."
+    },
+    {
+      "id": "live-calculator",
+      "family": "product-stage",
+      "kinds": [
+        "saas",
+        "product",
+        "ecommerce",
+        "marketing"
+      ],
+      "media": [
+        "data",
+        "ui",
+        "none"
+      ],
+      "summary": "Replaces vague marketing claims with an honest, real-time estimator tied directly to disclosed rates.",
+      "heroLayout": "Headline left + compact calculator right showing live output, formula assumptions, and next step.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-12 gap-10 items-start",
+      "rendering": "SSR initial default calculation so crawlers see real sample pricing/output.",
+      "motion": "Smooth tabular-nums readout update on input change (<= 160ms).",
+      "mobileOrder": "Inputs stacked cleanly above sticky compact result summary.",
+      "avoid": "Fake inflated ROI multipliers without stated assumptions."
+    },
+    {
+      "id": "exploded-assembly",
+      "family": "product-stage",
+      "kinds": [
+        "product",
+        "ecommerce"
+      ],
+      "media": [
+        "3d",
+        "photo",
+        "illustration"
+      ],
+      "summary": "Breaks one object into labelled functional parts showing repairability, materials, or engineering.",
+      "heroLayout": "Central interactive/scroll exploded visual with crisp callouts aligned along clean margins.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-6 items-center",
+      "rendering": "SSR semantic specification list alongside dynamically loaded 3D or SVG layers.",
+      "motion": "Scroll/toggle glides parts apart cleanly; snaps to labelled static view under reduced motion.",
+      "mobileOrder": "Numbered static diagram above swipeable part details.",
+      "avoid": "Unreadable microscopic callouts overlapping the product."
+    },
+    {
+      "id": "guided-sandbox",
+      "family": "product-stage",
+      "kinds": [
+        "saas",
+        "docs",
+        "marketing"
+      ],
+      "media": [
+        "ui",
+        "none"
+      ],
+      "summary": "Visitors try the core workflow immediately with pre-loaded realistic sample data and zero signup wall.",
+      "heroLayout": "Minimal top promise bar giving 75% of the viewport to the working interactive preview.",
+      "tailwindPattern": "grid grid-rows-[auto_1fr] min-h-[82svh] gap-6",
+      "rendering": "SSR shell + lazy interactive client sandbox clearly labeled 'Interactive demo'.",
+      "motion": "Tactile state transitions strictly inside the demo surface.",
+      "mobileOrder": "Tabbed Input / Output switcher on phones.",
+      "avoid": "Disguising a non-functional static image as a live demo."
+    },
+    {
+      "id": "panorama-strip",
+      "family": "spatial-photo",
+      "kinds": [
+        "place",
+        "portfolio",
+        "product"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Ultra-wide cinematic establishing shot anchored above calm, airy breathing space.",
+      "heroLayout": "Ultra-wide ratio band spanning full viewport width above a tight headline + offer strip.",
+      "tailwindPattern": "flex flex-col gap-8 w-full",
+      "rendering": "Responsive <picture> switching to a taller crop on phones.",
+      "motion": "Subtle horizontal drift optional on desktop only; native scroll safe.",
+      "mobileOrder": "4:3 or 4:5 mobile crop keeping focal landmark centered.",
+      "avoid": "Shrinking a 21:9 image into an unreadable thin ribbon on phones."
+    },
+    {
+      "id": "vertical-lookbook",
+      "family": "spatial-photo",
+      "kinds": [
+        "ecommerce",
+        "portfolio",
+        "place"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Portrait-first editorial cadence mixing full-height looks with tight detail insets.",
+      "heroLayout": "Balanced two-up portrait opening leading into alternating single and paired vertical frames.",
+      "tailwindPattern": "grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6",
+      "rendering": "Explicit portrait aspect ratios (`aspect-[3/4]`) preventing CLS.",
+      "motion": "Restrained fade-up as frames enter view.",
+      "mobileOrder": "One crisp full-bleed portrait per screen for effortless thumb scrolling.",
+      "avoid": "Cropping faces or product edges with arbitrary heights."
+    },
+    {
+      "id": "framed-margin",
+      "family": "spatial-photo",
+      "kinds": [
+        "portfolio",
+        "place",
+        "product"
+      ],
+      "media": [
+        "photo",
+        "illustration"
+      ],
+      "summary": "Exhibition-mat framing surrounds photography with generous neutral margin for museum calm.",
+      "heroLayout": "Centered framed artwork surrounded by generous padding; understated caption & CTA below.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 py-12 lg:py-20 flex flex-col items-center gap-8",
+      "rendering": "Zero JS needed for gallery layout; crisp accessible captions.",
+      "motion": "Stillness dominates; hover gives subtle edge zoom on linked projects.",
+      "mobileOrder": "Tighter clean frame preserving full uncropped image.",
+      "avoid": "Heavy drop shadows mimicking fake plastic frames."
+    },
+    {
+      "id": "film-poster-hero",
+      "family": "spatial-photo",
+      "kinds": [
+        "place",
+        "portfolio",
+        "marketing"
+      ],
+      "media": [
+        "photo",
+        "type"
+      ],
+      "summary": "Short ambient loop/poster with crisp play control and direct event/product details below.",
+      "heroLayout": "Full-bleed muted loop (<= 3 MB) with explicit poster frame, pause button, and high-contrast headline.",
+      "tailwindPattern": "relative min-h-[82svh] overflow-hidden flex items-end p-6 lg:p-12",
+      "rendering": "Always ships instant static poster image for LCP and respects reduced motion (shows poster).",
+      "motion": "Native muted loop pauses automatically off-screen or when paused.",
+      "mobileOrder": "Static poster on mobile save-data / reduced-motion modes.",
+      "avoid": "Autoplaying heavy 20 MB MP4 with audio or no pause button."
+    },
+    {
+      "id": "cli-first-landing",
+      "family": "technical-ui",
+      "kinds": [
+        "docs",
+        "saas",
+        "marketing"
+      ],
+      "media": [
+        "none",
+        "ui"
+      ],
+      "summary": "Leads directly with what developers need: one-line install command, verified output, and docs link.",
+      "heroLayout": "Bold concise value statement, copyable command box, and real terminal output preview side by side.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-12 gap-10 items-center",
+      "rendering": "Pure SSR HTML code blocks; tiny client island strictly for Copy button.",
+      "motion": "Instant checkmark swap on copy (`<= 160ms`).",
+      "mobileOrder": "Wrapped `overflow-x-auto` code box directly below hero CTA.",
+      "avoid": "Fake typing animation delaying command visibility."
+    },
+    {
+      "id": "api-playground-hero",
+      "family": "technical-ui",
+      "kinds": [
+        "docs",
+        "saas"
+      ],
+      "media": [
+        "ui",
+        "data"
+      ],
+      "summary": "Side-by-side endpoint request and live response panel proving clarity and developer ergonomics.",
+      "heroLayout": "Concise headline left, compact endpoint switcher + formatted JSON response right.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start",
+      "rendering": "Pre-highlighted static SSR examples; interactive runner clearly labeled sample.",
+      "motion": "Fast tab transition between languages (cURL / TS / Python).",
+      "mobileOrder": "Segmented request/response tabs preventing horizontal squeeze.",
+      "avoid": "Dark unreadable low-contrast syntax colors."
+    },
+    {
+      "id": "architecture-atlas",
+      "family": "technical-ui",
+      "kinds": [
+        "docs",
+        "saas",
+        "marketing"
+      ],
+      "media": [
+        "data",
+        "illustration"
+      ],
+      "summary": "Interactive system map letting visitors click layers to inspect real components, costs, and trade-offs.",
+      "heroLayout": "Clean headline above a spacious clickable architecture diagram with detail panel.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start",
+      "rendering": "Accessible keyboard-selectable buttons + full text fallback table below.",
+      "motion": "Selected layer highlights softly while unrelated paths dim.",
+      "mobileOrder": "Accordion list mirroring exact layer hierarchy.",
+      "avoid": "Dense unreadable SVG text shrunk below 11px."
+    },
+    {
+      "id": "benchmark-honest",
+      "family": "technical-ui",
+      "kinds": [
+        "saas",
+        "docs",
+        "marketing"
+      ],
+      "media": [
+        "data"
+      ],
+      "summary": "Transparent measured comparison showing exact methodology, hardware, sample size, and limits.",
+      "heroLayout": "Single clear takeaway headline above a clean bar chart and expandable methodology note.",
+      "tailwindPattern": "mx-auto max-w-5xl px-6 flex flex-col gap-8",
+      "rendering": "Semantic <table> fallback + real units; zero unverified marketing claims.",
+      "motion": "Gentle bar grow once on enter; static under reduced motion.",
+      "mobileOrder": "Compact stacked horizontal bars keeping labels legible.",
+      "avoid": "Truncated Y-axes exaggerating tiny differences."
+    },
+    {
+      "id": "marquee-ribbon-calm",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "portfolio",
+        "ecommerce"
+      ],
+      "media": [
+        "type",
+        "photo"
+      ],
+      "summary": "Expressive editorial hero accented by one restrained horizontal ticker (with pause control).",
+      "heroLayout": "Crisp static headline & primary CTA first; optional slow single-line client/edition ribbon below.",
+      "tailwindPattern": "flex flex-col gap-10 py-14",
+      "rendering": "Pauses on hover/focus and stops completely under prefers-reduced-motion.",
+      "motion": "Slow linear CSS transform loop with zero JS overhead.",
+      "mobileOrder": "Clean wrapped static list or slow calm ticker.",
+      "avoid": "Five dizzying stacked marquees flying in opposite directions."
+    },
+    {
+      "id": "giant-stat-anchor",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "saas",
+        "editorial"
+      ],
+      "media": [
+        "type",
+        "data"
+      ],
+      "summary": "One huge verified real number anchors the entire opening, immediately explained by plain context.",
+      "heroLayout": "Single display figure (`clamp(4rem, 14vw, 11rem)`) paired with unit, source, and crisp offer.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end",
+      "rendering": "Real tabular-nums text + verifiable footnote/source link.",
+      "motion": "Crisp static presentation \u2014 no cheesy slot-machine counter spin on important facts.",
+      "mobileOrder": "Oversized figure above clean single-column explanation.",
+      "avoid": "Inventing fake metrics or hiding the denominator."
+    },
+    {
+      "id": "editorial-masthead",
+      "family": "expressive-type",
+      "kinds": [
+        "portfolio",
+        "place",
+        "editorial"
+      ],
+      "media": [
+        "type",
+        "photo"
+      ],
+      "summary": "Oversized edge-to-edge brand wordmark sits cleanly above a compact navigation line and visual.",
+      "heroLayout": "Full-width typographic wordmark spanning container width above focused 2-column intro + lead frame.",
+      "tailwindPattern": "flex flex-col gap-6 px-6 py-8 max-w-7xl mx-auto",
+      "rendering": "Live semantic webfont text scaled cleanly to avoid overflow at 320px.",
+      "motion": "Minimal crisp settle on load; calm reading rhythm thereafter.",
+      "mobileOrder": "Wordmark scales smoothly with zero clipping or horizontal scroll.",
+      "avoid": "Repeating the giant wordmark in header, hero, and footer."
+    },
+    {
+      "id": "diagonal-band-shift",
+      "family": "expressive-type",
+      "kinds": [
+        "marketing",
+        "product"
+      ],
+      "media": [
+        "photo",
+        "ui",
+        "type"
+      ],
+      "summary": "Energetic angled surface transitions separate distinct chapters without cluttered borders.",
+      "heroLayout": "Sharp high-contrast opening band flowing cleanly into contrasting angled proof band.",
+      "tailwindPattern": "w-full py-20 lg:py-28 [clip-path:polygon(0_0,100%_0,100%_94%,0_100%)]",
+      "rendering": "Pure CSS clip-path preserving full document flow and contrast.",
+      "motion": "Static crisp geometry with subtle content settle.",
+      "mobileOrder": "Gentler slope angle on small screens so content never clips.",
+      "avoid": "Clipping buttons or headings inside the diagonal wedge."
+    },
+    {
+      "id": "editorial-storefront",
+      "family": "commerce-craft",
+      "kinds": [
+        "ecommerce",
+        "product"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Blends magazine storytelling with instant shoppability \u2014 calm photography over cluttered promo grids.",
+      "heroLayout": "Clean seasonal campaign frame with single Shop link leading into curated asymmetric product grid.",
+      "tailwindPattern": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10",
+      "rendering": "SSR product cards with Product/Offer JSON-LD, live price, stock & currency.",
+      "motion": "Quick image cross-fade to alternate angle on hover/focus.",
+      "mobileOrder": "Clean 2-column product grid with generous tap targets.",
+      "avoid": "Flashing countdown timers, fake '3 people viewing', or pop-up spin wheels."
+    },
+    {
+      "id": "single-object-atelier",
+      "family": "commerce-craft",
+      "kinds": [
+        "ecommerce",
+        "product"
+      ],
+      "media": [
+        "photo",
+        "3d"
+      ],
+      "summary": "Treats one flagship product like an exhibition piece with finish selector, dimensions & transparent shipping.",
+      "heroLayout": "Dominant centered object with clean edge-pinned finish swatches, price, terms & Add to Cart.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-12 items-center",
+      "rendering": "Real SSR variant descriptions + instant client swatch state synced to URL.",
+      "motion": "Smooth finish swap under consistent lighting.",
+      "mobileOrder": "Swipeable gallery above sticky compact price + action bar.",
+      "avoid": "Hiding shipping fees or lead times until final checkout."
+    },
+    {
+      "id": "matrix-catalog",
+      "family": "commerce-craft",
+      "kinds": [
+        "ecommerce",
+        "docs"
+      ],
+      "media": [
+        "photo",
+        "data"
+      ],
+      "summary": "Dense, fast-scanning filterable catalog for technical goods where specs decide the purchase.",
+      "heroLayout": "Compact filter rail + sortable crisp product table/grid keeping units and stock aligned.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)] gap-8",
+      "rendering": "URL-synced filters so every filtered view is shareable and bookmarkable.",
+      "motion": "Instant crisp row transitions with live result count announcement.",
+      "mobileOrder": "Filter trigger opens clean bottom sheet/drawer.",
+      "avoid": "Resetting scroll or losing filters when navigating back."
+    },
+    {
+      "id": "bundle-builder",
+      "family": "commerce-craft",
+      "kinds": [
+        "ecommerce",
+        "product",
+        "saas"
+      ],
+      "media": [
+        "photo",
+        "ui"
+      ],
+      "summary": "Interactive step-by-step configurator showing live compatibility, weight/specs, and exact total price.",
+      "heroLayout": "Live selected configuration preview on one side, clear option steps with price deltas on the other.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-10 items-start",
+      "rendering": "SSR base price and options; live client total always reconciles cleanly.",
+      "motion": "Subtle swap transition on selection change.",
+      "mobileOrder": "Compact sticky bottom summary drawer showing live total.",
+      "avoid": "Dark-pattern pre-selected paid add-ons."
+    },
+    {
+      "id": "digital-drop",
+      "family": "commerce-craft",
+      "kinds": [
+        "ecommerce",
+        "product",
+        "marketing"
+      ],
+      "media": [
+        "photo",
+        "type",
+        "ui"
+      ],
+      "summary": "Focused launch page for limited editions, templates, or courses with honest contents preview.",
+      "heroLayout": "Previewable sample pages/artifacts + transparent licence scope + clear single purchase CTA.",
+      "tailwindPattern": "mx-auto max-w-5xl px-6 py-16 flex flex-col gap-12",
+      "rendering": "Clear FAQ, refund policy & Offer schema in SSR HTML.",
+      "motion": "Crisp preview lightbox with keyboard Escape and arrow navigation.",
+      "mobileOrder": "Single clean vertical flow with sticky buy button below hero.",
+      "avoid": "Fake scarcity counters or blurred unreadable previews."
+    },
+    {
+      "id": "service-booking",
+      "family": "commerce-craft",
+      "kinds": [
+        "place",
+        "ecommerce",
+        "marketing"
+      ],
+      "media": [
+        "photo",
+        "ui"
+      ],
+      "summary": "Frictionless service/appointment funnel pairing authentic space imagery with live slot availability.",
+      "heroLayout": "Clear service promise + transparent rates & duration leading straight to time-slot picker.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-12 gap-10 items-start",
+      "rendering": "LocalBusiness/Service JSON-LD + accessible radio/button time slots.",
+      "motion": "Clear selected-slot highlight + instant confirmation preview.",
+      "mobileOrder": "Thumb-friendly date strip and full-width time buttons.",
+      "avoid": "Requiring account creation before showing prices or open slots."
+    },
+    {
+      "id": "sticky-scrollytell",
+      "family": "interactive-story",
+      "kinds": [
+        "editorial",
+        "marketing",
+        "product",
+        "saas"
+      ],
+      "media": [
+        "photo",
+        "data",
+        "illustration"
+      ],
+      "summary": "One sticky visual transforms smoothly as concise story chapters scroll past beside it.",
+      "heroLayout": "Standard opening leads into a 2-column pinned-visual narrative with 3\u20135 clear beats.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-12 items-start",
+      "rendering": "Every beat's prose lives in clean SSR HTML; IntersectionObserver swaps active state.",
+      "motion": "Crisp eased transition between visual states; reduced motion stacks static pairs.",
+      "mobileOrder": "Unpinned vertical pairs (text above its matching frame) for comfortable touch scroll.",
+      "avoid": "Trapping users inside a 10-screen scroll lock with empty screens."
+    },
+    {
+      "id": "chapter-curtain",
+      "family": "interactive-story",
+      "kinds": [
+        "place",
+        "portfolio",
+        "product"
+      ],
+      "media": [
+        "photo"
+      ],
+      "summary": "Full-bleed photographic scenes cross-fade gently as the story moves from exterior to interior to detail.",
+      "heroLayout": "Anchored opening window reveals deeper context cleanly on scroll.",
+      "tailwindPattern": "relative w-full min-h-[90svh] flex items-center justify-center",
+      "rendering": "Semantic section landmarks + accessible text alternatives for every scene.",
+      "motion": "Eased clip-path/scale hand-over; instant static scenes under reduced motion.",
+      "mobileOrder": "Clean stacked sections without scroll-pinning on phones.",
+      "avoid": "Hiding essential headings at opacity 0 if JS fails."
+    },
+    {
+      "id": "interactive-map-story",
+      "family": "interactive-story",
+      "kinds": [
+        "place",
+        "editorial",
+        "marketing"
+      ],
+      "media": [
+        "data",
+        "photo",
+        "illustration"
+      ],
+      "summary": "Pairs geographic locations or routes with crisp stop cards, transit notes, and photographs.",
+      "heroLayout": "Clear route headline paired with accessible SVG/vector map and selectable stops.",
+      "tailwindPattern": "grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-8 items-start",
+      "rendering": "Full stop directory rendered in SSR HTML list below/beside map.",
+      "motion": "Smooth pin focus + route highlight synced with list selection.",
+      "mobileOrder": "Swipeable stop cards below a simplified static/interactive map.",
+      "avoid": "Color-only pins without labels or keyboard access."
+    },
+    {
+      "id": "audio-visual-stage",
+      "family": "interactive-story",
+      "kinds": [
+        "portfolio",
+        "product",
+        "marketing"
+      ],
+      "media": [
+        "ui",
+        "type",
+        "data"
+      ],
+      "summary": "Sound/music/waveform product opens with an immediate playable preview (muted until user clicks).",
+      "heroLayout": "Bold title + explicit Play preview button + interactive waveform/pad strip.",
+      "tailwindPattern": "mx-auto max-w-6xl px-6 py-16 flex flex-col gap-10",
+      "rendering": "Accessible controls with real state labels & keyboard spacebar toggle.",
+      "motion": "Live playhead responds strictly to real audio/timer state; calm when paused.",
+      "mobileOrder": "Large primary Play button anchored above simplified horizontal strip.",
+      "avoid": "Autoplaying sound on page load."
+    },
+    {
+      "id": "day-to-night-shift",
+      "family": "interactive-story",
+      "kinds": [
+        "place",
+        "product",
+        "marketing"
+      ],
+      "media": [
+        "photo",
+        "ui"
+      ],
+      "summary": "Subtle theme/surface progression transitions from dawn light through noon to evening across sections.",
+      "heroLayout": "Bright daylight hero smoothly shifts into warm twilight closing sections reflecting real context.",
+      "tailwindPattern": "w-full transition-colors duration-500",
+      "rendering": "Independently verified WCAG AA contrast in every time-of-day surface band.",
+      "motion": "Smooth surface tint hand-over tied to section intersection.",
+      "mobileOrder": "Clean discrete background bands keeping instant contrast.",
+      "avoid": "Unreadable gray-on-gray mid-transition text."
+    },
+    {
+      "id": "step-simulator",
+      "family": "interactive-story",
+      "kinds": [
+        "saas",
+        "docs",
+        "marketing"
+      ],
+      "media": [
+        "ui",
+        "data"
+      ],
+      "summary": "Guided 4-step interactive walkthrough letting visitors simulate outcomes before committing.",
+      "heroLayout": "Compact step bar above one clear interactive scenario updating real output live.",
+      "tailwindPattern": "mx-auto max-w-5xl px-6 flex flex-col gap-8",
+      "rendering": "All steps remain accessible and crawlable in semantic markup.",
+      "motion": "Smooth slide/fade between step panels; preserves state on Back.",
+      "mobileOrder": "Simple top progress dots + full-width Prev/Next footer controls.",
+      "avoid": "Dead-end steps that lose user input on refresh."
+    },
+    {
+      "id": "kanban-triage",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard"
+      ],
+      "media": [
+        "ui",
+        "data"
+      ],
+      "summary": "Focused operational board keeping columns calm, keyboard-movable, and WIP limits explicit.",
+      "heroLayout": "Minimal top search/filter bar directly above horizontal status columns.",
+      "tailwindPattern": "flex gap-4 overflow-x-auto pb-4 min-h-[75dvh]",
+      "rendering": "Accessible drag + keyboard status dropdown fallback on every card.",
+      "motion": "Fast crisp reorder spring (<= 200ms).",
+      "mobileOrder": "Segmented status tab switcher showing one focused column at a time.",
+      "avoid": "Tiny 8-column boards squeezed onto a 1280px laptop."
+    },
+    {
+      "id": "timeline-scheduler",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard"
+      ],
+      "media": [
+        "data",
+        "ui"
+      ],
+      "summary": "Conflict-aware room, shift, or resource scheduler with instant overlap detection and undo.",
+      "heroLayout": "Date range toolbar above aligned resource rows with clearly labeled booking blocks.",
+      "tailwindPattern": "grid grid-cols-[12rem_minmax(0,1fr)] overflow-x-auto",
+      "rendering": "URL-synced date range; every conflict exposes plain-language fix.",
+      "motion": "Instant optimistic move feedback with undo toast.",
+      "mobileOrder": "Agenda list view grouped cleanly by day/resource.",
+      "avoid": "Color-only booking status with no text labels."
+    },
+    {
+      "id": "audit-console",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard",
+        "saas"
+      ],
+      "media": [
+        "data"
+      ],
+      "summary": "Searchable, filterable event/log console with instant severity facets and copyable raw JSON.",
+      "heroLayout": "Sticky filter/search header above high-density monospace tabular event rows.",
+      "tailwindPattern": "flex flex-col gap-3 h-dvh p-4",
+      "rendering": "Virtualize large lists (>500 rows) for snappy 60fps scroll.",
+      "motion": "Zero fluff motion \u2014 instant filter updates & subtle focus ring.",
+      "mobileOrder": "Compact 2-line event rows opening full JSON detail drawer.",
+      "avoid": "Overflowing horizontal JSON breaking the entire app frame."
+    },
+    {
+      "id": "settings-workspace",
+      "family": "operational-desk",
+      "kinds": [
+        "dashboard",
+        "saas"
+      ],
+      "media": [
+        "none",
+        "ui"
+      ],
+      "summary": "Calm grouped settings surface with explicit unsaved-change bar, danger-zone separation, and clear validation.",
+      "heroLayout": "Narrow section nav left + focused `64ch` form column right.",
+      "tailwindPattern": "grid grid-cols-1 md:grid-cols-[14rem_minmax(0,1fr)] gap-8 max-w-5xl",
+      "rendering": "Real form semantics, clear dirty/saved states & destructive-action confirmation.",
+      "motion": "Smooth sticky save bar slide-in strictly when changes exist.",
+      "mobileOrder": "Top horizontal scrolling section pills above clean single-column forms.",
+      "avoid": "Auto-saving destructive toggles without confirmation or undo."
+    }
+  ]
+}

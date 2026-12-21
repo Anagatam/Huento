@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colopha — Start-to-end web studio for coding agents</title>
+  <meta name="description" content="Open-source CLI, MCP server, and skill pack for any coding agent: React stack decisions, Tailwind v4 tokens, SEO, LLM search, and live Chrome auditing." />
+  <link rel="canonical" href="https://colopha.com/" />
+  <meta property="og:title" content="Colopha — Start-to-end web studio for coding agents" />
+  <meta property="og:description" content="Free vs. Paid React stack advisor, 60 anti-slop directions, Tailwind v4 tokens, SEO + LLM search tooling, and zero-dep live browser auditing." />
+  <meta property="og:url" content="https://colopha.com/" />
+  <meta property="og:image" content="https://colopha.com/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colopha — Start-to-end web studio for coding agents" />
+  <meta name="twitter:description" content="Build production React websites with any coding agent — zero runtime dependencies, zero telemetry." />
+  <meta name="twitter:image" content="https://colopha.com/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://colopha.com/#organization",
+        "name": "Colopha",
+        "url": "https://colopha.com",
+        "description": "Open-source universal web studio for coding agents."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Colopha",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://colopha.com"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1014;
+      --surface: #151820;
+      --surface-alt: #1b1f29;
+      --fg: #f4f2ec;
+      --muted: #b5b2a8;
+      --border: #2a2f3c;
+      --accent: #e0633c;
+      --accent-fg: #111318;
+      --accent-hover: #ea7854;
+      --ok: #5bc98b;
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 16, 20, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--fg); }
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero > * { min-width: 0; }
+    h1 {
+      font-size: clamp(2.15rem, 5.2vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin: 0 0 20px;
+      font-weight: 750;
+    }
+    .lead {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0 0 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .cmd-box {
+      min-width: 0;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .cmd-box pre {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--fg);
+    }
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+    .sub {
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 0 32px;
+    }
+    .toggle-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td, tr:last-child th { border-bottom: 0; }
+    th { color: var(--fg); font-weight: 600; }
+    td { color: var(--muted); }
+    .spec-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 48px;
+      margin: 0;
+    }
+    .spec-list dt {
+      font-weight: 650;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--fg);
+    }
+    .spec-list dd {
+      margin: 0;
+      color: var(--muted);
+    }
+    .og-preview {
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .og-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    footer {
+      padding: 40px 0 56px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 40px 0 40px; gap: 28px; }
+      .spec-list { grid-template-columns: 1fr; }
+      section { padding: 44px 0; }
+      .wrap { padding: 0 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">C</span>Colopha</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#stacks">Free vs. Paid</a>
+        <a href="#search">SEO &amp; LLM Search</a>
+        <a href="#audit">Verification</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Build production React sites from first brief to search launch.</h1>
+          <p class="lead">Colopha is an open-source CLI, MCP server, and skill suite with zero runtime dependencies. It works with any coding agent to pick free or paid stacks, generate WCAG-verified Tailwind v4 tokens, audit Google and LLM search visibility, and verify pixels in live headless Chrome.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#stacks">Compare stacks</a>
+            <a class="btn btn-ghost" href="#search">See search checks</a>
+          </div>
+        </div>
+        <aside class="cmd-box" aria-label="Quick start commands">
+          <div class="cmd-head">
+            <span>Zero-dep Node 22+ CLI</span>
+            <button id="copy-btn" type="button" class="btn btn-ghost" style="min-height:40px;padding:6px 12px;font-size:0.85rem;">Copy command</button>
+          </div>
+          <pre id="install-cmd">node cli/index.mjs decide --kind saas --budget free
+node cli/index.mjs ship-check --file dist/index.html</pre>
+        </aside>
+      </div>
+
+      <section id="stacks">
+        <h2>Choose Free or Paid honestly before writing code.</h2>
+        <p class="sub">Switch modes below to inspect the sample recommendation Colopha outputs for a React SaaS application. Every catalog entry tracks a 90-day verification date so stale pricing is flagged early.</p>
+        <div class="toggle-bar" role="group" aria-label="Budget mode">
+          <button id="mode-free" type="button" class="toggle-btn" aria-pressed="true">Free launch ($0)</button>
+          <button id="mode-paid" type="button" class="toggle-btn" aria-pressed="false">Commercial scale</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Layer</th>
+                <th scope="col">Selected path</th>
+                <th scope="col">Why / Upgrade trigger</th>
+              </tr>
+            </thead>
+            <tbody id="stack-rows">
+              <tr>
+                <th scope="row">Framework</th>
+                <td>Next.js App Router / Astro</td>
+                <td>Open source; raw HTML rendered on first byte for SEO and LLM crawlers.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hosting</th>
+                <td>Cloudflare Workers / Static Assets</td>
+                <td>Start free with global edge delivery; upgrade when compute or quota scales.</td>
+              </tr>
+              <tr>
+                <th scope="row">Database</th>
+                <td>Neon / Supabase / D1 + Drizzle</td>
+                <td>Start free; upgrade before live revenue data for backups and zero pausing.</td>
+              </tr>
+              <tr>
+                <th scope="row">Auth</th>
+                <td>Better Auth (self-hosted)</td>
+                <td>Zero per-MAU fee; move to Clerk or WorkOS when enterprise SSO/SAML is needed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="search">
+        <h2>Visible to Google, Microsoft Bing, Apple, and AI answer engines.</h2>
+        <p class="sub">Public sites are audited without JavaScript first, mirroring how search and LLM crawlers actually read your HTML. Search citation bots stay distinct from model-training bots.</p>
+        <dl class="spec-list">
+          <div>
+            <dt>Raw-HTML vs. Hydrated-DOM diff</dt>
+            <dd>Fetches the raw HTTP response before JS runs and compares it against the live headless Chrome DOM to catch hidden copy, missing headings, and absent JSON-LD.</dd>
+          </div>
+          <div>
+            <dt>Explicit crawler separation</dt>
+            <dd>Tracks 21 crawlers across search, user-fetch, and training roles — keeping Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot distinct from GPTBot or Google-Extended.</dd>
+          </div>
+          <div>
+            <dt>IndexNow &amp; structured data</dt>
+            <dd>Generates sitemap.xml, llms.txt, XSS-safe JSON-LD, and validated IndexNow payloads for Microsoft Bing, Copilot, Yandex, Seznam, and Naver.</dd>
+          </div>
+          <div>
+            <dt>OpenGraph 1200×630 generator</dt>
+            <dd>Renders crisp local PNG social share cards straight from headless Chrome without third-party design APIs.</dd>
+          </div>
+        </dl>
+        <div class="og-preview">
+          <img src="og-image.png" alt="Generated 1200 by 630 OpenGraph preview card for Colopha" width="1200" height="630" />
+        </div>
+      </section>
+
+      <section id="audit">
+        <h2>Verified in live headless Chrome — not just prose rules.</h2>
+        <p class="sub">Every build passes through <code>ship-check</code>: static source hygiene, SEO and LLM search rules, sitemap validation, multi-viewport screenshots (<code>1440</code>, <code>1280</code>, <code>768</code>, <code>390</code>, and <code>320</code> with 24px font zoom), hydration errors, occluded buttons, contrast checks, and LCP/CLS metrics.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Colopha — MIT Licensed open source</span>
+      <span>Zero runtime dependencies · Zero telemetry · 12 MCP tools</span>
+    </div>
+  </footer>
+
+  <script>
+    const modes = {
+      free: [
+        ['Framework', 'Next.js App Router / Astro', 'Open source; raw HTML rendered on first byte for SEO and LLM crawlers.'],
+        ['Hosting', 'Cloudflare Workers / Static Assets', 'Start free with global edge delivery; upgrade when compute or quota scales.'],
+        ['Database', 'Neon / Supabase / D1 + Drizzle', 'Start free; upgrade before live revenue data for backups and zero pausing.'],
+        ['Auth', 'Better Auth (self-hosted)', 'Zero per-MAU fee; move to Clerk or WorkOS when enterprise SSO/SAML is needed.']
+      ],
+      paid: [
+        ['Framework', 'Next.js App Router + TypeScript', 'Same open-source framework paired with commercial hosting and SLA support.'],
+        ['Hosting', 'Cloudflare Paid / Vercel Pro', 'Required for commercial sites needing higher bandwidth, seats, or compute.'],
+        ['Database', 'Managed Postgres Pro + Drizzle/Prisma', 'Automated point-in-time backups, branching previews, and no cold-pause limits.'],
+        ['Auth', 'Clerk / WorkOS', 'Drop-in MFA, org RBAC, and enterprise SSO/SAML out of the box.']
+      ]
+    };
+
+    const tbody = document.getElementById('stack-rows');
+    const btnFree = document.getElementById('mode-free');
+    const btnPaid = document.getElementById('mode-paid');
+
+    function renderMode(mode) {
+      btnFree.setAttribute('aria-pressed', String(mode === 'free'));
+      btnPaid.setAttribute('aria-pressed', String(mode === 'paid'));
+      tbody.innerHTML = '';
+      for (const [layer, path, why] of modes[mode]) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = layer;
+        const td1 = document.createElement('td');
+        td1.textContent = path;
+        const td2 = document.createElement('td');
+        td2.textContent = why;
+        tr.append(th, td1, td2);
+        tbody.appendChild(tr);
+      }
+    }
+
+    btnFree.addEventListener('click', () => renderMode('free'));
+    btnPaid.addEventListener('click', () => renderMode('paid'));
+
+    document.getElementById('copy-btn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const text = document.getElementById('install-cmd').textContent || '';
+      try { await navigator.clipboard.writeText(text); } catch {}
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy command'; }, 1400);
+    });
+  </script>
+</body>
+</html>

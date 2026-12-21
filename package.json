@@ -1,0 +1,58 @@
+{
+  "name": "colopha",
+  "version": "2.0.0",
+  "description": "Open-source universal web studio, CLI, and MCP server for coding agents: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D guidance, and Traditional + LLM/AI Search (SEO + GEO/AEO) generation and auditing.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "colopha": "./cli/index.mjs",
+    "colopha-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "manifests": "node build/generate-manifests.mjs",
+    "manifests:check": "node build/generate-manifests.mjs --check",
+    "test": "node tests/run.mjs && node tests/live.mjs && node tests/security.mjs",
+    "check": "node build/generate-manifests.mjs --check && node cli/index.mjs freshness && npm test",
+    "mcp": "node mcp/server.mjs"
+  },
+  "keywords": [
+    "colopha",
+    "agent-skills",
+    "mcp",
+    "react",
+    "nextjs",
+    "astro",
+    "vite",
+    "tanstack-start",
+    "tailwindcss",
+    "design-tokens",
+    "anti-slop",
+    "seo",
+    "geo",
+    "aeo",
+    "llms-txt",
+    "indexnow",
+    "accessibility",
+    "open-source"
+  ],
+  "files": [
+    "SKILL.md",
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "colopha.manifest.json",
+    "cli",
+    "mcp",
+    "data",
+    "modules",
+    "recipes",
+    "showcase",
+    "build",
+    "install.sh"
+  ]
+}

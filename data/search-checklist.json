@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-21",
+  "rules": [
+    { "id": "html-lang", "category": "traditional", "severity": "error", "title": "Declare lang on <html>" },
+    { "id": "title-present", "category": "traditional", "severity": "error", "title": "Unique, descriptive <title> (30–65 chars recommended)" },
+    { "id": "meta-description", "category": "traditional", "severity": "warn", "title": "Meta description present (70–160 chars recommended)" },
+    { "id": "canonical-url", "category": "traditional", "severity": "warn", "title": "Absolute canonical URL declared" },
+    { "id": "viewport-meta", "category": "traditional", "severity": "error", "title": "Responsive viewport meta tag declared" },
+    { "id": "single-h1", "category": "traditional", "severity": "warn", "title": "Exactly one semantic <h1> in raw HTML" },
+    { "id": "no-accidental-noindex", "category": "traditional", "severity": "error", "title": "No unintended noindex directive on public page" },
+    { "id": "og-complete", "category": "social", "severity": "warn", "title": "OpenGraph tags (og:title, og:description, og:image, og:url)" },
+    { "id": "twitter-card", "category": "social", "severity": "info", "title": "Twitter/X Card metadata present" },
+    { "id": "json-ld-valid", "category": "structured-data", "severity": "warn", "title": "Valid parseable JSON-LD schema with @context and @type" },
+    { "id": "raw-html-text", "category": "llm-geo", "severity": "error", "title": "Meaningful body text visible in raw HTML without executing JS (no empty SPA shell)" },
+    { "id": "image-alt", "category": "a11y-search", "severity": "warn", "title": "Content images include alt attributes" },
+    { "id": "robots-search-bots", "category": "llm-geo", "severity": "error", "title": "Major search & AI citation bots not accidentally blocked in robots.txt" },
+    { "id": "robots-sitemap", "category": "traditional", "severity": "warn", "title": "robots.txt declares Sitemap URL" },
+    { "id": "llms-txt", "category": "llm-geo", "severity": "info", "title": "Optional /llms.txt index present with structured markdown links" },
+    { "id": "semantic-landmarks", "category": "a11y-search", "severity": "warn", "title": "Semantic <main>, <header>, and <nav> or <footer> landmarks present" },
+    { "id": "entity-clarity", "category": "llm-geo", "severity": "info", "title": "Clear factual metadata (author/publisher, datePublished/dateModified, or Organization/Product schema)" }
+  ]
+}

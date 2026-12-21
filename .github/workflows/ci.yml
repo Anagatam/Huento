@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check manifests are up to date
+        run: node build/generate-manifests.mjs --check
+      - name: Run zero-dependency test suite
+        run: npm test
+      - name: Syntax-check all MJS files
+        run: |
+          node -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            import { execFileSync } from "node:child_process";
+            const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
+              const p = path.join(d, e.name);
+              return e.isDirectory() ? walk(p) : /\.mjs$/.test(e.name) ? [p] : [];
+            }) : [];
+            for (const f of [...walk("cli"), ...walk("mcp"), ...walk("build"), ...walk("tests")]) {
+              execFileSync(process.execPath, ["--check", f], { stdio: "inherit" });
+            }
+          '

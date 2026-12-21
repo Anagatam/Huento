@@ -1,0 +1,6 @@
+[
+  ["click", "#mode-paid"],
+  ["expect", "#stack-rows", "Cloudflare Paid / Vercel Pro"],
+  ["click", "#mode-free"],
+  ["expect", "#stack-rows", "Better Auth (self-hosted)"]
+]

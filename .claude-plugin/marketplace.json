@@ -1,0 +1,43 @@
+{
+  "name": "colopha",
+  "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
+  "owner": {
+    "name": "Colopha Contributors",
+    "url": "https://github.com/colopha/colopha"
+  },
+  "plugins": [
+    {
+      "name": "colopha",
+      "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
+      "version": "2.0.0",
+      "source": "./",
+      "skills": [
+        "./"
+      ],
+      "author": {
+        "name": "Colopha Contributors",
+        "url": "https://github.com/colopha/colopha"
+      },
+      "homepage": "https://github.com/colopha/colopha",
+      "repository": "https://github.com/colopha/colopha",
+      "license": "MIT",
+      "keywords": [
+        "react",
+        "nextjs",
+        "astro",
+        "vite",
+        "tanstack-start",
+        "tailwind-v4",
+        "free-vs-paid",
+        "design-system",
+        "seo",
+        "geo",
+        "aeo",
+        "llms-txt",
+        "accessibility",
+        "mcp",
+        "agent-skill"
+      ]
+    }
+  ]
+}
