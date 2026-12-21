@@ -3,13 +3,13 @@
   "displayName": "Maquva",
   "version": "2.0.0",
   "license": "MIT",
-  "homepage": "https://github.com/maquva/maquva",
-  "repository": "https://github.com/maquva/maquva",
+  "homepage": "https://github.com/Anagatam/maquva",
+  "repository": "https://github.com/Anagatam/maquva",
   "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
   "shortDescription": "End-to-end React web studio, stack advisor, and SEO/GEO auditor for any AI agent.",
   "author": {
-    "name": "Maquva Contributors",
-    "url": "https://github.com/maquva/maquva"
+    "name": "Anagatam",
+    "url": "https://github.com/Anagatam"
   },
   "category": "Web Development",
   "keywords": [
