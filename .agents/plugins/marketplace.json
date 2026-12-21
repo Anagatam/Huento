@@ -1,14 +1,14 @@
 {
-  "name": "colopha",
+  "name": "maquva",
   "interface": {
-    "displayName": "Colopha"
+    "displayName": "Maquva"
   },
   "plugins": [
     {
-      "name": "colopha",
+      "name": "maquva",
       "source": {
         "source": "url",
-        "url": "https://github.com/colopha/colopha.git",
+        "url": "https://github.com/maquva/maquva.git",
         "ref": "main"
       },
       "policy": {

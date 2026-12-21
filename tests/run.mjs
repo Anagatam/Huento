@@ -30,7 +30,7 @@ function test(name, fn) {
   }
 }
 
-const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'colopha-test-'));
+const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'maquva-test-'));
 
 try {
   test('catalogs exist, have unique IDs, and pass freshness', () => {
@@ -100,15 +100,15 @@ try {
       const p = planPages({ kind: 'saas', stack });
       assert.equal(p.stack, stack);
       assert.ok(p.routes.length >= 5);
-      const s = buildScaffold({ stack, name: 'Colopha', origin: 'https://colopha.com' });
+      const s = buildScaffold({ stack, name: 'Maquva', origin: 'https://maquva.com' });
       assert.ok(Object.keys(s.files).length >= 1);
     }
   });
 
   test('search-kit separates search/citation bots from AI training policy', () => {
     const kit = buildSearchKit({
-      origin: 'https://colopha.com',
-      name: 'Colopha',
+      origin: 'https://maquva.com',
+      name: 'Maquva',
       summary: 'Open-source web studio for coding agents.',
       kind: 'saas',
       aiTraining: 'disallow',
@@ -119,16 +119,16 @@ try {
     assert.match(robots, /User-agent: Bingbot\nAllow: \//);
     assert.match(robots, /User-agent: GPTBot\nDisallow: \//);
     assert.match(robots, /User-agent: Google-Extended\nDisallow: \//);
-    assert.match(robots, /Sitemap: https:\/\/colopha\.com\/sitemap\.xml/);
+    assert.match(robots, /Sitemap: https:\/\/maquva\.com\/sitemap\.xml/);
     assert.doesNotThrow(() => JSON.parse(kit.files['schema.jsonld']));
     assert.doesNotThrow(() => JSON.parse(kit.files['indexnow-payload.json']));
-    assert.match(kit.files['llms.txt'], /^# Colopha/m);
+    assert.match(kit.files['llms.txt'], /^# Maquva/m);
   });
 
   test('auditSearchData passes healthy SSR page and catches SPA JS-gap + blocked bot', () => {
     const kit = buildSearchKit({
-      origin: 'https://colopha.com',
-      name: 'Colopha',
+      origin: 'https://maquva.com',
+      name: 'Maquva',
       summary: 'Open-source web studio for coding agents.',
       kind: 'saas',
       aiTraining: 'disallow',
@@ -136,28 +136,28 @@ try {
     });
     const goodHtml = `<!doctype html><html lang="en"><head>
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Colopha — Open-source web studio for React and AI search</title>
+      <title>Maquva — Open-source web studio for React and AI search</title>
       <meta name="description" content="Build production Next.js, Astro, and React websites with Free vs. Paid stack decisions, Tailwind v4 tokens, and SEO plus LLM search verification.">
-      <link rel="canonical" href="https://colopha.com/">
-      <meta property="og:title" content="Colopha">
+      <link rel="canonical" href="https://maquva.com/">
+      <meta property="og:title" content="Maquva">
       <meta property="og:description" content="Open-source web studio for coding agents.">
-      <meta property="og:image" content="https://colopha.com/og.png">
-      <meta property="og:url" content="https://colopha.com/">
+      <meta property="og:image" content="https://maquva.com/og.png">
+      <meta property="og:url" content="https://maquva.com/">
       <meta name="twitter:card" content="summary_large_image">
       <script type="application/ld+json">${kit.files['schema.jsonld']}</script>
     </head><body>
       <header><nav><a href="/">Home</a><a href="/pricing">Pricing</a></nav></header>
       <main>
         <h1>Build better React websites from brief to launch</h1>
-        <p>Colopha helps developers and coding agents plan React architectures, pick free or paid tools honestly, generate accessible Tailwind v4 design tokens, and verify both Google and LLM search visibility without runtime dependencies or telemetry.</p>
-        <img src="/demo.webp" alt="Preview of Colopha output" width="1200" height="630">
+        <p>Maquva helps developers and coding agents plan React architectures, pick free or paid tools honestly, generate accessible Tailwind v4 design tokens, and verify both Google and LLM search visibility without runtime dependencies or telemetry.</p>
+        <img src="/demo.webp" alt="Preview of Maquva output" width="1200" height="630">
       </main>
       <footer><p>MIT Licensed</p></footer>
     </body></html>`;
 
     const goodReport = auditSearchData({
       html: goodHtml,
-      origin: 'https://colopha.com',
+      origin: 'https://maquva.com',
       robotsTxt: kit.files['robots.txt'],
       llmsTxt: kit.files['llms.txt']
     });
@@ -196,7 +196,7 @@ try {
       JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } }),
       JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
       JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
-      JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'colopha_decide', arguments: { kind: 'marketing', budget: 'free' } } })
+      JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'maquva_decide', arguments: { kind: 'marketing', budget: 'free' } } })
     ].join('\n') + '\n';
 
     const out = execFileSync(process.execPath, [path.join(ROOT_DIR, 'mcp', 'server.mjs')], {
@@ -205,7 +205,7 @@ try {
     });
     const responses = out.trim().split('\n').map((l) => JSON.parse(l));
     assert.equal(responses.length, 3);
-    assert.equal(responses[0].result.serverInfo.name, 'colopha');
+    assert.equal(responses[0].result.serverInfo.name, 'maquva');
     assert.ok(responses[1].result.tools.length >= 7);
     const decided = JSON.parse(responses[2].result.content[0].text);
     assert.equal(decided.kind, 'marketing');
@@ -214,7 +214,7 @@ try {
   test('CLI doctor and freshness commands succeed', () => {
     const doctorOut = execFileSync(process.execPath, [path.join(ROOT_DIR, 'cli', 'index.mjs'), 'doctor'], { encoding: 'utf8' });
     const doctor = JSON.parse(doctorOut);
-    assert.equal(doctor.name, 'colopha');
+    assert.equal(doctor.name, 'maquva');
     assert.equal(doctor.nodeOk, true);
     assert.equal(doctor.mcpServerExists, true);
   });

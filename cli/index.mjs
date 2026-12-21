@@ -20,10 +20,10 @@ import { runOgGen } from './og-gen.mjs';
 import { runCompare } from './compare.mjs';
 import { runIndexNow } from './indexnow.mjs';
 
-const HELP = `Colopha v2.0.0 — Universal open-source web studio for coding agents
+const HELP = `Maquva v2.0.0 — Universal open-source web studio for coding agents
 
 Usage:
-  colopha <command> [options]
+  maquva <command> [options]
 
 Commands:
   decide         Recommend React stack + Free vs. Paid blueprint
@@ -70,14 +70,14 @@ Commands:
 
   audit-browser  LIVE headless Chrome audit (zero npm deps via --remote-debugging-pipe)
                  (--file <index.html> [--root dist] [--spa] | --url <http://127.0.0.1:PORT [--allow-remote]>)
-                 [--quick] [--steps steps.json] [--out .colopha/audit] [--no-screenshots] [--json]
+                 [--quick] [--steps steps.json] [--out .maquva/audit] [--no-screenshots] [--json]
 
   compare        Diff two audit-browser report.json files for regressions or improvements
                  --before old/report.json --after new/report.json [--json]
 
   ship-check     Unified launch gate (design + search/GEO + sitemap + live Chrome) with 0–100 score & blockers
                  --file dist/index.html [--src src] [--robots public/robots.txt] [--llms public/llms.txt]
-                 [--sitemap public/sitemap.xml] [--origin <url>] [--steps steps.json] [--out .colopha/ship-check]
+                 [--sitemap public/sitemap.xml] [--origin <url>] [--steps steps.json] [--out .maquva/ship-check]
                  [--quick] [--skip-browser] [--json]
 
   freshness      Check if data/*.json pricing/crawler registries are older than 90 days [--json]
@@ -89,7 +89,7 @@ function runFreshness(flags) {
   if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`Colopha Catalog Freshness (${report.checkedAt})`);
+    console.log(`Maquva Catalog Freshness (${report.checkedAt})`);
     for (const c of report.catalogs) {
       console.log(`  - ${c.catalog}: lastVerified=${c.lastVerified} | stale=${c.staleCount}`);
       for (const s of c.stale) console.log(`      STALE: ${s.id} (${s.reason})`);
@@ -153,12 +153,12 @@ async function main() {
     case 'freshness': runFreshness(flags); break;
     case 'doctor': runDoctor(); break;
     default:
-      console.error(`Unknown command: ${cmd}\nRun "colopha --help" for usage.`);
+      console.error(`Unknown command: ${cmd}\nRun "maquva --help" for usage.`);
       process.exitCode = 2;
   }
 }
 
 main().catch((err) => {
-  console.error(`colopha error: ${err.message}`);
+  console.error(`maquva error: ${err.message}`);
   process.exitCode = 1;
 });

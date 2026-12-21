@@ -134,7 +134,7 @@ export async function safeFetchText(rawUrl, { timeoutMs = 15000, maxBytes = 4 * 
       redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
-        'User-Agent': 'Colopha/1.0 (+https://github.com/colopha/colopha)',
+        'User-Agent': 'Maquva/1.0 (+https://github.com/maquva/maquva)',
         Accept: 'text/html,text/plain,application/xml;q=0.9,*/*;q=0.5'
       }
     });

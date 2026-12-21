@@ -1,6 +1,6 @@
-# Colopha — Universal Agent Instructions (`AGENTS.md`)
+# Maquva — Universal Agent Instructions (`AGENTS.md`)
 
-When this repository or project uses **Colopha**, follow this workflow in any coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Gemini CLI, Copilot, Cline, Aider, OpenCode, Pi, etc.):
+When this repository or project uses **Maquva**, follow this workflow in any coding agent (Antigravity, Claude Code, Codex, Cursor, Windsurf, Gemini CLI, Copilot, Cline, Aider, OpenCode, Pi, etc.):
 
 1. Read `SKILL.md` for the 8-phase router.
 2. Load only the specific file under `modules/` needed for the active phase.

@@ -41,7 +41,7 @@ const files = [
   ...walkMjs(path.join(ROOT_DIR, 'build'))
 ];
 
-test('no eval(), new Function(), or shell:true in Colopha runtime code', () => {
+test('no eval(), new Function(), or shell:true in Maquva runtime code', () => {
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8');
     const rel = path.relative(ROOT_DIR, f);
@@ -86,9 +86,9 @@ test('compareReports detects regressions and improvements accurately', () => {
 });
 
 test('IndexNow validator accepts generated search-kit payload + key file', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'colopha-in-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'maquva-in-'));
   try {
-    const kit = buildSearchKit({ origin: 'https://colopha.com', name: 'Colopha', summary: 'Web studio.', routes: ['/', '/docs'] });
+    const kit = buildSearchKit({ origin: 'https://maquva.com', name: 'Maquva', summary: 'Web studio.', routes: ['/', '/docs'] });
     for (const [f, c] of Object.entries(kit.files)) fs.writeFileSync(path.join(tmp, f), c);
     const payload = JSON.parse(kit.files['indexnow-payload.json']);
     const check = validateIndexNowPayload(payload, tmp);

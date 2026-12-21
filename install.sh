@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Symlink Colopha into common coding-agent skill directories.
+# Symlink Maquva into common coding-agent skill directories.
 #
 #   ./install.sh                  # link into Claude Code + Codex + Agents
-#   ./install.sh --claude         # link into ~/.claude/skills/colopha
-#   ./install.sh --codex          # link into ~/.codex/skills/colopha
-#   ./install.sh --agents         # link into ~/.agents/skills/colopha
-#   ./install.sh --cursor         # link into ~/.cursor/skills/colopha
-#   ./install.sh --gemini         # link into ~/.gemini/skills/colopha
+#   ./install.sh --claude         # link into ~/.claude/skills/maquva
+#   ./install.sh --codex          # link into ~/.codex/skills/maquva
+#   ./install.sh --agents         # link into ~/.agents/skills/maquva
+#   ./install.sh --cursor         # link into ~/.cursor/skills/maquva
+#   ./install.sh --gemini         # link into ~/.gemini/skills/maquva
 #   ./install.sh --all            # link into all of the above
 #   ./install.sh --uninstall      # remove links pointing at this repo
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-NAME="colopha"
+NAME="maquva"
 mode="install"
 targets=()
 

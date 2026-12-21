@@ -25,9 +25,9 @@ export function runRecipes(flags, subArgs = []) {
   if (action === 'list') {
     const recipes = listRecipes();
     if (flags.json) {
-      console.log(JSON.stringify({ tool: 'colopha recipes', recipes }, null, 2));
+      console.log(JSON.stringify({ tool: 'maquva recipes', recipes }, null, 2));
     } else {
-      console.log('Colopha React/TSX Production Recipes:');
+      console.log('Maquva React/TSX Production Recipes:');
       for (const r of recipes) {
         const depNote = r.deps.length ? ` (deps: ${r.deps.join(', ')})` : ' (zero deps)';
         console.log(`  - ${r.id.padEnd(16)} ${r.file}${depNote} — ${r.summary}`);
@@ -37,7 +37,7 @@ export function runRecipes(flags, subArgs = []) {
   }
   if (action === 'add') {
     const id = subArgs[1];
-    if (!id) throw new Error('Usage: colopha recipes add <id> [--out src/components]');
+    if (!id) throw new Error('Usage: maquva recipes add <id> [--out src/components]');
     const res = copyRecipe(id, flags.out || 'src/components');
     console.log(JSON.stringify(res, null, 2));
     return res;

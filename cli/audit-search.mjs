@@ -161,7 +161,7 @@ export function auditSearchData({ html, origin = '', robotsTxt = null, llmsTxt =
   const passes = checks.filter((c) => c.status === 'pass');
 
   return {
-    tool: 'colopha audit-search',
+    tool: 'maquva audit-search',
     origin: origin || null,
     summary: {
       status: fails.length > 0 ? 'fail' : (warns.length > 0 ? 'warn' : 'pass'),
@@ -214,7 +214,7 @@ export async function runAuditSearch(flags) {
   if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`# Colopha Search & LLM Audit — ${report.summary.status.toUpperCase()}`);
+    console.log(`# Maquva Search & LLM Audit — ${report.summary.status.toUpperCase()}`);
     console.log(`Passed: ${report.summary.passed} | Warnings: ${report.summary.warnings} | Failures: ${report.summary.failures} | Raw words: ${report.summary.wordCount}\n`);
     for (const c of report.checks) {
       const tag = c.status === 'pass' ? 'PASS' : c.status === 'warn' ? 'WARN' : 'FAIL';

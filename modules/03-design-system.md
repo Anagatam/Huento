@@ -3,8 +3,8 @@
 Run direction + token generation before styling components:
 
 ```sh
-node "<colopha>/cli/index.mjs" direct --kind <kind> --brief "<summary>" --media photo|ui|3d|illustration|type|data|none --json
-node "<colopha>/cli/index.mjs" tokens --bg "#0f1115" --fg "#f4f3ef" --accent "#d95d39" --font-preset bricolage-humanist --out src/styles/tokens.css
+node "<maquva>/cli/index.mjs" direct --kind <kind> --brief "<summary>" --media photo|ui|3d|illustration|type|data|none --json
+node "<maquva>/cli/index.mjs" tokens --bg "#0f1115" --fg "#f4f3ef" --accent "#d95d39" --font-preset bricolage-humanist --out src/styles/tokens.css
 ```
 
 ## Surface & Contrast Discipline

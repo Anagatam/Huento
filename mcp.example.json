@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "colopha": {
+    "maquva": {
       "command": "node",
       "args": [
-        "/ABSOLUTE/PATH/TO/colopha/mcp/server.mjs"
+        "/ABSOLUTE/PATH/TO/maquva/mcp/server.mjs"
       ]
     }
   }

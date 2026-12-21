@@ -4,8 +4,8 @@ Never ship on "the code looks right." Render, inspect, audit, fix, and re-verify
 
 ## 1. Automated Static Checks (Zero-Dependency)
 ```sh
-node "<colopha>/cli/index.mjs" audit-search --file dist/index.html --origin https://example.com --robots public/robots.txt --llms public/llms.txt
-node "<colopha>/cli/index.mjs" audit-design --dir src
+node "<maquva>/cli/index.mjs" audit-search --file dist/index.html --origin https://example.com --robots public/robots.txt --llms public/llms.txt
+node "<maquva>/cli/index.mjs" audit-design --dir src
 ```
 
 ## 2. Live Browser Verification (Playwright / Chromium / Lighthouse)

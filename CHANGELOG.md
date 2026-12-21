@@ -9,7 +9,7 @@ Complete open-source release with zero runtime dependencies and live headless Ch
 - **`og-gen`** — offline `1200×630` OpenGraph / social share PNG generator rendered via headless Chrome pipe.
 - **`compare`** — regression diff tool comparing two `audit-browser` reports (`--before` vs `--after`) for failures, warnings, LCP, CLS, and JS-gap deltas.
 - **`indexnow`** — validator and safe dry-run/submit helper for Microsoft Bing / Copilot, Yandex, Seznam, and Naver instant indexing.
-- **`showcase/`** — real standalone Colopha landing page with generated `og-image.png`, `robots.txt`, `sitemap.xml`, `llms.txt`, `schema.jsonld`, IndexNow payload, and interactive `steps.json` test flow verified live by `ship-check`.
+- **`showcase/`** — real standalone Maquva landing page with generated `og-image.png`, `robots.txt`, `sitemap.xml`, `llms.txt`, `schema.jsonld`, IndexNow payload, and interactive `steps.json` test flow verified live by `ship-check`.
 - **12 MCP tools** in `mcp/server.mjs` (zero-dependency stdio JSON-RPC 2.0).
 - **7 synchronized cross-agent manifests** (`Claude Code`, `Codex`, `Agent Marketplace`, `Gemini CLI`, `Cursor`, `MCP example`).
 

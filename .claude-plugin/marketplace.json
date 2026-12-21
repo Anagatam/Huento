@@ -1,13 +1,13 @@
 {
-  "name": "colopha",
+  "name": "maquva",
   "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
   "owner": {
-    "name": "Colopha Contributors",
-    "url": "https://github.com/colopha/colopha"
+    "name": "Maquva Contributors",
+    "url": "https://github.com/maquva/maquva"
   },
   "plugins": [
     {
-      "name": "colopha",
+      "name": "maquva",
       "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
       "version": "2.0.0",
       "source": "./",
@@ -15,11 +15,11 @@
         "./"
       ],
       "author": {
-        "name": "Colopha Contributors",
-        "url": "https://github.com/colopha/colopha"
+        "name": "Maquva Contributors",
+        "url": "https://github.com/maquva/maquva"
       },
-      "homepage": "https://github.com/colopha/colopha",
-      "repository": "https://github.com/colopha/colopha",
+      "homepage": "https://github.com/maquva/maquva",
+      "repository": "https://github.com/maquva/maquva",
       "license": "MIT",
       "keywords": [
         "react",

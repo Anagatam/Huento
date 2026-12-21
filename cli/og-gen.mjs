@@ -12,10 +12,10 @@ function escHtml(s) {
 }
 
 export async function generateOgImage({
-  title = 'Colopha',
+  title = 'Maquva',
   subtitle = 'Start-to-end open-source web studio for coding agents.',
   tag = 'OPEN SOURCE',
-  domain = 'colopha.com',
+  domain = 'maquva.com',
   bg = '#0e1015',
   accent = '#e0633c',
   out = 'public/og-image.png'
@@ -119,7 +119,7 @@ export async function generateOgImage({
     const png = await page.screenshot({ format: 'png' });
     const written = writeBufferSafe(path.resolve(out), png);
     await page.close();
-    return { tool: 'colopha og-gen', width: 1200, height: 630, bytes: png.length, written };
+    return { tool: 'maquva og-gen', width: 1200, height: 630, bytes: png.length, written };
   } finally {
     await browser.close();
   }
@@ -127,10 +127,10 @@ export async function generateOgImage({
 
 export async function runOgGen(flags) {
   const res = await generateOgImage({
-    title: flags.title || 'Colopha',
+    title: flags.title || 'Maquva',
     subtitle: flags.subtitle || 'Start-to-end open-source web studio for coding agents.',
     tag: flags.tag || 'OPEN SOURCE',
-    domain: flags.domain || 'colopha.com',
+    domain: flags.domain || 'maquva.com',
     bg: flags.bg || '#0e1015',
     accent: flags.accent || '#e0633c',
     out: flags.out || 'public/og-image.png'

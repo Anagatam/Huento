@@ -1,13 +1,13 @@
 {
-  "name": "colopha",
+  "name": "maquva",
   "version": "2.0.0",
   "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
   "author": {
-    "name": "Colopha Contributors",
-    "url": "https://github.com/colopha/colopha"
+    "name": "Maquva Contributors",
+    "url": "https://github.com/maquva/maquva"
   },
-  "homepage": "https://github.com/colopha/colopha",
-  "repository": "https://github.com/colopha/colopha",
+  "homepage": "https://github.com/maquva/maquva",
+  "repository": "https://github.com/maquva/maquva",
   "license": "MIT",
   "keywords": [
     "react",
@@ -28,13 +28,13 @@
   ],
   "skills": "./",
   "interface": {
-    "displayName": "Colopha",
+    "displayName": "Maquva",
     "shortDescription": "End-to-end React web studio, stack advisor, and SEO/GEO auditor for any AI agent.",
     "longDescription": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
-    "developerName": "Colopha Contributors",
+    "developerName": "Maquva Contributors",
     "category": "Web Development",
     "capabilities": [],
-    "websiteURL": "https://github.com/colopha/colopha",
+    "websiteURL": "https://github.com/maquva/maquva",
     "defaultPrompt": [
       "Plan and build a Next.js + Tailwind v4 website from start to finish with a Free vs. Paid stack recommendation.",
       "Give this landing page an original art direction, Tailwind v4 design tokens, and a verified Google/Bing + LLM search setup.",

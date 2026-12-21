@@ -72,7 +72,7 @@ export class CdpBrowser {
       throw new Error('No Chrome, Chromium, or Edge binary found. Install one or set CHROME_PATH.');
     }
 
-    const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'colopha-chrome-'));
+    const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'maquva-chrome-'));
     const args = [
       '--headless=new',
       '--remote-debugging-pipe',

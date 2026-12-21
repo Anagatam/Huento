@@ -48,7 +48,7 @@ export function SharedTabs({
   tabs,
   activeId,
   onChange,
-  layoutId = 'colopha-tab-indicator',
+  layoutId = 'maquva-tab-indicator',
   ariaLabel
 }: SharedTabsProps) {
   const reduced = useReducedMotion();

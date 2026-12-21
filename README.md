@@ -1,8 +1,8 @@
-# Colopha v2.0
+# Maquva v2.0
 
 **Start-to-end open-source web studio for every coding agent.**
 
-Colopha guides any coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Cline, Aider, OpenCode, Pi) through the **entire lifecycle** of modern React websites (**Next.js**, **Astro**, **Vite + React**, **TanStack Start**, **Tailwind CSS v4**):
+Maquva guides any coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Cline, Aider, OpenCode, Pi) through the **entire lifecycle** of modern React websites (**Next.js**, **Astro**, **Vite + React**, **TanStack Start**, **Tailwind CSS v4**):
 
 - **Free vs. Paid Stack & Architecture Advisor** (`decide`) with upgrade triggers, lock-in notes & 90-day freshness checks
 - **60 Original React-Native Art Directions** across 8 families (`direct`) with anti-repetition rotation
@@ -14,7 +14,7 @@ Colopha guides any coding agent (Antigravity, Claude Code, Codex, Cursor, Gemini
 - **Unified Launch Gate** (`ship-check`) producing a `0–100` score, blockers list & JSON/Markdown report + **`compare`** regression diffing
 - **Zero runtime dependencies · Zero telemetry · Zero background hooks · MIT Licensed · 12 MCP tools**
 
-![Colopha OpenGraph Preview](showcase/og-image.png)
+![Maquva OpenGraph Preview](showcase/og-image.png)
 
 ---
 
@@ -31,7 +31,7 @@ node cli/index.mjs direct --kind saas --brief "API latency trace debugger" --med
 node cli/index.mjs tokens --bg "#0f1115" --fg "#f4f3ef" --accent "#d95d39" --out src/styles/tokens.css
 
 # 4. Plan routes, SSG/SSR/client rendering, sections & UI states
-node cli/index.mjs plan-pages --kind saas --stack nextjs --out .colopha/pages.json
+node cli/index.mjs plan-pages --kind saas --stack nextjs --out .maquva/pages.json
 
 # 5. Copy accessible React/TSX production recipes
 node cli/index.mjs recipes list
@@ -46,7 +46,7 @@ node cli/index.mjs search-kit --origin https://example.com --name "Brand" --summ
 node cli/index.mjs indexnow --payload public/indexnow-payload.json   # dry-run; add --submit after deploy
 
 # 8. One-command Launch Gate (static hygiene + SEO/GEO + sitemap + live Chrome)
-node cli/index.mjs ship-check --file showcase/index.html --origin https://colopha.com --robots showcase/robots.txt --llms showcase/llms.txt --sitemap showcase/sitemap.xml --steps showcase/steps.json
+node cli/index.mjs ship-check --file showcase/index.html --origin https://maquva.com --robots showcase/robots.txt --llms showcase/llms.txt --sitemap showcase/sitemap.xml --steps showcase/steps.json
 
 # 9. Diff two browser audit runs for regressions
 node cli/index.mjs compare --before old/report.json --after new/report.json
@@ -61,7 +61,7 @@ node cli/index.mjs freshness
 ## Use With Every Agent
 
 - **Symlink install:** `./install.sh --all` (Claude Code, Codex, Agents, Cursor, Gemini CLI)
-- **Auto-generated manifests:** `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json`, `.cursor/rules/colopha.mdc`, `mcp.example.json`
+- **Auto-generated manifests:** `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json`, `.cursor/rules/maquva.mdc`, `mcp.example.json`
 - **MCP server (12 typed tools):** `node mcp/server.mjs` over stdio JSON-RPC 2.0
 - **Any terminal agent / CI:** Follow `AGENTS.md` and run `node cli/index.mjs <command>`
 

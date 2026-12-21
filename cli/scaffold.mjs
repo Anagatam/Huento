@@ -153,7 +153,7 @@ export function seoHead(opts: { title: string; description: string; path?: strin
 `;
   }
 
-  return { tool: 'colopha scaffold', stack, origin: safeOrigin, files };
+  return { tool: 'maquva scaffold', stack, origin: safeOrigin, files };
 }
 
 export function runScaffold(flags) {

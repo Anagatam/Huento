@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Live integration tests for Colopha v1.1:
+ * Live integration tests for Maquva v1.1:
  * - Hardened 127.0.0.1 preview server (dotfile & traversal rejection)
  * - Recipes list & symlink-safe copy
  * - Live headless Chrome audit-browser (healthy SSR page + broken SPA/hydration/overflow/occluded/broken-img page + interactive steps)
@@ -16,7 +16,7 @@ import { auditBrowser } from '../cli/audit-browser.mjs';
 import { analyzeMedia } from '../cli/media-lab.mjs';
 import { copyRecipe, listRecipes } from '../cli/recipes.mjs';
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'colopha-live-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'maquva-live-'));
 let passed = 0;
 let failed = 0;
 
@@ -79,8 +79,8 @@ try {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Colopha Live Test — Healthy SSR Page</title>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Colopha Test"}</script>
+  <title>Maquva Live Test — Healthy SSR Page</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Maquva Test"}</script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; background: #0f1115; color: #f4f3ef; padding: 24px; line-height: 1.5; }
@@ -92,7 +92,7 @@ try {
 </head>
 <body>
   <main>
-    <h1>Healthy SSR page verified by Colopha</h1>
+    <h1>Healthy SSR page verified by Maquva</h1>
     <p>Every heading, fact, image, and structured schema block exists inside raw HTML before JavaScript executes, ensuring strong crawlability for Google, Bing, and LLM answer engines.</p>
     <button id="toggle-btn" type="button">Show details</button>
     <div id="panel" hidden>Details opened successfully</div>

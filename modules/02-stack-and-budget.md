@@ -3,7 +3,7 @@
 Run the deterministic advisor before installing packages:
 
 ```sh
-node "<colopha>/cli/index.mjs" decide \
+node "<maquva>/cli/index.mjs" decide \
   --kind saas \
   --budget free \
   --features auth,db,email,analytics \
@@ -29,5 +29,5 @@ node "<colopha>/cli/index.mjs" decide \
    If `decide` emits a `stale` warning (> 90 days since `lastVerified`), verify live vendor pricing, quotas, and commercial licenses before finalizing recommendations.
 
 ## Zero-Surprise Cost Discipline
-- Open-source frameworks, Tailwind CSS v4, shadcn/ui, Radix/Base UI, Lucide/Phosphor, Fontsource, Better Auth, Drizzle ORM, MDX, and `colopha` itself are **free**.
+- Open-source frameworks, Tailwind CSS v4, shadcn/ui, Radix/Base UI, Lucide/Phosphor, Fontsource, Better Auth, Drizzle ORM, MDX, and `maquva` itself are **free**.
 - Spend money first on: **custom domain** → **commercial hosting (if monetized)** → **reliable backups & transactional email** → **custom domain fonts/photography** (only when brand differentiation matters).

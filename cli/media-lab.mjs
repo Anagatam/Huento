@@ -25,7 +25,7 @@ export async function analyzeMedia(targetDir) {
     .map((e) => path.join(abs, e.name));
 
   if (files.length === 0) {
-    return { tool: 'colopha media-lab', dir: abs, count: 0, assets: [] };
+    return { tool: 'maquva media-lab', dir: abs, count: 0, assets: [] };
   }
 
   let browser;
@@ -90,7 +90,7 @@ export async function analyzeMedia(targetDir) {
     }
 
     await page.close();
-    return { tool: 'colopha media-lab', dir: abs, count: assets.length, assets };
+    return { tool: 'maquva media-lab', dir: abs, count: assets.length, assets };
   } finally {
     if (browser) await browser.close();
   }

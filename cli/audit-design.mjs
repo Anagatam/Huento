@@ -53,7 +53,7 @@ export function auditDesignDir(dirPath) {
   const info = findings.filter((f) => f.severity === 'info').length;
 
   return {
-    tool: 'colopha audit-design',
+    tool: 'maquva audit-design',
     scannedFiles: files.length,
     summary: { status: errors > 0 ? 'fail' : warnings > 0 ? 'warn' : 'pass', errors, warnings, info },
     findings
@@ -66,7 +66,7 @@ export function runAuditDesign(flags) {
   if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`# Colopha Static Design & Hygiene Audit — ${report.summary.status.toUpperCase()}`);
+    console.log(`# Maquva Static Design & Hygiene Audit — ${report.summary.status.toUpperCase()}`);
     console.log(`Scanned ${report.scannedFiles} file(s) | Errors: ${report.summary.errors} | Warnings: ${report.summary.warnings} | Notes: ${report.summary.info}`);
     for (const f of report.findings) {
       console.log(`[${f.severity.toUpperCase()}] ${f.file}:${f.line} (${f.rule}) — ${f.message}`);

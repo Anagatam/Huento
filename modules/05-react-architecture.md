@@ -3,7 +3,7 @@
 Run page architecture planning:
 
 ```sh
-node "<colopha>/cli/index.mjs" plan-pages --kind <kind> --stack nextjs|astro|vite-react|tanstack-start --out .colopha/pages.json
+node "<maquva>/cli/index.mjs" plan-pages --kind <kind> --stack nextjs|astro|vite-react|tanstack-start --out .maquva/pages.json
 ```
 
 ## Framework Conventions

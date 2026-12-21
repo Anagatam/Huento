@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Colopha Zero-Dependency MCP Server (stdio JSON-RPC 2.0)
- * Exposes Colopha's deterministic planning, token, direction, search-kit,
+ * Maquva Zero-Dependency MCP Server (stdio JSON-RPC 2.0)
+ * Exposes Maquva's deterministic planning, token, direction, search-kit,
  * and SEO/LLM-search auditing engines to any MCP-compatible coding agent.
  */
 import readline from 'node:readline';
@@ -19,13 +19,13 @@ import { generateOgImage } from '../cli/og-gen.mjs';
 import { checkFreshness } from '../cli/lib/freshness.mjs';
 
 const SERVER_INFO = {
-  name: 'colopha',
+  name: 'maquva',
   version: '2.0.0'
 };
 
 const TOOLS = [
   {
-    name: 'colopha_decide',
+    name: 'maquva_decide',
     description: 'Recommend a React/modern web stack and Free vs. Paid architecture blueprint with upgrade triggers and search setup.',
     inputSchema: {
       type: 'object',
@@ -38,7 +38,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_direct',
+    name: 'maquva_direct',
     description: 'Select an original anti-slop React art direction with Tailwind v4 pattern, rendering split, motion spec, and font pairing.',
     inputSchema: {
       type: 'object',
@@ -53,7 +53,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_tokens',
+    name: 'maquva_tokens',
     description: 'Generate Tailwind v4 @theme + light/dark semantic CSS variables with verified WCAG 2.2 contrast ratios.',
     inputSchema: {
       type: 'object',
@@ -66,7 +66,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_plan_pages',
+    name: 'maquva_plan_pages',
     description: 'Plan routes, SSG/SSR/client rendering strategy, section rhythm, schema types, and required UI states.',
     inputSchema: {
       type: 'object',
@@ -78,7 +78,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_search_kit',
+    name: 'maquva_search_kit',
     description: 'Generate robots.txt (separating search/citation vs. AI training bots), sitemap.xml, llms.txt, JSON-LD, and IndexNow payload.',
     inputSchema: {
       type: 'object',
@@ -95,7 +95,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_audit_search',
+    name: 'maquva_audit_search',
     description: 'Audit raw HTML, robots.txt, and llms.txt for Google/Bing/IndexNow + LLM/AI Search (GEO/AEO), JS-gap risk, JSON-LD, and OG tags.',
     inputSchema: {
       type: 'object',
@@ -109,12 +109,12 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_recipes_list',
-    description: 'List production-ready, accessible, reduced-motion-safe React/TSX component recipes included in Colopha.',
+    name: 'maquva_recipes_list',
+    description: 'List production-ready, accessible, reduced-motion-safe React/TSX component recipes included in Maquva.',
     inputSchema: { type: 'object', properties: {} }
   },
   {
-    name: 'colopha_media_lab',
+    name: 'maquva_media_lab',
     description: 'Inspect local images in offline Chrome: dimensions, aspect ratio, weight, dominant palette colors, and React snippet.',
     inputSchema: {
       type: 'object',
@@ -125,7 +125,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_audit_browser',
+    name: 'maquva_audit_browser',
     description: 'Run a live headless Chrome audit (1440/1280/768/390/320+zoom) checking raw-HTML vs hydrated JS-gap, console/hydration errors, overflow, occluded buttons, contrast, LCP/CLS, and optional interaction steps.',
     inputSchema: {
       type: 'object',
@@ -133,12 +133,12 @@ const TOOLS = [
         file: { type: 'string', description: 'Local HTML file path to serve on 127.0.0.1 and audit.' },
         url: { type: 'string', description: 'Loopback URL to audit (e.g. http://127.0.0.1:3000).' },
         quick: { type: 'boolean', default: true },
-        outDir: { type: 'string', default: '.colopha/audit' }
+        outDir: { type: 'string', default: '.maquva/audit' }
       }
     }
   },
   {
-    name: 'colopha_og_gen',
+    name: 'maquva_og_gen',
     description: 'Generate a crisp 1200x630 OpenGraph / social preview PNG locally via headless Chrome.',
     inputSchema: {
       type: 'object',
@@ -155,7 +155,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_ship_check',
+    name: 'maquva_ship_check',
     description: 'Unified launch gate combining static hygiene, SEO/LLM search, sitemap check, and live headless Chrome verification into a 0-100 readiness score.',
     inputSchema: {
       type: 'object',
@@ -172,7 +172,7 @@ const TOOLS = [
     }
   },
   {
-    name: 'colopha_freshness',
+    name: 'maquva_freshness',
     description: 'Check whether stack pricing/tiers and crawler registries are older than 90 days.',
     inputSchema: {
       type: 'object',
@@ -183,35 +183,35 @@ const TOOLS = [
 
 async function callTool(name, args = {}) {
   switch (name) {
-    case 'colopha_decide':
+    case 'maquva_decide':
       return decideStack(args);
-    case 'colopha_direct':
+    case 'maquva_direct':
       return selectDirection(args);
-    case 'colopha_tokens':
+    case 'maquva_tokens':
       return generateTokens(args);
-    case 'colopha_plan_pages':
+    case 'maquva_plan_pages':
       return planPages(args);
-    case 'colopha_search_kit':
+    case 'maquva_search_kit':
       return buildSearchKit(args);
-    case 'colopha_audit_search':
+    case 'maquva_audit_search':
       return auditSearchData(args);
-    case 'colopha_recipes_list':
+    case 'maquva_recipes_list':
       return { recipes: listRecipes() };
-    case 'colopha_media_lab':
+    case 'maquva_media_lab':
       return analyzeMedia(args.dir);
-    case 'colopha_audit_browser':
+    case 'maquva_audit_browser':
       return auditBrowser({
         file: args.file || null,
         url: args.url || null,
         quick: args.quick !== false,
-        outDir: args.outDir || '.colopha/audit',
+        outDir: args.outDir || '.maquva/audit',
         saveScreenshots: true
       });
-    case 'colopha_og_gen':
+    case 'maquva_og_gen':
       return generateOgImage(args);
-    case 'colopha_ship_check':
+    case 'maquva_ship_check':
       return runShipCheckData(args);
-    case 'colopha_freshness':
+    case 'maquva_freshness':
       return checkFreshness();
     default:
       throw new Error(`Unknown tool: ${name}`);

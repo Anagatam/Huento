@@ -27,14 +27,14 @@ export async function runIndexNow(flags) {
   const check = validateIndexNowPayload(payload, flags['public-dir'] || path.dirname(String(payloadPath)));
 
   if (!check.valid) {
-    console.error(JSON.stringify({ tool: 'colopha indexnow', valid: false, errors: check.errors }, null, 2));
+    console.error(JSON.stringify({ tool: 'maquva indexnow', valid: false, errors: check.errors }, null, 2));
     process.exitCode = 1;
     return check;
   }
 
   if (!flags.submit) {
     const result = {
-      tool: 'colopha indexnow',
+      tool: 'maquva indexnow',
       mode: 'dry-run',
       valid: true,
       endpoint: INDEXNOW_ENDPOINT,
@@ -52,7 +52,7 @@ export async function runIndexNow(flags) {
     signal: AbortSignal.timeout(15000)
   });
   const out = {
-    tool: 'colopha indexnow',
+    tool: 'maquva indexnow',
     mode: 'submit',
     endpoint: INDEXNOW_ENDPOINT,
     status: res.status,

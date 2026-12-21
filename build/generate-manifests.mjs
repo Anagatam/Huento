@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate cross-agent manifests from colopha.manifest.json (single source of truth).
+ * Generate cross-agent manifests from maquva.manifest.json (single source of truth).
  * Run: node build/generate-manifests.mjs [--check]
  */
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { ROOT_DIR, writeFileSafe } from '../cli/lib/safety.mjs';
 
 const checkOnly = process.argv.includes('--check');
-const m = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'colopha.manifest.json'), 'utf8'));
+const m = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'maquva.manifest.json'), 'utf8'));
 
 const outputs = {
   '.claude-plugin/plugin.json': JSON.stringify({
@@ -84,19 +84,19 @@ const outputs = {
     description: m.description,
     contextFileName: 'AGENTS.md',
     mcpServers: {
-      colopha: {
+      maquva: {
         command: m.mcpCommand,
         args: m.mcpArgs
       }
     }
   }, null, 2) + '\n',
 
-  '.cursor/rules/colopha.mdc': `---
+  '.cursor/rules/maquva.mdc': `---
 description: ${m.shortDescription}
 alwaysApply: false
 ---
 
-Follow \`SKILL.md\` and \`AGENTS.md\` in this repository for the 8-phase Colopha workflow:
+Follow \`SKILL.md\` and \`AGENTS.md\` in this repository for the 8-phase Maquva workflow:
 1. Classify site & extract real proof (\`modules/01-discovery.md\`)
 2. Decide React stack & Free vs. Paid blueprint (\`cli/index.mjs decide\`)
 3. Pick original anti-slop direction (\`cli/index.mjs direct\`)
@@ -109,9 +109,9 @@ Follow \`SKILL.md\` and \`AGENTS.md\` in this repository for the 8-phase Colopha
 
   'mcp.example.json': JSON.stringify({
     mcpServers: {
-      colopha: {
+      maquva: {
         command: m.mcpCommand,
-        args: ['/ABSOLUTE/PATH/TO/colopha/mcp/server.mjs']
+        args: ['/ABSOLUTE/PATH/TO/maquva/mcp/server.mjs']
       }
     }
   }, null, 2) + '\n'

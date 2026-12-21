@@ -65,7 +65,7 @@ export function decideStack({ kind = 'marketing', budget = 'free', features = []
   const stackStale = freshness.catalogs.find((c) => c.catalog === 'stack-catalog.json')?.stale || [];
 
   return {
-    tool: 'colopha decide',
+    tool: 'maquva decide',
     kind: safeKind,
     archetypeLabel: archetype.label,
     budget: safeBudget,
@@ -93,7 +93,7 @@ export function decideStack({ kind = 'marketing', budget = 'free', features = []
 
 export function formatDecisionMarkdown(plan) {
   const lines = [
-    `# Colopha Stack & Budget Blueprint`,
+    `# Maquva Stack & Budget Blueprint`,
     ``,
     `- **Site Type:** ${plan.archetypeLabel} (\`${plan.kind}\`)`,
     `- **Budget Mode:** \`${plan.budget}\``,
