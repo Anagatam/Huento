@@ -1,0 +1,24 @@
+name: Feature or catalog update
+description: Propose a new archetype, stack option, crawler entry, recipe, or audit rule
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Stack catalog (Free vs. Paid)
+        - Search / LLM crawler registry
+        - Art direction archetype
+        - React/TSX recipe
+        - CLI / MCP / Browser auditor
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposal & official source link
+      description: If updating pricing tiers or crawler user agents, include the vendor's official docs URL.
+    validations:
+      required: true

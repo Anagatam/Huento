@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a problem with Huento CLI, MCP server, browser audit, or catalogs
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including the command or MCP tool used.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        node cli/index.mjs ship-check --file dist/index.html
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS / Linux / Windows · Node 22.x · Chrome version"
+    validations:
+      required: true

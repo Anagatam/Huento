@@ -1,5 +1,6 @@
 node_modules/
 .huento/
+.huento-release/
 .DS_Store
 *.log
 .env

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/Anagatam/huento/security/advisories/new
+    description: Privately report security vulnerabilities without exposing details publicly.
+  - name: Ask a question or share an idea
+    url: https://github.com/Anagatam/huento/discussions
+    description: Discuss features, stack choices, or search/GEO tips before opening an issue.

@@ -22,6 +22,7 @@
   "scripts": {
     "manifests": "node build/generate-manifests.mjs",
     "manifests:check": "node build/generate-manifests.mjs --check",
+    "pack": "node build/pack.mjs",
     "test": "node tests/run.mjs && node tests/live.mjs && node tests/security.mjs",
     "check": "node build/generate-manifests.mjs --check && node cli/index.mjs freshness && npm test",
     "mcp": "node mcp/server.mjs"
@@ -53,7 +54,10 @@
     "README.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "CHANGELOG.md",
     "huento.manifest.json",
+    "assets",
     "cli",
     "mcp",
     "data",
