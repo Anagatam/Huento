@@ -29,6 +29,11 @@ jobs:
             --sitemap showcase/sitemap.xml \
             --steps showcase/steps.json \
             --out .huento-ci
+      - name: Upload visual snapshots to Argos CI
+        continue-on-error: true
+        env:
+          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+        run: npx --yes @argos-ci/cli@7.4.0 upload .huento-ci/browser
       - name: Upload visual QA screenshots and report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

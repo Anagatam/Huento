@@ -24,6 +24,7 @@
     "manifests:check": "node build/generate-manifests.mjs --check",
     "pack": "node build/pack.mjs",
     "test": "node tests/run.mjs && node tests/live.mjs && node tests/security.mjs",
+    "test:coverage": "node build/coverage.mjs",
     "check": "node build/generate-manifests.mjs --check && node cli/index.mjs freshness && npm test",
     "mcp": "node mcp/server.mjs"
   },

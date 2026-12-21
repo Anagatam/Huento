@@ -9,19 +9,20 @@
   </p>
 
   <p>
-    <a href="https://github.com/Anagatam/Huento/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI status" /></a>
-    <a href="https://github.com/Anagatam/Huento/actions/workflows/visual-qa.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/visual-qa.yml?branch=main&style=flat-square&logo=googlechrome&logoColor=white&label=Visual%20QA" alt="Visual QA status" /></a>
-    <a href="https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/Huento"><img src="https://img.shields.io/ossf-scorecard/github.com/Anagatam/Huento?label=OpenSSF%20Scorecard&style=flat-square" alt="OpenSSF Scorecard" /></a>
-    <a href="https://github.com/Anagatam/Huento/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL" alt="CodeQL status" /></a>
-    <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-2ea043?style=flat-square" alt="Zero runtime dependencies" /></a>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&color=2563eb" alt="CI status" /></a>
+    <a href="https://app.argos-ci.com/Anagatam/Huento"><img src="https://argos-ci.com/badge.svg" alt="Covered by Argos Visual Testing" /></a>
+    <a href="https://codecov.io/gh/Anagatam/Huento"><img src="https://img.shields.io/codecov/c/github/Anagatam/Huento?style=flat-square&logo=codecov&logoColor=white&color=f01f7a" alt="Codecov coverage" /></a>
+    <a href="https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/Huento"><img src="https://img.shields.io/ossf-scorecard/github.com/Anagatam/Huento?label=OpenSSF%20Scorecard&style=flat-square&logo=openssf&logoColor=white" alt="OpenSSF Scorecard" /></a>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/codeql.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=CodeQL&color=6366f1" alt="CodeQL status" /></a>
+    <a href="https://github.com/Anagatam/Huento/actions/workflows/visual-qa.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anagatam/Huento/visual-qa.yml?branch=main&style=flat-square&logo=googlechrome&logoColor=white&label=Visual%20QA&color=0891b2" alt="Visual QA status" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/Anagatam/Huento/releases"><img src="https://img.shields.io/github/v/release/Anagatam/Huento?style=flat-square&logo=github&color=111319" alt="Latest release" /></a>
-    <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.0.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22+" /></a>
-    <a href="mcp/server.mjs"><img src="https://img.shields.io/badge/MCP_tools-12-f2a65a?style=flat-square&labelColor=111319" alt="12 MCP tools" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/Anagatam/Huento?style=flat-square&color=111319" alt="MIT License" /></a>
-    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-e0633c?style=flat-square" alt="PRs Welcome" /></a>
+    <a href="https://github.com/Anagatam/Huento/releases"><img src="https://img.shields.io/github/v/release/Anagatam/Huento?style=flat-square&logo=github&color=0284c7" alt="Latest release" /></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.0.0-16a34a?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22+" /></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-0d9488?style=flat-square" alt="Zero runtime dependencies" /></a>
+    <a href="mcp/server.mjs"><img src="https://img.shields.io/badge/MCP_tools-12-d97706?style=flat-square&labelColor=111319" alt="12 MCP tools" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Anagatam/Huento?style=flat-square&color=7c3aed" alt="MIT License" /></a>
     <a href="https://github.com/sponsors/Anagatam"><img src="https://img.shields.io/badge/Sponsor-Huento-e0633c?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor Huento" /></a>
   </p>
 </div>

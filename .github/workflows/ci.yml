@@ -20,8 +20,14 @@ jobs:
           node-version: 22
       - name: Check manifests are up to date
         run: node build/generate-manifests.mjs --check
-      - name: Run zero-dependency test suite
-        run: npm test
+      - name: Run zero-dependency test suite with V8 coverage
+        run: npm run test:coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ./coverage/lcov.info
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
       - name: Syntax-check all MJS files
         run: |
           node -e '
