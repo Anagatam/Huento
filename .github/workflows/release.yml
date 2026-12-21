@@ -41,10 +41,12 @@ jobs:
         run: |
           for f in .huento-release/*.zip .huento-release/SHA256SUMS.txt; do
             cosign sign-blob --yes --bundle "${f}.sigstore.json" "${f}"
-            cosign sign-blob --yes --new-bundle-format=false \
-              --output-signature "${f}.sig" \
-              --output-certificate "${f}.pem" \
-              "${f}"
+            node -e '
+              const fs = require("node:fs");
+              const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const sig = b.messageSignature?.signature || "";
+              if (sig) fs.writeFileSync(process.argv[2], sig + "\n", "utf8");
+            ' "${f}.sigstore.json" "${f}.sig"
           done
 
       - name: Generate SLSA Build Provenance Attestation
@@ -59,9 +61,7 @@ jobs:
           files: |
             .huento-release/*.zip
             .huento-release/*.zip.sig
-            .huento-release/*.zip.pem
             .huento-release/*.zip.sigstore.json
             .huento-release/SHA256SUMS.txt
             .huento-release/SHA256SUMS.txt.sig
-            .huento-release/SHA256SUMS.txt.pem
             .huento-release/SHA256SUMS.txt.sigstore.json

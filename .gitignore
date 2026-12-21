@@ -1,6 +1,7 @@
 node_modules/
 .huento/
 .huento-ci/
+huento-ci/
 .huento-release/
 coverage/
 .DS_Store
