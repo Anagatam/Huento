@@ -40,10 +40,10 @@ jobs:
       - name: Sign release artifacts with Sigstore Cosign (keyless OIDC)
         run: |
           for f in .huento-release/*.zip .huento-release/SHA256SUMS.txt; do
-            cosign sign-blob --yes \
+            cosign sign-blob --yes --bundle "${f}.sigstore.json" "${f}"
+            cosign sign-blob --yes --new-bundle-format=false \
               --output-signature "${f}.sig" \
               --output-certificate "${f}.pem" \
-              --bundle "${f}.bundle" \
               "${f}"
           done
 
@@ -60,8 +60,8 @@ jobs:
             .huento-release/*.zip
             .huento-release/*.zip.sig
             .huento-release/*.zip.pem
-            .huento-release/*.zip.bundle
+            .huento-release/*.zip.sigstore.json
             .huento-release/SHA256SUMS.txt
             .huento-release/SHA256SUMS.txt.sig
             .huento-release/SHA256SUMS.txt.pem
-            .huento-release/SHA256SUMS.txt.bundle
+            .huento-release/SHA256SUMS.txt.sigstore.json

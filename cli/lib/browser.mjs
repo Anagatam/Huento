@@ -67,7 +67,7 @@ export class CdpBrowser {
     });
   }
 
-  static async launch({ executablePath = findBrowser(), timeoutMs = 15000 } = {}) {
+  static async launch({ executablePath = findBrowser(), timeoutMs = 30000 } = {}) {
     if (!executablePath) {
       throw new Error('No Chrome, Chromium, or Edge binary found. Install one or set CHROME_PATH.');
     }
@@ -84,12 +84,13 @@ export class CdpBrowser {
       '--disable-extensions',
       '--disable-component-update',
       '--disable-client-side-phishing-detection',
+      '--disable-gpu',
       '--mute-audio',
       '--disable-dev-shm-usage',
       '--hide-scrollbars',
       'about:blank'
     ];
-    if (process.platform === 'linux' && typeof process.getuid === 'function' && process.getuid() === 0) {
+    if (process.platform === 'linux' && (process.env.CI === 'true' || (typeof process.getuid === 'function' && process.getuid() === 0))) {
       args.unshift('--no-sandbox');
     }
 
