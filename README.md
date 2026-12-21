@@ -133,7 +133,7 @@ Huento keeps one canonical manifest (`huento.manifest.json`) and generates every
 
 If Huento helps you ship sharper, faster, search-ready websites, consider sponsoring its maintenance:
 
-[![Sponsor Anagatam on GitHub](https://img.shields.io/badge/Sponsor-Anagatam-e0633c?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Anagatam)
+[![Sponsor Huento on GitHub](https://img.shields.io/badge/Sponsor-Huento-e0633c?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Anagatam)
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
