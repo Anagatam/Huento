@@ -333,7 +333,7 @@
       "options": [
         {
           "id": "native-seo-geo",
-          "name": "Google Search Console + Bing Webmaster + IndexNow + Maquva GEO/llms.txt + Pagefind",
+          "name": "Google Search Console + Bing Webmaster + IndexNow + Huento GEO/llms.txt + Pagefind",
           "tier": "free",
           "pros": "Free indexing across Google, Bing/Copilot, Yandex, Naver; fast zero-server static search for docs/sites.",
           "tradeoffs": "Manual keyword/competitor research compared to commercial SEO suites.",

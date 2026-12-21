@@ -1,14 +1,14 @@
-# Maquva
+# Huento
 
 > Start-to-end open-source web studio for coding agents.
 
-Canonical site: https://maquva.com
+Canonical site: https://huento.com
 Updated: 2026-12-21
 
 ## Key Pages
-- [Home](https://maquva.com/)
+- [Home](https://huento.com/)
 
 ## Indexing Notes
 - Full content is served in semantic HTML.
-- Sitemap: https://maquva.com/sitemap.xml
+- Sitemap: https://huento.com/sitemap.xml
 - Note: llms.txt complements clean HTML and JSON-LD; it does not replace traditional search indexing.

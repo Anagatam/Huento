@@ -1,5 +1,5 @@
 {
-  "name": "maquva",
+  "name": "huento",
   "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
   "owner": {
     "name": "Anagatam",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "maquva",
+      "name": "huento",
       "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
       "version": "2.0.0",
       "source": "./",
@@ -18,8 +18,8 @@
         "name": "Anagatam",
         "url": "https://github.com/Anagatam"
       },
-      "homepage": "https://github.com/Anagatam/maquva",
-      "repository": "https://github.com/Anagatam/maquva",
+      "homepage": "https://github.com/Anagatam/huento",
+      "repository": "https://github.com/Anagatam/huento",
       "license": "MIT",
       "keywords": [
         "react",

@@ -38,7 +38,7 @@ export function planPages({ kind = 'marketing', stack = 'nextjs' } = {}) {
   const safeStack = STACK_NOTES[stack] ? stack : (arch.preferredStacks?.[0] || 'nextjs');
 
   return {
-    tool: 'maquva plan-pages',
+    tool: 'huento plan-pages',
     kind: safeKind,
     label: arch.label,
     stack: safeStack,

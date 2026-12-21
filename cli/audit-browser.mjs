@@ -184,17 +184,17 @@ const AUDIT_SCRIPT = `(() => {
 })()`;
 
 const PERF_OBSERVER_INIT = `(() => {
-  window.__maquvaPerf = { lcp: null, cls: 0 };
+  window.__huentoPerf = { lcp: null, cls: 0 };
   try {
     new PerformanceObserver((list) => {
       const entries = list.getEntries();
-      if (entries.length) window.__maquvaPerf.lcp = Math.round(entries[entries.length - 1].startTime);
+      if (entries.length) window.__huentoPerf.lcp = Math.round(entries[entries.length - 1].startTime);
     }).observe({ type: 'largest-contentful-paint', buffered: true });
   } catch {}
   try {
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) {
-        if (!e.hadRecentInput) window.__maquvaPerf.cls = Number((window.__maquvaPerf.cls + e.value).toFixed(4));
+        if (!e.hadRecentInput) window.__huentoPerf.cls = Number((window.__huentoPerf.cls + e.value).toFixed(4));
       }
     }).observe({ type: 'layout-shift', buffered: true });
   } catch {}
@@ -268,7 +268,7 @@ export async function auditBrowser({
   allowRemote = false,
   quick = false,
   spa = false,
-  outDir = '.maquva/audit',
+  outDir = '.huento/audit',
   steps = null,
   saveScreenshots = true
 } = {}) {
@@ -340,7 +340,7 @@ export async function auditBrowser({
       const metrics = await page.eval(AUDIT_SCRIPT);
       let perf = null;
       if (vp.name === 'desktop') {
-        perf = await page.eval('window.__maquvaPerf || { lcp: null, cls: 0 }');
+        perf = await page.eval('window.__huentoPerf || { lcp: null, cls: 0 }');
       }
 
       let screenshotPath = null;
@@ -438,7 +438,7 @@ export async function auditBrowser({
     const warns = issues.filter((i) => i.severity === 'warn').length;
 
     const report = {
-      tool: 'maquva audit-browser',
+      tool: 'huento audit-browser',
       url: targetUrl,
       summary: {
         status: fails > 0 ? 'fail' : (warns > 0 ? 'warn' : 'pass'),
@@ -480,7 +480,7 @@ export async function runAuditBrowser(flags) {
     allowRemote: Boolean(flags['allow-remote']),
     quick: Boolean(flags.quick),
     spa: Boolean(flags.spa),
-    outDir: flags.out || '.maquva/audit',
+    outDir: flags.out || '.huento/audit',
     steps,
     saveScreenshots: !flags['no-screenshots']
   });
@@ -488,7 +488,7 @@ export async function runAuditBrowser(flags) {
   if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`# Maquva Live Browser Audit — ${report.summary.status.toUpperCase()}`);
+    console.log(`# Huento Live Browser Audit — ${report.summary.status.toUpperCase()}`);
     console.log(`URL: ${report.url}`);
     console.log(`Views: ${report.summary.viewportsChecked} | Failures: ${report.summary.failures} | Warnings: ${report.summary.warnings} | LCP: ${report.summary.lcpMs ?? 'n/a'}ms | CLS: ${report.summary.cls}`);
     if (report.jsGap) {

@@ -1,14 +1,14 @@
 {
-  "name": "maquva",
+  "name": "huento",
   "interface": {
-    "displayName": "Maquva"
+    "displayName": "Huento"
   },
   "plugins": [
     {
-      "name": "maquva",
+      "name": "huento",
       "source": {
         "source": "url",
-        "url": "https://github.com/Anagatam/maquva.git",
+        "url": "https://github.com/Anagatam/huento.git",
         "ref": "main"
       },
       "policy": {

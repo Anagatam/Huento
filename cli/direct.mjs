@@ -5,13 +5,13 @@ import path from 'node:path';
 import { loadCatalog, writeFileSafe } from './lib/safety.mjs';
 
 function recentFilePath() {
-  const base = process.env.MAQUVA_TMP || os.tmpdir();
+  const base = process.env.HUENTO_TMP || os.tmpdir();
   const userTag = (process.env.USER || process.env.USERNAME || 'default').replace(/[^a-z0-9_-]/gi, '');
-  return path.join(base, `maquva-recent-${userTag}.json`);
+  return path.join(base, `huento-recent-${userTag}.json`);
 }
 
 function readRecent() {
-  if (process.env.MAQUVA_RECENT === 'off') return { sites: [], dashboards: [] };
+  if (process.env.HUENTO_RECENT === 'off') return { sites: [], dashboards: [] };
   const file = recentFilePath();
   if (!fs.existsSync(file)) return { sites: [], dashboards: [] };
   try {
@@ -26,7 +26,7 @@ function readRecent() {
 }
 
 function saveRecent(bucket, id) {
-  if (process.env.MAQUVA_RECENT === 'off') return;
+  if (process.env.HUENTO_RECENT === 'off') return;
   try {
     const cur = readRecent();
     cur[bucket] = [...cur[bucket].filter((x) => x !== id), id].slice(-10);
@@ -102,7 +102,7 @@ export function selectDirection({ kind = 'marketing', brief = '', media = 'none'
   const fontPick = fontCandidates[deterministicIndex(`${chosen.id}:${kind}`, fontCandidates.length)];
 
   return {
-    tool: 'maquva direct',
+    tool: 'huento direct',
     kind,
     media,
     matchedCues,
@@ -141,7 +141,7 @@ export function runDirect(flags) {
   } else {
     const c = result.chosen;
     console.log([
-      `# Maquva Direction: ${c.id} (${c.family})`,
+      `# Huento Direction: ${c.id} (${c.family})`,
       ``,
       `${c.summary}`,
       ``,

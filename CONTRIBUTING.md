@@ -1,4 +1,4 @@
-# Contributing to Maquva
+# Contributing to Huento
 
 Contributions are welcome — especially keeping **Free vs. Paid stack tiers** and **search/LLM crawler registries** accurate and fresh.
 
@@ -10,7 +10,7 @@ Contributions are welcome — especially keeping **Free vs. Paid stack tiers** a
 
 ## Updating Agent Manifests
 
-Edit `maquva.manifest.json` (the single source of truth), then regenerate every agent manifest:
+Edit `huento.manifest.json` (the single source of truth), then regenerate every agent manifest:
 
 ```sh
 node build/generate-manifests.mjs

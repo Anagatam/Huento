@@ -19,7 +19,7 @@ export function compareReports(before, after) {
   const regressed = (failDelta !== null && failDelta > 0) || introduced.length > 0;
 
   return {
-    tool: 'maquva compare',
+    tool: 'huento compare',
     status: regressed ? 'regressed' : (fixed.length > 0 || (failDelta ?? 0) < 0 ? 'improved' : 'unchanged'),
     deltas: {
       failures: failDelta,
@@ -35,7 +35,7 @@ export function compareReports(before, after) {
 
 export function runCompare(flags) {
   if (!flags.before || !flags.after) {
-    throw new Error('Usage: maquva compare --before old/report.json --after new/report.json [--json]');
+    throw new Error('Usage: huento compare --before old/report.json --after new/report.json [--json]');
   }
   const before = JSON.parse(fs.readFileSync(String(flags.before), 'utf8'));
   const after = JSON.parse(fs.readFileSync(String(flags.after), 'utf8'));
@@ -43,7 +43,7 @@ export function runCompare(flags) {
   if (flags.json) {
     console.log(JSON.stringify(diff, null, 2));
   } else {
-    console.log(`# Maquva Report Comparison — ${diff.status.toUpperCase()}`);
+    console.log(`# Huento Report Comparison — ${diff.status.toUpperCase()}`);
     console.log(`Failures Δ: ${diff.deltas.failures} | Warnings Δ: ${diff.deltas.warnings} | LCP Δ: ${diff.deltas.lcpMs ?? 'n/a'}ms | CLS Δ: ${diff.deltas.cls ?? 'n/a'}`);
     if (diff.fixedIssues.length) console.log(`Fixed: ${diff.fixedIssues.join(', ')}`);
     if (diff.introducedIssues.length) console.log(`Introduced: ${diff.introducedIssues.join(', ')}`);

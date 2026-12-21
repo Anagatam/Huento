@@ -1,10 +1,10 @@
 {
-  "name": "maquva",
+  "name": "huento",
   "version": "2.0.0",
   "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
   "contextFileName": "AGENTS.md",
   "mcpServers": {
-    "maquva": {
+    "huento": {
       "command": "node",
       "args": [
         "mcp/server.mjs"

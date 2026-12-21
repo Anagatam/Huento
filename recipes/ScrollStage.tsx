@@ -11,10 +11,10 @@ export interface ScrollStageProps {
 
 /**
  * Zero-dependency scroll progress stage.
- * Updates a single CSS custom property (--maquva-p: 0..1) via requestAnimationFrame.
+ * Updates a single CSS custom property (--huento-p: 0..1) via requestAnimationFrame.
  * Automatically jumps to 1 (final resting state) under prefers-reduced-motion.
  */
-export function ScrollStage({ children, className, cssVar = '--maquva-p' }: ScrollStageProps) {
+export function ScrollStage({ children, className, cssVar = '--huento-p' }: ScrollStageProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

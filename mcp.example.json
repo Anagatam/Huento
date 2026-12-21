@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "maquva": {
+    "huento": {
       "command": "node",
       "args": [
-        "/ABSOLUTE/PATH/TO/maquva/mcp/server.mjs"
+        "/ABSOLUTE/PATH/TO/huento/mcp/server.mjs"
       ]
     }
   }

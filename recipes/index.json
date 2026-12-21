@@ -17,7 +17,7 @@
       "id": "scroll-stage",
       "file": "ScrollStage.tsx",
       "deps": [],
-      "summary": "Zero-dependency rAF scroll-progress stage exposing --maquva-p (0..1) with reduced-motion end state."
+      "summary": "Zero-dependency rAF scroll-progress stage exposing --huento-p (0..1) with reduced-motion end state."
     },
     {
       "id": "webgl-stage",

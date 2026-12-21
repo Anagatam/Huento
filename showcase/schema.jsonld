@@ -3,25 +3,25 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://maquva.com/#organization",
-      "name": "Maquva",
-      "url": "https://maquva.com",
+      "@id": "https://huento.com/#organization",
+      "name": "Huento",
+      "url": "https://huento.com",
       "description": "Start-to-end open-source web studio for coding agents."
     },
     {
       "@type": "WebSite",
-      "@id": "https://maquva.com/#website",
-      "url": "https://maquva.com",
-      "name": "Maquva",
+      "@id": "https://huento.com/#website",
+      "url": "https://huento.com",
+      "name": "Huento",
       "description": "Start-to-end open-source web studio for coding agents.",
       "publisher": {
-        "@id": "https://maquva.com/#organization"
+        "@id": "https://huento.com/#organization"
       }
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Maquva",
-      "url": "https://maquva.com",
+      "name": "Huento",
+      "url": "https://huento.com",
       "description": "Start-to-end open-source web studio for coding agents.",
       "applicationCategory": "WebApplication",
       "operatingSystem": "Web"

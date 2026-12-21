@@ -3,7 +3,7 @@
 Run page architecture planning:
 
 ```sh
-node "<maquva>/cli/index.mjs" plan-pages --kind <kind> --stack nextjs|astro|vite-react|tanstack-start --out .maquva/pages.json
+node "<huento>/cli/index.mjs" plan-pages --kind <kind> --stack nextjs|astro|vite-react|tanstack-start --out .huento/pages.json
 ```
 
 ## Framework Conventions

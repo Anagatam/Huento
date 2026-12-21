@@ -1,23 +1,23 @@
 {
-  "name": "maquva",
+  "name": "huento",
   "version": "2.0.0",
   "description": "Open-source universal web studio, CLI, and MCP server for coding agents: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D guidance, and Traditional + LLM/AI Search (SEO + GEO/AEO) generation and auditing.",
   "license": "MIT",
-  "homepage": "https://github.com/Anagatam/maquva",
+  "homepage": "https://github.com/Anagatam/huento",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Anagatam/maquva.git"
+    "url": "git+https://github.com/Anagatam/huento.git"
   },
   "bugs": {
-    "url": "https://github.com/Anagatam/maquva/issues"
+    "url": "https://github.com/Anagatam/huento/issues"
   },
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
   },
   "bin": {
-    "maquva": "./cli/index.mjs",
-    "maquva-mcp": "./mcp/server.mjs"
+    "huento": "./cli/index.mjs",
+    "huento-mcp": "./mcp/server.mjs"
   },
   "scripts": {
     "manifests": "node build/generate-manifests.mjs",
@@ -27,7 +27,7 @@
     "mcp": "node mcp/server.mjs"
   },
   "keywords": [
-    "maquva",
+    "huento",
     "agent-skills",
     "mcp",
     "react",
@@ -53,7 +53,7 @@
     "README.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
-    "maquva.manifest.json",
+    "huento.manifest.json",
     "cli",
     "mcp",
     "data",

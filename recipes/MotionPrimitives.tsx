@@ -48,7 +48,7 @@ export function SharedTabs({
   tabs,
   activeId,
   onChange,
-  layoutId = 'maquva-tab-indicator',
+  layoutId = 'huento-tab-indicator',
   ariaLabel
 }: SharedTabsProps) {
   const reduced = useReducedMotion();

@@ -5,7 +5,7 @@ Make every public site simultaneously discoverable, crawlable, and citable acros
 Generate starter files and run the auditor:
 
 ```sh
-node "<maquva>/cli/index.mjs" search-kit \
+node "<huento>/cli/index.mjs" search-kit \
   --origin https://example.com \
   --name "Brand Name" \
   --summary "Plain one-sentence description of what you offer." \
@@ -14,7 +14,7 @@ node "<maquva>/cli/index.mjs" search-kit \
   --routes /,/pricing,/about,/docs \
   --out public
 
-node "<maquva>/cli/index.mjs" audit-search \
+node "<huento>/cli/index.mjs" audit-search \
   --file dist/index.html \
   --origin https://example.com \
   --robots public/robots.txt \

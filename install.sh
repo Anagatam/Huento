@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Symlink Maquva into common coding-agent skill directories.
+# Symlink Huento into common coding-agent skill directories.
 #
 #   ./install.sh                  # link into Claude Code + Codex + Agents
-#   ./install.sh --claude         # link into ~/.claude/skills/maquva
-#   ./install.sh --codex          # link into ~/.codex/skills/maquva
-#   ./install.sh --agents         # link into ~/.agents/skills/maquva
-#   ./install.sh --cursor         # link into ~/.cursor/skills/maquva
-#   ./install.sh --gemini         # link into ~/.gemini/skills/maquva
+#   ./install.sh --claude         # link into ~/.claude/skills/huento
+#   ./install.sh --codex          # link into ~/.codex/skills/huento
+#   ./install.sh --agents         # link into ~/.agents/skills/huento
+#   ./install.sh --cursor         # link into ~/.cursor/skills/huento
+#   ./install.sh --gemini         # link into ~/.gemini/skills/huento
 #   ./install.sh --all            # link into all of the above
 #   ./install.sh --uninstall      # remove links pointing at this repo
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-NAME="maquva"
+NAME="huento"
 mode="install"
 targets=()
 

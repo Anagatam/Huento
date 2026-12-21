@@ -153,7 +153,7 @@ export function seoHead(opts: { title: string; description: string; path?: strin
 `;
   }
 
-  return { tool: 'maquva scaffold', stack, origin: safeOrigin, files };
+  return { tool: 'huento scaffold', stack, origin: safeOrigin, files };
 }
 
 export function runScaffold(flags) {

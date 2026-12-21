@@ -1,5 +1,5 @@
 node_modules/
-.maquva/
+.huento/
 .DS_Store
 *.log
 .env

@@ -134,7 +134,7 @@ export async function safeFetchText(rawUrl, { timeoutMs = 15000, maxBytes = 4 * 
       redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
-        'User-Agent': 'Maquva/2.0 (+https://github.com/Anagatam/maquva)',
+        'User-Agent': 'Huento/2.0 (+https://github.com/Anagatam/huento)',
         Accept: 'text/html,text/plain,application/xml;q=0.9,*/*;q=0.5'
       }
     });

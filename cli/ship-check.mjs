@@ -14,7 +14,7 @@ export async function runShipCheckData({
   robotsPath = null,
   llmsPath = null,
   sitemapPath = null,
-  outDir = '.maquva/ship-check',
+  outDir = '.huento/ship-check',
   skipBrowser = false,
   quick = false,
   steps = null
@@ -92,7 +92,7 @@ export async function runShipCheckData({
   const status = blockers.length > 0 ? 'fail' : (score < 90 ? 'warn' : 'pass');
 
   const report = {
-    tool: 'maquva ship-check',
+    tool: 'huento ship-check',
     checkedAt: new Date().toISOString(),
     status,
     score,
@@ -104,7 +104,7 @@ export async function runShipCheckData({
   if (outDir) {
     writeFileSafe(path.join(outDir, 'ship-report.json'), JSON.stringify(report, null, 2) + '\n');
     const md = [
-      `# Maquva Launch Readiness Report — ${status.toUpperCase()} (${score}/100)`,
+      `# Huento Launch Readiness Report — ${status.toUpperCase()} (${score}/100)`,
       ``,
       `- **Checked:** ${report.checkedAt}`,
       `- **Blockers:** ${blockers.length}`,
@@ -139,7 +139,7 @@ export async function runShipCheck(flags) {
     robotsPath: flags.robots || null,
     llmsPath: flags.llms || null,
     sitemapPath: flags.sitemap || null,
-    outDir: flags.out || '.maquva/ship-check',
+    outDir: flags.out || '.huento/ship-check',
     skipBrowser: Boolean(flags['skip-browser']),
     quick: Boolean(flags.quick),
     steps
@@ -148,7 +148,7 @@ export async function runShipCheck(flags) {
   if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`# Maquva Ship-Check — ${report.status.toUpperCase()} (${report.score}/100)`);
+    console.log(`# Huento Ship-Check — ${report.status.toUpperCase()} (${report.score}/100)`);
     console.log(`Blockers: ${report.blockerCount}`);
     for (const b of report.blockers) console.log(`  [BLOCKER] ${b}`);
     if (report.sections.browser?.summary) {
