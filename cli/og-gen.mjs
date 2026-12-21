@@ -92,7 +92,7 @@ export async function generateOgImage({
 <body>
   <div class="canvas">
     <div class="top">
-      <div class="brand"><span class="mark">${escHtml(domain[0]?.toUpperCase() || 'C')}</span>${escHtml(domain.replace(/\..*$/, ''))}</div>
+      <div class="brand"><span class="mark">${escHtml(domain[0]?.toUpperCase() || 'H')}</span>${escHtml((domain.replace(/\..*$/, '') || 'Huento').replace(/^[a-z]/, (c) => c.toUpperCase()))}</div>
       <div class="tag">${escHtml(tag)}</div>
     </div>
     <div class="main">

@@ -1,7 +1,7 @@
 <div align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/huento-wordmark-dark.png" />
-    <img src="assets/huento-wordmark.png" alt="huento" height="58" />
+    <img src="assets/huento-wordmark.png" alt="Huento" height="58" />
   </picture>
 </div>
 
