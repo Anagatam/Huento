@@ -21,7 +21,7 @@ import { runOgGen } from './og-gen.mjs';
 import { runCompare } from './compare.mjs';
 import { runIndexNow } from './indexnow.mjs';
 
-const HELP = `Huento v2.1.0 — Universal open-source web studio for coding agents
+const HELP = `Huento v2.2.0 — Universal open-source web studio for coding agents
 
 Usage:
   huento <command> [options]

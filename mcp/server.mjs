@@ -21,7 +21,7 @@ import { checkFreshness } from '../cli/lib/freshness.mjs';
 
 const SERVER_INFO = {
   name: 'huento',
-  version: '2.1.0'
+  version: '2.2.0'
 };
 
 const TOOLS = [

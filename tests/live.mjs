@@ -35,9 +35,9 @@ async function test(name, fn) {
 const TINY_PNG_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR42mP8z8AARAwMAAAqAAIBY2r7jAAAAABJRU5ErkJggg==';
 
 try {
-  await test('recipes lists all 7 TSX starters and copies cleanly', () => {
+  await test('recipes lists all 10 TSX starters and copies cleanly', () => {
     const recipes = listRecipes();
-    assert.equal(recipes.length, 7);
+    assert.equal(recipes.length, 10);
     const dest = path.join(tmp, 'copied-components');
     const res = copyRecipe('navbar', dest);
     assert.ok(fs.existsSync(res.written));

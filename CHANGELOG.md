@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 — 2026-12-30
+
+Gallery Minimalism, Frameless Hero Art & Sculpted Motion Recipes:
+
+- **`modules/13-gallery-minimalism.md`** — 10 universal flagship restraint rules: tinted-ink + pure-white open canvas, 5–8 word hero cap with zero eyebrow clutter, frameless hero artwork, hairline micro-telemetry labeling, sculpted track-and-thumb CTAs, scroll-morphing header capsule, borderless KPI strips, dim-don't-hide tab filtering, breakpoint pill hygiene, and synchronized multi-phase ambient motion.
+- **3 new zero-dependency React/TSX recipes** (`10` total in `recipes/`):
+  - `TrackCapsuleButton.tsx` (`track-capsule-button`) — recessed track + expanding pill thumb smoothly swallowing trailing arrow (`540ms cubic-bezier(0.22, 1, 0.36, 1)`).
+  - `MorphNavbar.tsx` (`morph-navbar`) — flat full-width hairline bar at `scrollY = 0` morphing into a centered translucent floating capsule on scroll.
+  - `FlagshipMotion.tsx` (`flagship-motion`) — `ScrollProgress`, `Reveal`, `AnimatedNumber`, and cursor-tracking `SpotlightCard`.
+- **Expanded `data/design-matrix.json`:** added `morph-capsule-bar` header (`19`), `sculpted-track-capsule` button system (`17`), `gallery-minimal-white` surface (`11`), and `multi-phase-choreography` motion profile (`11`).
+
 ## 2.1.0 — 2026-12-30
 
 Combinatorial Design Composer & Flagship Audit Upgrades:

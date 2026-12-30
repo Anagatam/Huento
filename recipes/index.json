@@ -42,6 +42,24 @@
       "file": "RateComparisonTable.tsx",
       "deps": [],
       "summary": "Reconciled count-vs-rate dashboard comparison table with tabular-nums and group exclusion."
+    },
+    {
+      "id": "flagship-motion",
+      "file": "FlagshipMotion.tsx",
+      "deps": [],
+      "summary": "Zero-dependency 60fps ScrollProgress, Reveal, AnimatedNumber, and cursor-tracking SpotlightCard primitives."
+    },
+    {
+      "id": "track-capsule-button",
+      "file": "TrackCapsuleButton.tsx",
+      "deps": [],
+      "summary": "Sculpted Track-and-Thumb capsule CTA with expanding pill hover swallowing trailing arrow (540ms ease-out)."
+    },
+    {
+      "id": "morph-navbar",
+      "file": "MorphNavbar.tsx",
+      "deps": [],
+      "summary": "Scroll-morphing header transitioning from full-width hairline bar to centered floating translucent capsule pill."
     }
   ]
 }

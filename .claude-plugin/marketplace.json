@@ -9,7 +9,7 @@
     {
       "name": "huento",
       "description": "Start-to-end open-source web studio for every coding agent: Free vs. Paid React stack blueprints, original anti-slop art direction, WCAG-verified Tailwind v4 tokens, motion/3D architecture, and Google/Bing/LLM Search (SEO + GEO/AEO) generation and auditing.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "source": "./",
       "skills": [
         "./"

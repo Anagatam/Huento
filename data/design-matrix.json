@@ -33,7 +33,8 @@
     { "id": "utility-commerce-bar", "label": "Commerce bar with live bag & search", "heightPx": 68, "layout": "Brand left, category links center, instant search + account + live cart counter right.", "clearanceRule": "Show persistent mobile cart tap target >= 44x44px.", "bestFor": ["ecommerce", "product"] },
     { "id": "high-density-app-bar", "label": "Compact app workspace header", "heightPx": 52, "layout": "Workspace switcher, breadcrumb trail, live status pill, quick-create button, profile menu.", "clearanceRule": "Designed for logged-in dashboards; reserve vertical space for task canvas.", "bestFor": ["dashboard", "saas"] },
     { "id": "corner-micro-nav", "label": "Fixed corner anchors (desktop)", "heightPx": 56, "layout": "Minimal brand anchor top-left, 3 quiet links top-right over uncluttered full-bleed canvas.", "clearanceRule": "Switch to opaque solid bar on mobile (<= 768px) to avoid text collision.", "bestFor": ["portfolio", "place"] },
-    { "id": "inline-cta-switcher", "label": "Header with live mode toggle", "heightPx": 64, "layout": "Brand left, concise nav center, segmented mode/currency/theme switch + primary CTA right.", "clearanceRule": "Move mode toggle into mobile drawer below 768px to prevent horizontal squeeze.", "bestFor": ["saas", "product", "ecommerce", "docs"] }
+    { "id": "inline-cta-switcher", "label": "Header with live mode toggle", "heightPx": 64, "layout": "Brand left, concise nav center, segmented mode/currency/theme switch + primary CTA right.", "clearanceRule": "Move mode toggle into mobile drawer below 768px to prevent horizontal squeeze.", "bestFor": ["saas", "product", "ecommerce", "docs"] },
+    { "id": "morph-capsule-bar", "label": "Scroll-morphing bar to floating capsule", "heightPx": 75, "layout": "Flat full-width hairline bar at scrollY=0 that morphs smoothly into a centered translucent rounded-full capsule (max-w-1160px) on scroll.", "clearanceRule": "Keep scroll-margin-top >= 96px and max 1 filled primary CTA inside the capsule.", "bestFor": ["product", "saas", "marketing", "portfolio", "editorial"] }
   ],
   "buttonSystems": [
     { "id": "solid-ink", "label": "Solid high-contrast ink", "primary": "bg-fg text-bg border border-fg", "secondary": "bg-transparent text-fg border border-border", "ghost": "bg-transparent text-fg hover:bg-surface-alt", "accentNote": "Use brand accent strictly on active indicators or one key conversion button." },
@@ -51,7 +52,8 @@
     { "id": "capsule-with-badge", "label": "Capsule with trailing shortcut/meta chip", "primary": "bg-fg text-bg border border-fg gap-3", "secondary": "bg-surface text-fg border border-border gap-2.5", "ghost": "bg-transparent text-muted hover:text-fg gap-1.5", "accentNote": "Display compact non-essential keycaps like 'G' or 'FREE' inside chip." },
     { "id": "duotone-stacked", "label": "Dual-tone layered offset", "primary": "bg-accent text-accent-fg border border-fg", "secondary": "bg-bg text-fg border border-fg/40 hover:bg-surface-alt", "ghost": "bg-transparent text-fg hover:text-accent", "accentNote": "Restrained geometric depth without muddy blur shadows." },
     { "id": "minimal-dot-lead", "label": "Leading status dot + crisp label", "primary": "bg-fg text-bg border border-fg inline-flex items-center gap-2.5", "secondary": "bg-surface text-fg border border-border inline-flex items-center gap-2.5", "ghost": "bg-transparent text-fg inline-flex items-center gap-2", "accentNote": "Pair dot with accent color on primary live/interactive actions." },
-    { "id": "hairline-accent-rule", "label": "Neutral surface + colored bottom edge", "primary": "bg-fg text-bg border border-fg border-b-2 border-b-accent", "secondary": "bg-surface text-fg border border-border border-b-2 border-b-fg/20 hover:border-b-accent", "ghost": "bg-transparent text-fg hover:bg-surface-alt", "accentNote": "Delivers brand signature even in restrained monochrome systems." }
+    { "id": "hairline-accent-rule", "label": "Neutral surface + colored bottom edge", "primary": "bg-fg text-bg border border-fg border-b-2 border-b-accent", "secondary": "bg-surface text-fg border border-border border-b-2 border-b-fg/20 hover:border-b-accent", "ghost": "bg-transparent text-fg hover:bg-surface-alt", "accentNote": "Delivers brand signature even in restrained monochrome systems." },
+    { "id": "sculpted-track-capsule", "label": "Sculpted track-and-thumb capsule CTA", "primary": "rounded-full bg-[#F2F1F8] border border-[#E3E1EF] p-1 with dark inner thumb expanding to swallow trailing arrow on hover", "secondary": "rounded-full bg-[#F4F3F9] border border-[#E5E3F1] p-1 with white floating thumb expanding over trailing arrow on hover", "ghost": "bg-transparent text-fg/80 hover:text-fg", "accentNote": "Ship with recipes/TrackCapsuleButton.tsx (540ms cubic-bezier(0.22, 1, 0.36, 1))." }
   ],
   "buttonShapes": [
     { "id": "sharp", "radius": "0px", "tailwind": "rounded-none" },
@@ -83,7 +85,8 @@
     { "id": "slate-studio", "label": "Deep Slate Studio", "bg": "#0f1419", "surface": "#18212b", "fg": "#edf2f7", "note": "Balanced dark surface for analytics & dashboards." },
     { "id": "newsprint-mono", "label": "Monochrome Newsprint", "bg": "#f2f1ed", "surface": "#faf9f6", "fg": "#161616", "note": "Type-forward publication grid with single surgical accent." },
     { "id": "blueprint-wireframe", "label": "Blueprint Wireframe", "bg": "#fcfcfb", "surface": "#ffffff", "fg": "#0d1321", "note": "Fine drafting grid + hairline dividers + monospace indices." },
-    { "id": "brutalist-stark", "label": "High-Contrast Brutalist", "bg": "#fafaf7", "surface": "#ffffff", "fg": "#0a0a0a", "note": "Bold solid strokes, high-energy color blocks, crisp geometry." }
+    { "id": "brutalist-stark", "label": "High-Contrast Brutalist", "bg": "#fafaf7", "surface": "#ffffff", "fg": "#0a0a0a", "note": "Bold solid strokes, high-energy color blocks, crisp geometry." },
+    { "id": "gallery-minimal-white", "label": "Gallery Minimal White + Tinted Ink", "bg": "#ffffff", "surface": "#fafafe", "fg": "#070528", "note": "Untouched open white canvas, whisper-faint lavender/slate hairlines, one surgical accent, frameless hero artwork." }
   ],
   "borderSystems": [
     { "id": "hairline-1px", "label": "Crisp 1px hairlines", "rule": "Use subtle 1px border-border rules sparingly around interactive surfaces." },
@@ -278,6 +281,22 @@
       "spring": { "stiffness": 1000, "damping": 100, "mass": 1 },
       "scrollBehavior": "none",
       "viewportTrigger": { "once": true, "amount": 0 }
+    },
+    {
+      "id": "multi-phase-choreography",
+      "label": "Multi-Phase State Choreography (gallery flagship)",
+      "durationMicro": 180,
+      "durationUi": 360,
+      "durationEnter": 540,
+      "durationModal": 320,
+      "durationHero": 680,
+      "staggerStep": 55,
+      "staggerMax": 330,
+      "easingEnter": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easingExit": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "spring": { "stiffness": 320, "damping": 30, "mass": 0.9 },
+      "scrollBehavior": "sticky-chapter",
+      "viewportTrigger": { "once": true, "amount": 0.15 }
     }
   ],
   "sectionTransitions": [

@@ -104,7 +104,7 @@ function buildCssVars(spec) {
   const r = spec.radiusScale;
   const bs = spec.button.shape;
   return [
-    `/* Huento Compose v2.1 — Signature ${spec.signatureHash} */`,
+    `/* Huento Compose v2.2 — Signature ${spec.signatureHash} */`,
     `:root {`,
     `  --huento-header-height: ${spec.header.heightPx}px;`,
     `  --huento-banner-height: ${spec.headerBanner.heightPx}px;`,
@@ -314,7 +314,7 @@ export function composeDesign({
 
   return {
     tool: 'huento compose',
-    version: '2.1.0',
+    version: '2.2.0',
     seedUsed: useSeed ? String(seed) : null,
     combinationSpace: space,
     variantCount: results.length,

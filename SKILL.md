@@ -47,7 +47,7 @@ node "<huento>/cli/index.mjs" --help
    node "<huento>/cli/index.mjs" plan-pages --kind <kind> --stack nextjs|astro|vite-react|tanstack-start --out .huento/pages.json
    ```
    Public marketing/portfolio pages get distinct, evidence-bearing sections; dashboards open directly inside the task. Design `default`, `loading`, `empty`, `error`, and `reduced-motion` states.
-6. **Build Components, Motion & Assets** — Read `modules/06-motion-and-3d.md` (only when motion/3D applies), `modules/07-assets-and-media.md`, and for flagship launch sites read `modules/11-flagship-craft.md` (original domain-derived visual identity, interactive proof, varied grid rhythm, and strict anti-copying discipline). Prefer Server Components / static HTML for public content so search & LLM crawlers read full text without executing JS. Optionally scaffold metadata/robots/config starters:
+6. **Build Components, Motion & Assets** — Read `modules/06-motion-and-3d.md` (only when motion/3D applies), `modules/07-assets-and-media.md`, `modules/11-flagship-craft.md` (original domain-derived identity & strict anti-copying), and `modules/13-gallery-minimalism.md` (tinted-ink + open `#FFFFFF` canvas, 5–8 word hero budget, frameless hero artwork, hairline telemetry, sculpted track-capsule CTAs, scroll-morphing navbar, dim-don't-hide tab filtering & synchronized multi-phase motion). Prefer Server Components / static HTML for public content so search & LLM crawlers read full text without executing JS. Optionally scaffold metadata/robots/config starters:
    ```sh
    node "<huento>/cli/index.mjs" scaffold --stack nextjs|astro|vite-react|tanstack-start --name "Brand" --origin https://example.com --out .
    ```
