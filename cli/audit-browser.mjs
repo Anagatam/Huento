@@ -163,6 +163,36 @@ const AUDIT_SCRIPT = `(() => {
   const linkCount = document.querySelectorAll('a[href]').length;
   const schemaCount = document.querySelectorAll('script[type*="ld+json"]').length;
 
+  // Check declared vs actually loaded webfonts (catches silent fallback like missing Google Font link)
+  const genericFonts = new Set(['system-ui', '-apple-system', 'blinkmacsystemfont', 'segoe ui', 'roboto', 'helvetica', 'helvetica neue', 'arial', 'sans-serif', 'serif', 'monospace', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'sfmono-regular', 'menlo', 'monaco', 'consolas', 'liberation mono', 'courier new', 'courier', 'georgia', 'times new roman', 'times', 'inherit', 'initial']);
+  const loadedFonts = new Set();
+  try {
+    for (const f of document.fonts || []) {
+      if (f.status === 'loaded') loadedFonts.add(f.family.replace(/^["']|["']$/g, '').trim().toLowerCase());
+    }
+  } catch {}
+  const declaredPrimary = new Set();
+  for (const el of document.querySelectorAll('h1, h2, body')) {
+    const first = (getComputedStyle(el).fontFamily || '').split(',')[0].replace(/^["']|["']$/g, '').trim();
+    if (first && !genericFonts.has(first.toLowerCase())) declaredPrimary.add(first);
+  }
+  const unloadedFonts = loadedFonts.size > 0
+    ? [...declaredPrimary].filter((name) => {
+        const lower = name.toLowerCase();
+        return ![...loadedFonts].some((lf) => lf === lower || lf.startsWith(lower + ' ') || lower.startsWith(lf + ' '));
+      })
+    : [];
+
+  // Detect headings, table headers & visible labels unexpectedly clipped/truncated with ellipsis
+  const truncatedText = [];
+  for (const el of document.querySelectorAll('h1, h2, h3, th, caption, [role="columnheader"]')) {
+    if (!isVisible(el)) continue;
+    const cs = getComputedStyle(el);
+    if ((cs.overflowX === 'hidden' || cs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 20) {
+      truncatedText.push({ tag: el.tagName.toLowerCase(), text: (el.textContent || '').trim().slice(0, 48), scrollWidth: Math.round(el.scrollWidth), clientWidth: Math.round(el.clientWidth) });
+    }
+  }
+
   // Layout / DOM stats
   const domNodes = document.querySelectorAll('*').length;
   const scriptCount = document.querySelectorAll('script').length;
@@ -175,6 +205,8 @@ const AUDIT_SCRIPT = `(() => {
     tinyTapTargets,
     unlabelledControls: unlabelledControls.slice(0, 10),
     lowContrast,
+    unloadedFonts,
+    truncatedText: truncatedText.slice(0, 8),
     hasMain: Boolean(document.querySelector('main')),
     lang: document.documentElement.getAttribute('lang') || '',
     domNodes,
@@ -418,6 +450,8 @@ export async function auditBrowser({
       if (v.occludedControls.length) add('fail', 'occluded-control', `${v.occludedControls.length} control(s) occluded by another layer: "${v.occludedControls[0].text}"`, v.name);
       if (v.tinyTapTargets.length) add('warn', 'tiny-tap-target', `${v.tinyTapTargets.length} small mobile button(s) (<40px)`, v.name);
       if (v.lowContrast.length) add('warn', 'low-contrast', `${v.lowContrast.length} low-contrast text sample(s), e.g. "${v.lowContrast[0].text}" (${v.lowContrast[0].ratio}:1 < ${v.lowContrast[0].required}:1)`, v.name);
+      if (Array.isArray(v.unloadedFonts) && v.unloadedFonts.length) add('warn', 'unloaded-font', `Declared primary font(s) did not load (silent fallback): ${v.unloadedFonts.join(', ')}`, v.name);
+      if (Array.isArray(v.truncatedText) && v.truncatedText.length) add('warn', 'truncated-text', `${v.truncatedText.length} clipped heading/table header(s), e.g. "${v.truncatedText[0].text}"`, v.name);
       if (v.unlabelledControls.length) add('warn', 'unlabelled-control', `${v.unlabelledControls.length} control(s) missing accessible name`, v.name);
       if (!v.hasMain && v.name === 'desktop') add('warn', 'missing-main', 'No <main> landmark found', v.name);
       if (!v.lang && v.name === 'desktop') add('fail', 'missing-lang', 'Missing lang attribute on <html>', v.name);

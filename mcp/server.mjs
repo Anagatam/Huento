@@ -7,6 +7,7 @@
 import readline from 'node:readline';
 import { decideStack } from '../cli/decide.mjs';
 import { selectDirection } from '../cli/direct.mjs';
+import { composeDesign } from '../cli/compose.mjs';
 import { generateTokens } from '../cli/tokens.mjs';
 import { planPages } from '../cli/plan-pages.mjs';
 import { buildSearchKit } from '../cli/search-kit.mjs';
@@ -20,7 +21,7 @@ import { checkFreshness } from '../cli/lib/freshness.mjs';
 
 const SERVER_INFO = {
   name: 'huento',
-  version: '2.0.0'
+  version: '2.1.0'
 };
 
 const TOOLS = [
@@ -50,6 +51,23 @@ const TOOLS = [
         fresh: { type: 'boolean', default: false }
       },
       required: ['kind']
+    }
+  },
+  {
+    name: 'huento_compose',
+    description: 'Compose a coherent design system from >10^22 combinations: header banner, header + clearance rules, buttons + shape + hover, recommended section count, every section variant, surface/border/spacing/elevation/radius, motion timings (ms + easing + spring + reduced motion), footer banner, footer, and CSS vars.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', enum: ['marketing', 'saas', 'product', 'portfolio', 'ecommerce', 'place', 'docs', 'editorial', 'dashboard'], default: 'saas' },
+        depth: { type: 'string', enum: ['concise', 'standard', 'flagship'], default: 'standard' },
+        goal: { type: 'string', default: 'convert' },
+        brief: { type: 'string' },
+        media: { type: 'string', default: 'ui' },
+        seed: { type: 'string' },
+        variants: { type: 'integer', minimum: 1, maximum: 8, default: 1 },
+        fresh: { type: 'boolean', default: false }
+      }
     }
   },
   {
@@ -187,6 +205,8 @@ async function callTool(name, args = {}) {
       return decideStack(args);
     case 'huento_direct':
       return selectDirection(args);
+    case 'huento_compose':
+      return composeDesign(args);
     case 'huento_tokens':
       return generateTokens(args);
     case 'huento_plan_pages':

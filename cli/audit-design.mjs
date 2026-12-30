@@ -10,6 +10,7 @@ const RULES = [
   { id: 'img-no-alt', severity: 'warn', re: /<img\b(?![^>]*\balt=)[^>]*>/, hint: 'Images should declare alt="" (decorative) or meaningful alt text.' },
   { id: 'dangerously-set-html', severity: 'warn', re: /dangerouslySetInnerHTML/, hint: 'Verify HTML is strictly sanitized or static JSON-LD with < escaped as \\u003c.' },
   { id: 'public-secret-leak', severity: 'error', re: /(NEXT_PUBLIC_|VITE_|PUBLIC_)[A-Z0-9_]*(SECRET|PRIVATE_KEY|SERVICE_ROLE|DATABASE_URL)/, hint: 'Possible secret exposed in public client environment variable.' },
+  { id: 'csp-localhost-leak', severity: 'warn', re: /connect-src[^;\n]*(127\.0\.0\.1|localhost)/i, hint: 'CSP connect-src includes localhost/127.0.0.1 — strip dev origins before production deploy.' },
   { id: 'preset-purple-gradient', severity: 'info', re: /from-(purple|indigo|violet)-\d+\s+(via-[a-z]+-\d+\s+)?to-(blue|pink|fuchsia|purple|indigo)-\d+/, hint: 'Default purple/indigo SaaS gradient detected — confirm it matches an owned brand identity.' },
   { id: 'lorem-placeholder', severity: 'warn', re: /\blorem ipsum\b/i, hint: 'Replace placeholder lorem ipsum with real or explicitly labeled sample copy.' }
 ];

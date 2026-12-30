@@ -147,6 +147,53 @@ export function buildSearchKit({
     urlList: cleanRoutes.map((r) => `${safeOrigin}${r}`)
   }, null, 2) + '\n';
 
+  // 6. llms-full.txt — expanded machine-readable overview with routes, capabilities & crawler policy
+  const llmsFullLines = [
+    ...llmsLines,
+    ``,
+    `## Crawler & Discovery Policy`,
+    `- Canonical origin: ${safeOrigin}`,
+    `- Search & AI citation bots: Allowed (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, Applebot, DuckDuckBot)`,
+    `- AI model training policy: ${trainingPolicy}`,
+    `- Structured data: ${safeOrigin}/schema.jsonld`,
+    `- A2A Agent Card: ${safeOrigin}/.well-known/agent.json`,
+    `- MCP Manifest: ${safeOrigin}/.well-known/mcp.json`,
+    ``,
+    `## Route Index`
+  ];
+  for (const route of cleanRoutes) {
+    llmsFullLines.push(`- ${safeOrigin}${route} — indexable HTML route`);
+  }
+  const llmsFullTxt = llmsFullLines.join('\n') + '\n';
+
+  // 7. A2A Agent Card (.well-known/agent.json)
+  const agentCard = JSON.stringify({
+    name,
+    description: summary,
+    url: safeOrigin,
+    version: '1.0.0',
+    capabilities: { streaming: false, pushNotifications: false },
+    documentationUrl: `${safeOrigin}/llms-full.txt`,
+    defaultInputModes: ['text/plain'],
+    defaultOutputModes: ['text/plain', 'application/json'],
+    skills: cleanRoutes.map((route) => ({
+      id: route === '/' ? 'overview' : route.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+      name: route === '/' ? `${name} Overview` : route.replace(/^\//, '').replace(/[-_/]+/g, ' '),
+      description: `Read ${safeOrigin}${route}`
+    }))
+  }, null, 2) + '\n';
+
+  // 8. MCP Discovery Manifest (.well-known/mcp.json)
+  const mcpManifest = JSON.stringify({
+    schemaVersion: '1.0',
+    name,
+    description: summary,
+    homepage: safeOrigin,
+    documentation: `${safeOrigin}/llms-full.txt`,
+    sitemap: `${safeOrigin}/sitemap.xml`,
+    transport: { type: 'stdio', note: 'Update endpoint if hosting a remote Streamable HTTP MCP server.' }
+  }, null, 2) + '\n';
+
   return {
     origin: safeOrigin,
     aiTraining: trainingPolicy,
@@ -155,6 +202,9 @@ export function buildSearchKit({
       'robots.txt': robotsTxt,
       'sitemap.xml': sitemapXml,
       'llms.txt': llmsTxt,
+      'llms-full.txt': llmsFullTxt,
+      '.well-known/agent.json': agentCard,
+      '.well-known/mcp.json': mcpManifest,
       [`${key}.txt`]: `${key}\n`,
       'schema.jsonld': schemaJsonLd,
       'indexnow-payload.json': indexNowPayload

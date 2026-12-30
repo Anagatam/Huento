@@ -6,6 +6,7 @@ import { checkFreshness } from './lib/freshness.mjs';
 import { findBrowser } from './lib/browser.mjs';
 import { runDecide } from './decide.mjs';
 import { runDirect } from './direct.mjs';
+import { runCompose } from './compose.mjs';
 import { runTokens } from './tokens.mjs';
 import { runPlanPages } from './plan-pages.mjs';
 import { runScaffold } from './scaffold.mjs';
@@ -20,7 +21,7 @@ import { runOgGen } from './og-gen.mjs';
 import { runCompare } from './compare.mjs';
 import { runIndexNow } from './indexnow.mjs';
 
-const HELP = `Huento v2.0.0 — Universal open-source web studio for coding agents
+const HELP = `Huento v2.1.0 — Universal open-source web studio for coding agents
 
 Usage:
   huento <command> [options]
@@ -34,6 +35,12 @@ Commands:
   direct         Pick from 60 original anti-slop React archetypes (+ anti-repetition history)
                  --kind <kind> --brief "<summary>" --media <photo|ui|3d|illustration|type|data|none>
                  [--seed <str>] [--fresh] [--json]
+
+  compose        Combinatorial design-system composer (>10^22 coherent combinations):
+                 header banner, header, buttons + shape + hover, section count, every section variant,
+                 surfaces, borders, spacing, motion timings, transitions, ambient layer, footer banner & footer
+                 --kind <kind> [--depth concise|standard|flagship] [--goal convert|explain|showcase|document|transact|book]
+                 [--brief "<summary>"] [--variants 1..8] [--seed <str>] [--fresh] [--css-out motion.css] [--out spec.md|spec.json] [--json]
 
   tokens         Generate Tailwind v4 @theme + light/dark CSS vars + WCAG 2.2 contrast report
                  --bg #0f1115 --fg #f4f3ef --accent #d95d39 [--font-preset <id>] [--out tokens.css] [--json]
@@ -137,6 +144,7 @@ async function main() {
   switch (cmd) {
     case 'decide': runDecide(flags); break;
     case 'direct': runDirect(flags); break;
+    case 'compose': runCompose(flags); break;
     case 'tokens': runTokens(flags); break;
     case 'plan-pages': runPlanPages(flags); break;
     case 'scaffold': runScaffold(flags); break;

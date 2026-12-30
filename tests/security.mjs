@@ -72,6 +72,16 @@ test('directions catalog holds 60 unique original archetypes across 8 families',
   assert.equal(new Set(dirs.map((d) => d.id)).size, 60);
 });
 
+test('design-matrix catalog has unique IDs across every combinatorial axis', () => {
+  const m = loadCatalog('design-matrix');
+  for (const key of ['headerBanners', 'headers', 'buttonSystems', 'buttonShapes', 'buttonHovers', 'surfaceSystems', 'borderSystems', 'spacingRhythms', 'elevationSystems', 'radiusScales', 'motionProfiles', 'sectionTransitions', 'ambientEffects']) {
+    assert.equal(new Set(m[key].map((x) => x.id)).size, m[key].length, `duplicate IDs in ${key}`);
+  }
+  for (const [role, list] of Object.entries(m.sectionRoles)) {
+    assert.equal(new Set(list.map((x) => x.id)).size, list.length, `duplicate IDs in sectionRoles.${role}`);
+  }
+});
+
 test('compareReports detects regressions and improvements accurately', () => {
   const before = { summary: { failures: 2, warnings: 1, lcpMs: 3200, cls: 0.2 }, issues: [{ view: 'desktop', code: 'broken-image' }, { view: 'phone', code: 'horizontal-overflow' }], jsGap: { hiddenWithoutJsRatio: 0.6 } };
   const afterGood = { summary: { failures: 0, warnings: 0, lcpMs: 1100, cls: 0.01 }, issues: [], jsGap: { hiddenWithoutJsRatio: 0.0 } };
@@ -89,7 +99,11 @@ test('IndexNow validator accepts generated search-kit payload + key file', () =>
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'huento-in-'));
   try {
     const kit = buildSearchKit({ origin: 'https://huento.com', name: 'Huento', summary: 'Web studio.', routes: ['/', '/docs'] });
-    for (const [f, c] of Object.entries(kit.files)) fs.writeFileSync(path.join(tmp, f), c);
+    for (const [f, c] of Object.entries(kit.files)) {
+      const target = path.join(tmp, f);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, c);
+    }
     const payload = JSON.parse(kit.files['indexnow-payload.json']);
     const check = validateIndexNowPayload(payload, tmp);
     assert.equal(check.valid, true, check.errors.join('; '));

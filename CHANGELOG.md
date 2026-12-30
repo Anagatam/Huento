@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.1.0 — 2026-12-30
+
+Combinatorial Design Composer & Flagship Audit Upgrades:
+
+- **`compose` (`cli/compose.mjs`, `data/design-matrix.json`, MCP `huento_compose`)** — deterministic, seed-reproducible combinatorial design engine with **> 10²² unique coherent combinations** across:
+  - `12` header banners + `18` headers (with explicit floating-bar clearance rules)
+  - `16` button styles × `6` shapes × `10` hover micro-interactions (`960` button systems + focus/disabled/loading/`>=44px` touch rules)
+  - Adaptive **section count planner** (`kind × depth`: `concise`, `standard`, `flagship`) with explicit rationale
+  - `12` section roles × `8–14` architectural variants each (`hero`, `social-proof`, `problem-contrast`, `features`, `interactive-demo`, `architecture`, `benchmarks-proof`, `pricing`, `faq`, `cta-band`, `footer-banner`, `footer`)
+  - `10` surface systems, `8` border systems, `6` spacing rhythms, `6` elevation models, `5` radius scales
+  - `10` motion/timing profiles (exact `ms` durations, `cubic-bezier` curves, Framer spring physics, stagger caps, scroll triggers & `prefers-reduced-motion` CSS vars) + `8` section transitions + `8` ambient effects
+  - `--variants 1..8` multi-option mode, `--seed` reproducibility, anti-repetition signature history, and `--css-out` token export.
+- **`modules/12-combinatorial-composer.md`** — concise guide covering combinatorial composition and craft safeguards learned from flagship production audits.
+- **Agentic Discovery in `search-kit`** — now also generates `llms-full.txt`, `.well-known/agent.json` (A2A Agent Card), and `.well-known/mcp.json` (MCP Manifest).
+- **Sharper live & static checks:**
+  - `audit-browser`: detects **unloaded declared webfonts** (`unloaded-font`) and **clipped/truncated headings & table headers** (`truncated-text`).
+  - `audit-design`: detects **`localhost` / `127.0.0.1` leaked inside CSP `connect-src`** (`csp-localhost-leak`).
+- **13 MCP tools** in `mcp/server.mjs` and **18 CLI commands** in `cli/index.mjs`.
+
 ## 2.0.0 — 2026-12-21
 
 Complete open-source release with zero runtime dependencies and live headless Chrome verification:

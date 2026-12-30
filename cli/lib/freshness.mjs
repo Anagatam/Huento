@@ -4,7 +4,7 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export function checkFreshness(now = new Date()) {
   const reports = [];
-  for (const name of ['stack-catalog', 'crawlers', 'fonts', 'search-checklist']) {
+  for (const name of ['stack-catalog', 'crawlers', 'fonts', 'search-checklist', 'design-matrix']) {
     const catalog = loadCatalog(name);
     const maxDays = Number(catalog.stalenessDays || 90);
     const stale = [];

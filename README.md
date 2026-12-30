@@ -21,7 +21,7 @@
     <a href="https://github.com/Anagatam/Huento/releases"><img src="https://img.shields.io/github/v/release/Anagatam/Huento?style=flat-square&logo=github&color=0284c7" alt="Latest release" /></a>
     <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.0.0-16a34a?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22+" /></a>
     <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-0d9488?style=flat-square" alt="Zero runtime dependencies" /></a>
-    <a href="mcp/server.mjs"><img src="https://img.shields.io/badge/MCP_tools-12-d97706?style=flat-square&labelColor=111319" alt="12 MCP tools" /></a>
+    <a href="mcp/server.mjs"><img src="https://img.shields.io/badge/MCP_tools-13-d97706?style=flat-square&labelColor=111319" alt="13 MCP tools" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/Anagatam/Huento?style=flat-square&color=7c3aed" alt="MIT License" /></a>
     <a href="https://github.com/sponsors/Anagatam"><img src="https://img.shields.io/badge/Sponsor-Huento-e0633c?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor Huento" /></a>
   </p>
@@ -32,9 +32,9 @@
 Huento replaces fragmented design prompts and ad-hoc launch checklists with one cohesive, deterministic workflow:
 
 ```text
-Brief ──► Free vs. Paid Stack ──► Layout Archetype ──► Tailwind v4 Tokens ──► React/TSX Build
-                                                                                     │
-         Launch Gate (0–100) ◄── Live Chrome Audit ◄── Google / Bing / LLM Search ◄──┘
+Brief ──► Free vs. Paid Stack ──► Combinatorial Design (>10²²) ──► Tokens & Motion ──► React/TSX
+                                                                                          │
+         Launch Gate (0–100) ◄── Live Chrome Audit ◄── Google / Bing / LLM / Agentic ◄────┘
 ```
 
 It runs locally via **Node**, exposes typed **MCP tools**, and ships plain **Markdown phase modules** so any coding agent can execute the entire pipeline without context bloat.
@@ -57,9 +57,9 @@ It runs locally via **Node**, exposes typed **MCP tools**, and ships plain **Mar
 | Pillar | What Huento Actually Ships |
 | --- | --- |
 | **Stack & Cost Advisor** | `decide` evaluates **14 layers** (frameworks, hosting, UI, motion/3D, DB, auth, CMS, payments, email, analytics, search, media, i18n, AI) across `free`, `lean`, and `scale` tiers — with upgrade triggers, lock-in notes, and 90-day freshness alerts. |
-| **Visual System & Recipes** | **60 original React archetypes** (`direct`), **Tailwind v4 `@theme`** + light/dark **WCAG 2.2** contrast tokens (`tokens`), **7 accessible TSX starters** (`recipes`), and an offline image/palette extractor (`media-lab`). |
-| **Search + AI Discovery** | Built-in **Google, Microsoft Bing / Copilot, Apple, DuckDuckGo, Yandex, Naver & IndexNow** support alongside **GEO/AEO**: 21 crawlers split into `search`, `user-fetch`, and `training`, plus `sitemap.xml`, `llms.txt`, XSS-safe `JSON-LD`, and `1200×630` OG PNG generation (`og-gen`). |
-| **Live Launch Gate** | `audit-browser` runs Chrome/Chromium over `--remote-debugging-pipe` across `1440`, `1280`, `768`, `390`, and `320` (+`24px` font zoom), catching **raw-HTML vs. hydrated-DOM JS-gaps**, masked `overflow-x: hidden` clipping, hydration errors, broken images, occluded buttons, contrast issues, `LCP`/`CLS`, and interactive flows. `ship-check` rolls everything into a single `0–100` pass/fail gate. |
+| **Visual System & Composer** | **> 10²² coherent design combinations** (`compose`): `12` header banners, `18` headers (with clearance rules), `960` button systems (`16` styles × `6` shapes × `10` hovers), adaptive **section count**, `12` roles × `8–14` variants, `10` motion profiles (exact `ms`/easing/spring/`prefers-reduced-motion`). Plus **60 React archetypes** (`direct`), **Tailwind v4 `@theme` WCAG 2.2** tokens (`tokens`), **7 TSX recipes**, and `media-lab`. |
+| **Search + Agentic Discovery** | Built-in **Google, Microsoft Bing / Copilot, Apple, DuckDuckGo, Yandex, Naver & IndexNow** support alongside **GEO/AEO**: 21 crawlers split into `search`, `user-fetch`, and `training`, plus `sitemap.xml`, `llms.txt`, `llms-full.txt`, **`.well-known/agent.json` (A2A)**, **`.well-known/mcp.json`**, XSS-safe `JSON-LD`, and `1200×630` OG PNG generation (`og-gen`). |
+| **Live Launch Gate** | `audit-browser` runs Chrome/Chromium over `--remote-debugging-pipe` across `1440`, `1280`, `768`, `390`, and `320` (+`24px` font zoom), catching **raw-HTML vs. hydrated-DOM JS-gaps**, masked `overflow-x: hidden` clipping, **unloaded webfonts**, **clipped/truncated headings**, hydration errors, broken images, occluded buttons, contrast issues, `LCP`/`CLS`, and interactive flows. `audit-design` also flags leaked `localhost` CSP origins. |
 
 ---
 
@@ -77,8 +77,9 @@ Run your first end-to-end flow:
 # 1. Pick React stack + Free vs. Paid architecture
 node cli/index.mjs decide --kind saas --budget free --features auth,db,email,analytics
 
-# 2. Select an archetype + generate Tailwind v4 tokens
+# 2. Select an archetype, compose full button/header/section/footer/motion blueprint & tokens
 node cli/index.mjs direct --kind saas --brief "API latency trace debugger" --media ui
+node cli/index.mjs compose --kind saas --depth flagship --variants 2 --css-out src/styles/motion.css
 node cli/index.mjs tokens --bg "#0f1115" --fg "#f4f3ef" --accent "#e0633c" --out src/styles/tokens.css
 
 # 3. Generate search & LLM discovery files + IndexNow payload
@@ -109,7 +110,7 @@ node cli/index.mjs ship-check \
 
 Huento keeps one canonical manifest (`huento.manifest.json`) and generates every adapter from it (`npm run manifests`):
 
-- **Any MCP client** (Cursor, Windsurf, Zed, Antigravity, Claude Desktop, etc.) — run `node mcp/server.mjs` over stdio for **12 typed tools**: `huento_decide`, `huento_direct`, `huento_tokens`, `huento_plan_pages`, `huento_search_kit`, `huento_audit_search`, `huento_recipes_list`, `huento_media_lab`, `huento_audit_browser`, `huento_og_gen`, `huento_ship_check`, `huento_freshness`.
+- **Any MCP client** (Cursor, Windsurf, Zed, Antigravity, Claude Desktop, etc.) — run `node mcp/server.mjs` over stdio for **13 typed tools**: `huento_decide`, `huento_direct`, `huento_compose`, `huento_tokens`, `huento_plan_pages`, `huento_search_kit`, `huento_audit_search`, `huento_recipes_list`, `huento_media_lab`, `huento_audit_browser`, `huento_og_gen`, `huento_ship_check`, `huento_freshness`.
 - **Symlink installer** — `./install.sh` supports `--claude`, `--codex`, `--agents`, `--cursor`, `--gemini`, `--all`, and `--uninstall`.
 - **Marketplace manifests** — `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json`, `.cursor/rules/huento.mdc`.
 - **Terminal / CI agents** — point at `AGENTS.md` and run `node cli/index.mjs <command>`.
@@ -122,7 +123,7 @@ Huento keeps one canonical manifest (`huento.manifest.json`) and generates every
 | Stage | Command | Output |
 | --- | --- | --- |
 | Plan | `decide`, `plan-pages`, `scaffold` | Stack & Free/Paid blueprint, route/RSC map, Next/Astro/Vite/TanStack starters |
-| Design | `direct`, `tokens`, `recipes`, `media-lab`, `og-gen` | Archetype draw, Tailwind v4 `@theme` + WCAG math, 7 TSX recipes, color/ratio extraction, `1200×630` PNG |
+| Design | `direct`, `compose`, `tokens`, `recipes`, `media-lab`, `og-gen` | Archetype draw, `>10²²` button/header/section/footer/motion blueprint, Tailwind v4 `@theme`, 7 TSX recipes, color/ratio extraction, `1200×630` PNG |
 | Search | `search-kit`, `indexnow`, `audit-search` | `robots.txt`, `sitemap.xml`, `llms.txt`, `JSON-LD`, Bing/Copilot IndexNow, raw-HTML JS-gap check |
 | Verify | `audit-design`, `audit-browser`, `compare`, `ship-check` | Source hygiene, live 5-viewport Chrome audit, before/after diff, `0–100` launch gate |
 | Ops | `freshness`, `doctor` | 90-day catalog staleness report, local runtime diagnostics |

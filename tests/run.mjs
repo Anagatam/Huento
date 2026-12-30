@@ -9,6 +9,7 @@ import { contrastRatio } from '../cli/lib/color.mjs';
 import { checkFreshness } from '../cli/lib/freshness.mjs';
 import { decideStack } from '../cli/decide.mjs';
 import { selectDirection } from '../cli/direct.mjs';
+import { composeDesign, computeCombinationSpace } from '../cli/compose.mjs';
 import { generateTokens } from '../cli/tokens.mjs';
 import { planPages } from '../cli/plan-pages.mjs';
 import { buildScaffold } from '../cli/scaffold.mjs';
@@ -77,6 +78,25 @@ try {
     assert.equal(lean.decisions.find((d) => d.layer === 'auth').recommended.tier, 'lean');
   });
 
+  test('compose generates reproducible >10^20 combinations, distinct variants, and CSS vars', () => {
+    const space = computeCombinationSpace();
+    assert.ok(BigInt(space.totalExact) > 10n ** 20n, `expected >10^20 combos, got ${space.totalExact}`);
+    assert.ok(BigInt(space.chromeAndMotionExact) > 10n ** 8n, `expected >10^8 chrome/motion combos, got ${space.chromeAndMotionExact}`);
+
+    const a = composeDesign({ kind: 'saas', depth: 'flagship', seed: 'alpha', brief: 'API engine' });
+    const b = composeDesign({ kind: 'saas', depth: 'flagship', seed: 'alpha', brief: 'API engine' });
+    assert.equal(a.composition.signatureHash, b.composition.signatureHash);
+    assert.ok(a.composition.sectionPlan.recommendedCount >= 10);
+    assert.ok(a.composition.cssTokens.includes('--huento-dur-enter:'));
+    assert.ok(a.composition.cssTokens.includes('prefers-reduced-motion'));
+
+    const multi = composeDesign({ kind: 'marketing', depth: 'standard', seed: 'multi', variants: 3 });
+    assert.equal(multi.variants.length, 3);
+    assert.equal(new Set(multi.variants.map((v) => v.header.id)).size, 3);
+    assert.equal(new Set(multi.variants.map((v) => v.button.system.id)).size, 3);
+    assert.equal(new Set(multi.variants.map((v) => v.signatureHash)).size, 3);
+  });
+
   test('selectDirection matches brief cues and reproduces seeded draws', () => {
     const a = selectDirection({ kind: 'saas', brief: 'API latency trace debugger', media: 'ui', seed: 's1' });
     const b = selectDirection({ kind: 'saas', brief: 'API latency trace debugger', media: 'ui', seed: 's1' });
@@ -123,6 +143,9 @@ try {
     assert.doesNotThrow(() => JSON.parse(kit.files['schema.jsonld']));
     assert.doesNotThrow(() => JSON.parse(kit.files['indexnow-payload.json']));
     assert.match(kit.files['llms.txt'], /^# Huento/m);
+    assert.match(kit.files['llms-full.txt'], /A2A Agent Card/);
+    assert.doesNotThrow(() => JSON.parse(kit.files['.well-known/agent.json']));
+    assert.doesNotThrow(() => JSON.parse(kit.files['.well-known/mcp.json']));
   });
 
   test('auditSearchData passes healthy SSR page and catches SPA JS-gap + blocked bot', () => {
@@ -178,14 +201,16 @@ try {
     fs.mkdirSync(srcDir, { recursive: true });
     fs.writeFileSync(path.join(srcDir, 'Bad.tsx'), [
       'const k = process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY;',
+      'const csp = "connect-src \'self\' http://127.0.0.1:8000";',
       'export function Bad() {',
       '  const id = Math.random();',
-      '  return <div onClick={() => console.log(k, id)}><img src="/x.png" /></div>;',
+      '  return <div onClick={() => console.log(k, csp, id)}><img src="/x.png" /></div>;',
       '}'
     ].join('\n'));
     const report = auditDesignDir(srcDir);
     assert.equal(report.summary.status, 'fail');
     assert.ok(report.findings.some((f) => f.rule === 'public-secret-leak'));
+    assert.ok(report.findings.some((f) => f.rule === 'csp-localhost-leak'));
     assert.ok(report.findings.some((f) => f.rule === 'hydration-date-random'));
     assert.ok(report.findings.some((f) => f.rule === 'div-onclick'));
     assert.ok(report.findings.some((f) => f.rule === 'img-no-alt'));
@@ -206,7 +231,8 @@ try {
     const responses = out.trim().split('\n').map((l) => JSON.parse(l));
     assert.equal(responses.length, 3);
     assert.equal(responses[0].result.serverInfo.name, 'huento');
-    assert.ok(responses[1].result.tools.length >= 7);
+    assert.ok(responses[1].result.tools.length >= 13);
+    assert.ok(responses[1].result.tools.some((t) => t.name === 'huento_compose'));
     const decided = JSON.parse(responses[2].result.content[0].text);
     assert.equal(decided.kind, 'marketing');
   });

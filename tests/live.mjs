@@ -152,7 +152,8 @@ try {
       '<div class="wide"></div>' +
       '<img src="missing-photo.webp" alt="Broken">' +
       '<button id="blocked">Submit</button>' +
-      '<div id="cover"></div>';
+      '<div id="cover"></div>' +
+      '<h2 style="width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">This heading is intentionally far too wide and gets clipped</h2>';
   </script>
 </body>
 </html>`;
@@ -173,6 +174,7 @@ try {
       assert.ok(codes.has('broken-image'), 'should catch broken image');
       assert.ok(codes.has('failed-network'), 'should catch 404 image network failure');
       assert.ok(codes.has('occluded-control'), 'should catch occluded button');
+      assert.ok(codes.has('truncated-text'), 'should catch clipped heading/table header');
     });
 
     await test('media-lab decodes local PNG in offline Chrome and extracts dominant color + React snippet', async () => {

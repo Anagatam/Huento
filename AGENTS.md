@@ -7,6 +7,7 @@ When this repository or project uses **Huento**, follow this workflow in any cod
 3. Run deterministic CLI commands via `node cli/index.mjs <command>` (or call the equivalent MCP tools via `node mcp/server.mjs`):
    - `decide` — React stack & Free vs. Paid architecture blueprint
    - `direct` — Original anti-slop art direction (with anti-repetition rotation)
+   - `compose` — Combinatorial design-system composer (`>10^22` combinations: header banner, header, buttons, section count, every section variant, footer banner, footer, surfaces & exact animation timings)
    - `tokens` — Tailwind v4 `@theme` + light/dark CSS variables + WCAG 2.2 contrast math
    - `plan-pages` — Route map, section rhythm, RSC/SSG rendering strategy, UI state matrix
    - `scaffold` — Stack-native starter files (metadata/layout/config/headers)

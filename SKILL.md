@@ -31,11 +31,12 @@ node "<huento>/cli/index.mjs" --help
    node "<huento>/cli/index.mjs" decide --kind <kind> --budget free|lean|scale --features auth,db,cms,payments,email,analytics,3d,i18n --json
    ```
    Present **Free vs. Paid** trade-offs, lock-in notes, and upgrade triggers before scaffolding. Check any `stale` warnings against live pricing docs.
-3. **Set Art Direction (Anti-Slop + Anti-Repetition)** — Run:
+3. **Set Art Direction & Compose Full Design System (Anti-Slop + Anti-Repetition)** — Run:
    ```sh
    node "<huento>/cli/index.mjs" direct --kind <kind> --brief "<public non-sensitive summary>" --media photo|ui|3d|illustration|type|data|none --json
+   node "<huento>/cli/index.mjs" compose --kind <kind> --depth concise|standard|flagship --brief "<summary>" --variants 3 --css-out src/styles/motion.css --out .huento/blueprint.md
    ```
-   Read `modules/03-design-system.md`. Keep the drawn layout structure, focal hierarchy, and motion temperament unless the brief or viewport forces a change.
+   Read `modules/03-design-system.md` and `modules/12-combinatorial-composer.md`. `compose` picks header banner, header + clearance rules, button system/shape/hover, optimal section count, every section variant, footer banner, footer, surfaces, spacing, and exact animation timings (`ms` + easing + spring + reduced motion) from `> 10^22` coherent combinations.
 4. **Generate Tokens & Type System** — Run:
    ```sh
    node "<huento>/cli/index.mjs" tokens --bg "#0f1115" --fg "#f4f3ef" --accent "#d95d39" --font-preset instrument-editorial --out src/styles/tokens.css
